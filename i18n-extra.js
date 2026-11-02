@@ -1,5 +1,6 @@
 /* Extra keys (EN/FR) + full ES / DE / PT translations */
 Object.assign(window.I18N.en, {
+  swipe_hint: 'Tip: swipe a track to the right to select it',
   reset_f: 'Reset',
   add_crate_sel: 'Add to crate', added_n: 'edits added to your crate', already_crate: 'Already in your crate',
   selected: 'selected', clear_sel: 'Clear', listened: 'Already played', dl_again: 'Downloaded · download again',
@@ -7,6 +8,7 @@ Object.assign(window.I18N.en, {
   lang_names: { UK: 'English', FR: 'French', DE: 'German', ES: 'Spanish', PT: 'Portuguese' }
 });
 Object.assign(window.I18N.fr, {
+  swipe_hint: 'Astuce : glisse un track vers la droite pour le sélectionner',
   reset_f: 'Réinitialiser',
   add_crate_sel: 'Ajouter à la crate', added_n: 'edits ajoutés à ta crate', already_crate: 'Déjà dans ta crate',
   selected: 'sélectionné(s)', clear_sel: 'Annuler', listened: 'Déjà écouté', dl_again: 'Téléchargé · retélécharger',
@@ -15,6 +17,7 @@ Object.assign(window.I18N.fr, {
 });
 
 window.I18N.es = {
+  swipe_hint: 'Consejo: desliza un track a la derecha para seleccionarlo',
   reset_f: 'Restablecer',
   add_crate_sel: 'Añadir a la crate', added_n: 'edits añadidos a tu crate', already_crate: 'Ya están en tu crate',
   selected: 'seleccionados', clear_sel: 'Borrar', listened: 'Ya escuchado', dl_again: 'Descargado · volver a descargar',
@@ -58,6 +61,7 @@ window.I18N.es = {
 };
 
 window.I18N.de = {
+  swipe_hint: 'Tipp: Wische einen Track nach rechts, um ihn auszuwählen',
   reset_f: 'Zurücksetzen',
   add_crate_sel: 'Zur Crate hinzufügen', added_n: 'Edits zu deiner Crate hinzugefügt', already_crate: 'Schon in deiner Crate',
   selected: 'ausgewählt', clear_sel: 'Aufheben', listened: 'Bereits gehört', dl_again: 'Heruntergeladen · erneut laden',
@@ -101,6 +105,7 @@ window.I18N.de = {
 };
 
 window.I18N.pt = {
+  swipe_hint: 'Dica: desliza um track para a direita para o selecionar',
   reset_f: 'Repor',
   add_crate_sel: 'Adicionar à crate', added_n: 'edits adicionados à tua crate', already_crate: 'Já estão na tua crate',
   selected: 'selecionados', clear_sel: 'Limpar', listened: 'Já ouvido', dl_again: 'Descarregado · descarregar de novo',

@@ -187,6 +187,7 @@ function trackRow(t, o = {}) {
   const playing = Audio.track && Audio.track.id === t.id;
   const sel = view.sel.has(t.id), heard = S.listened[t.id];
   return `<div class="trow ${o.rank ? 'ranked' : ''} ${playing ? 'playing' : ''} ${playing && !Audio.playing ? 'paused' : ''} ${sel ? 'sel' : ''} ${heard ? 'listened' : ''}" data-id="${t.id}">
+    <span class="swipe-ind" aria-hidden="true"><span class="si-ok">${CHECK}</span><span class="si-no">${CLOSE}</span></span>
     <button class="check ${sel ? 'on' : ''}" data-act="sel" aria-label="select">${CHECK}</button>
     <div class="cov" style="background-image:url(${DB.cover(t)})" data-act="play"><div class="eq"><i></i><i></i><i></i><i></i></div></div>
     ${o.rank ? `<span class="rank">${o.rank}</span>` : ''}
@@ -764,6 +765,7 @@ function renderAppView(r) {
   renderList();
   placeSegThumbs(c);
   if (r === 'app') startCarousel();
+  swipeHint();
   const sq = $('#styleq'); sq && sq.addEventListener('input', () => { view.styleQ = sq.value; const pos = sq.selectionStart; renderAppView('styles'); const n = $('#styleq'); n.focus(); n.setSelectionRange(pos, pos); });
   const cq = $('#crateq'); cq && cq.addEventListener('input', () => { view.crateQ = cq.value; renderList(); });
   syncPlayState();
@@ -980,6 +982,56 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'm' || e.key === 'M')) { const m = Audio.mute(); $('#pl-vol') && $('#pl-vol').classList.toggle('on', m); toast(m ? T('muted') : T('sound_on'), 'volume'); }
 });
 addEventListener('resize', () => { placeSegThumbs(); const h = location.hash.slice(1); if (isAppRoute(h)) setNavActive(h); });
+
+/* ---------------- Swipe to select (mobile) ---------------- */
+(function swipe() {
+  const ARM = 70, MAX = 110;
+  let st = null;
+  const setDx = (row, dx) => row.style.setProperty('--dx', dx + 'px');
+  document.addEventListener('touchstart', e => {
+    if (!isMobile()) return;
+    const row = e.target.closest('.app #list .trow'); if (!row || e.touches.length > 1) return;
+    st = { row, x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, lock: null, armed: false, desel: row.classList.contains('sel') };
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!st) return;
+    const t = e.touches[0], dx = t.clientX - st.x, dy = t.clientY - st.y;
+    if (!st.lock) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; st.lock = Math.abs(dx) > Math.abs(dy) && dx > 0 ? 'x' : 'y'; if (st.lock === 'x') { st.row.classList.add('swiping'); st.row.classList.toggle('swipe-desel', st.desel); } }
+    if (st.lock !== 'x') { st = null; return; }
+    e.preventDefault();
+    const raw = Math.max(0, dx), v = raw <= MAX ? raw : MAX + (raw - MAX) * .25;
+    st.dx = v; setDx(st.row, v);
+    st.row.style.setProperty('--p', Math.min(1, v / ARM));
+    const armed = v >= ARM;
+    if (armed !== st.armed) { st.armed = armed; st.row.classList.toggle('swipe-armed', armed); if (armed && navigator.vibrate) navigator.vibrate(8); }
+  }, { passive: false });
+  const end = () => {
+    if (!st) return; const { row, armed, lock } = st; st = null;
+    if (lock !== 'x') return;
+    row.classList.remove('swiping'); row.classList.add('swipe-release'); setDx(row, 0); row.style.setProperty('--p', 0);
+    row._swiped = Date.now();
+    if (armed) {
+      const id = row.dataset.id;
+      view.sel.has(id) ? view.sel.delete(id) : view.sel.add(id);
+      const on = view.sel.has(id); row.classList.toggle('sel', on); $('.check', row).classList.toggle('on', on);
+      row.classList.add(on ? 'flash-sel' : 'flash-desel'); setTimeout(() => row.classList.remove('flash-sel', 'flash-desel'), 600);
+      updateSelBtns();
+    }
+    setTimeout(() => row.classList.remove('swipe-release', 'swipe-armed', 'swipe-desel'), 380);
+  };
+  document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
+  // swallow the click that follows a swipe
+  document.addEventListener('click', e => { const r = e.target.closest('.trow'); if (r && r._swiped && Date.now() - r._swiped < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+function swipeHint() {
+  if (!isMobile() || S.swipeHinted) return;
+  const row = $('.app #list .trow'); if (!row) return;
+  S.swipeHinted = true; save();
+  setTimeout(() => {
+    row.classList.add('swipe-hint'); setTimeout(() => row.classList.remove('swipe-hint'), 1500);
+    toast(T('swipe_hint'), 'info');
+  }, 900);
+}
 
 /* ---------------- Boot ---------------- */
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeSegThumbs());

@@ -217,6 +217,7 @@ svg{display:block}
 .done-mark{width:14px;height:14px;color:var(--brand);animation:popin .5s var(--spring)}
 @keyframes popin{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
 .mobile-sub{display:none}
+.swipe-ind{display:none}
 .trow.ranked{grid-template-columns:20px 42px 20px 24px minmax(160px,1fr) 52px 44px 108px 82px 92px 96px 60px 74px}
 .lp .trow>.check{visibility:hidden}
 .app .trow>.check{opacity:0;transition:opacity .2s}
@@ -905,6 +906,32 @@ svg{display:block}
   .dd-menu.sheet .bp-slider{margin:18px 6px 4px}
   .dd-menu.sheet .bp-presets button{padding:10px 0;font-size:13px}
   .dd-menu.sheet .bp-foot{margin-top:18px;font-size:14px}
+  .app #list .trow{overflow:hidden;--dx:0px;--p:0;touch-action:pan-y}
+  .app #list .trow>*:not(.swipe-ind){transform:translateX(var(--dx))}
+  .app #list .trow.swipe-release>*:not(.swipe-ind){transition:transform .38s var(--spring)}
+  .app #list .trow .swipe-ind{display:flex;position:absolute;left:14px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;align-items:center;justify-content:center;background:#e2e2e2;color:#fff;opacity:var(--p);transform:scale(calc(.4 + var(--p) * .6)) rotate(calc(-90deg + var(--p) * 90deg));transition:background .2s,box-shadow .2s;pointer-events:none;z-index:2}
+  .app #list .trow.swipe-release .swipe-ind{transition:opacity .3s,transform .3s}
+  .swipe-ind>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .swipe-ind svg{width:14px;height:14px}
+  .swipe-ind .si-no{display:none;color:#545454}
+  .swipe-ind .si-no svg{width:16px;height:16px}
+  .trow.swipe-desel .swipe-ind .si-ok{display:none}
+  .trow.swipe-desel .swipe-ind .si-no{display:flex}
+  .app #list .trow.swipe-armed .swipe-ind{background:var(--brand);box-shadow:0 0 0 6px rgba(235,47,18,.18);animation:armPop .35s var(--spring)}
+  .app #list .trow.swipe-armed.swipe-desel .swipe-ind{background:#151515;box-shadow:0 0 0 6px rgba(0,0,0,.08)}
+  .trow.swipe-desel .swipe-ind .si-no{color:#fff}
+  .trow.swipe-desel:not(.swipe-armed) .swipe-ind .si-no{color:#545454}
+  @keyframes armPop{40%{transform:scale(1.25)}}
+  .trow.swiping{background:rgba(0,0,0,.035)}
+  .trow.flash-sel{animation:flashSel .6s var(--ease)}
+  @keyframes flashSel{0%{background:rgba(235,47,18,.22)}}
+  .trow.flash-desel{animation:flashDesel .5s var(--ease)}
+  @keyframes flashDesel{0%{background:rgba(0,0,0,.08)}}
+  .app #list .trow.swipe-hint>*:not(.swipe-ind){animation:hintNudge 1.4s var(--ease)}
+  .app #list .trow.swipe-hint .swipe-ind{animation:hintInd 1.4s var(--ease)}
+  @keyframes hintNudge{0%,100%{transform:none}35%,55%{transform:translateX(56px)}}
+  @keyframes hintInd{0%,100%{opacity:0;transform:scale(.4)}35%,55%{opacity:1;transform:none}}
+  .app #list .trow.sel{background:rgba(235,47,18,.08)}
   .modal.acc-modal{height:92vh;display:flex;flex-direction:column}
   .acc-modal .acc{flex:1;min-height:0;flex-direction:column;width:100%}
   .acc-head{display:flex;align-items:center;padding:14px 20px 6px}
