@@ -191,7 +191,7 @@ function trackRow(t, o = {}) {
     <div class="cov" style="background-image:url(${DB.cover(t)})" data-act="play"><div class="eq"><i></i><i></i><i></i><i></i></div></div>
     ${o.rank ? `<span class="rank">${o.rank}</span>` : ''}
     ${ppBtn(t)}
-    <div class="tmeta"><div class="tt"><span class="n">${esc(t.title)}${t.version ? ` <span style="color:#8a8a8a;font-weight:400">(${esc(t.version)})</span>` : ''}</span>${t.isNew && !heard ? '<span class="new">NEW</span>' : ''}${dl ? dlTag() : ''}</div><div class="ta">${esc(t.artist)}<span class="mobile-sub"> · ${t.bpm} · ${t.key}</span></div></div>
+    <div class="tmeta"><div class="tt"><span class="n">${esc(t.title)}${t.version ? ` <span style="color:#8a8a8a;font-weight:400">(${esc(t.version)})</span>` : ''}</span>${t.isNew && !heard ? '<span class="new">NEW</span>' : ''}</div><div class="ta">${esc(t.artist)}<span class="mobile-sub"> · ${t.bpm} · ${t.key}</span></div></div>
     <span class="tc">${t.bpm}</span><span class="tc">${t.key}</span><span class="tc">${esc(t.style)}</span><span class="tc c-energy">${t.energy}</span><span class="tc c-universe">${t.universe}</span><span class="tc c-mood">${t.mood}</span><span class="tc c-year">${t.year}</span>
     <div class="topt">${dlBtn(t.id)}${o.crate ? `<button class="icon-btn" data-act="rm" title="Remove">${ic('bin')}</button>` : `<button class="icon-btn ${inCrate ? 'in' : ''}" data-act="crate" title="Crate">${ic('crate')}</button>`}</div>
   </div>`;
@@ -206,7 +206,7 @@ function headRow(o = {}) {
   const n = view.sel.size;
   return `<div class="tl-head ${o.rank ? 'ranked' : ''} ${n ? 'has-sel' : ''}">
     <div class="th-sel"><span class="sel-row"><span class="lbl" data-act="selall"><span class="check ${o.allSel ? 'on' : ''}">${CHECK}</span><span class="th-lbl">${n ? `<span class="th-count">${n} ${T('selected')}</span>` : T('select_all')}</span></span></span>
-      <span class="th-actions"><button class="btn btn-outline" data-act="dlsel">${ic('folderdl')}${T('dl_sel')} (${n})</button>${o.crate ? `<button class="btn btn-outline gray" data-act="delsel">${ic('bin')}${T('del_sel')} (${n})</button>` : ''}<button class="th-clear" data-act="clearsel">${T('clear_sel')}</button></span></div>
+      <span class="th-actions"><button class="btn btn-outline" data-act="dlsel">${ic('folderdl')}${T('dl_sel')} (${n})</button>${!o.crate ? `<button class="btn btn-outline" data-act="cratesel">${ic('crate')}${T('add_crate_sel')} (${n})</button>` : ''}${o.crate ? `<button class="btn btn-outline gray" data-act="delsel">${ic('bin')}${T('del_sel')} (${n})</button>` : ''}<button class="th-clear" data-act="clearsel">${T('clear_sel')}</button></span></div>
     <span>BPM</span><span>${T('key')}</span><span>Style</span><span class="c-energy">${T('c_energy')}</span><span class="c-universe">${T('c_universe')}</span><span class="c-mood">${T('c_mood')}</span><span class="c-year">${T('c_years')}</span><span style="text-align:right">${T('c_options')}</span>
   </div>`;
 }
@@ -655,6 +655,7 @@ function updateSelBtns() {
   });
   $$('[data-act=dlsel]').forEach(b => b.innerHTML = `${ic('folderdl')}${T('dl_sel')} (${n})`);
   $$('[data-act=delsel]').forEach(b => b.innerHTML = `${ic('bin')}${T('del_sel')} (${n})`);
+  $$('[data-act=cratesel]').forEach(b => b.innerHTML = `${ic('crate')}${T('add_crate_sel')} (${n})`);
   const all = currentList.length && currentList.every(t => view.sel.has(t.id));
   $$('[data-act=selall] .check').forEach(c => { c.classList.toggle('on', !!all); c.classList.toggle('mixed', !all && n > 0); });
 }
@@ -769,7 +770,6 @@ async function download(ids) {
     await new Promise(res => { (function f(now) { const k = Math.min(1, (now - t0) / dur); $$(`.trow[data-id="${id}"] .dl-ring circle`).forEach(c => c.style.strokeDashoffset = 69.1 * (1 - k)); if (k < 1) requestAnimationFrame(f); else res(); })(t0); });
     S.used++; S.downloaded[id] = 1; S.history.unshift({ id, at: Date.now(), fmt: S.format }); save();
     btns.forEach(b => { b.outerHTML = dlBtn(id); });
-    $$(`.trow[data-id="${id}"] .tt`).forEach(x => { if (!$('.state-tag', x)) x.insertAdjacentHTML('beforeend', dlTag()); });
     if (location.hash === '#crate' && S.delAfter) { S.crate = S.crate.filter(x => x !== id); save(); bumpCrate(); }
   }
   const t = DB.byId(ids[0]);
@@ -904,6 +904,14 @@ document.addEventListener('click', e => {
   const row = el.closest('.trow,.trow-lite'); const act = el.closest('[data-act]');
   if (act && act.dataset.act === 'selall') { const all = currentList.every(t => view.sel.has(t.id)); currentList.forEach(t => all ? view.sel.delete(t.id) : view.sel.add(t.id)); $$('#list .trow').forEach(r => { const on = view.sel.has(r.dataset.id); r.classList.toggle('sel', on); $('.check', r).classList.toggle('on', on); }); updateSelBtns(); return; }
   if (act && act.dataset.act === 'dlsel') { download([...view.sel]); return; }
+  if (act && act.dataset.act === 'cratesel') {
+    const ids = [...view.sel].filter(id => !S.crate.includes(id));
+    ids.slice(0, 6).forEach((id, k) => setTimeout(() => flyTo($(`#list .trow[data-id="${id}"] .cov`), DB.byId(id)), k * 70));
+    S.crate.unshift(...ids); save(); setTimeout(bumpCrate, 750);
+    $$('#list .trow').forEach(r => { const b = $('[data-act=crate]', r); b && b.classList.toggle('in', S.crate.includes(r.dataset.id)); });
+    toast(ids.length ? `${ids.length} ${T('added_n')}` : T('already_crate'), 'crate');
+    view.sel.clear(); $$('.trow.sel').forEach(r => { r.classList.remove('sel'); $('.check', r).classList.remove('on'); }); updateSelBtns(); return;
+  }
   if (act && act.dataset.act === 'clearsel') { view.sel.clear(); $$('.trow.sel').forEach(r => { r.classList.remove('sel'); $('.check', r).classList.remove('on'); }); updateSelBtns(); return; }
   if (act && act.dataset.act === 'delsel') { S.crate = S.crate.filter(id => !view.sel.has(id)); view.sel.clear(); save(); bumpCrate(); renderList(); toast(T('removed_crate'), 'bin'); return; }
   if (row && act) {
