@@ -230,6 +230,35 @@ function showDD(btn, items, onPick) {
   btn.parentElement.appendChild(m); btn.classList.add('open'); openDD = { m, btn };
   m.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); const it = items[+b.dataset.i]; closeDD(); onPick(it.value); });
 }
+const BPM_MIN = 80, BPM_MAX = 140;
+function showBpm(btn, f, rer) {
+  closeDD();
+  let lo = f.bpm ? f.bpm[0] : BPM_MIN, hi = f.bpm ? f.bpm[1] : BPM_MAX, tm;
+  const m = document.createElement('div'); m.className = 'dd-menu bpm-pop';
+  m.innerHTML = `<div class="bp-head"><span>BPM</span><b id="bpv"></b></div>
+    <div class="bp-slider"><div class="bp-track"><i id="bpfill"></i></div><input type="range" min="${BPM_MIN}" max="${BPM_MAX}" value="${lo}" id="bplo"><input type="range" min="${BPM_MIN}" max="${BPM_MAX}" value="${hi}" id="bphi"></div>
+    <div class="bp-scale"><span>${BPM_MIN}</span><span>100</span><span>120</span><span>${BPM_MAX}</span></div>
+    <div class="bp-presets">${[[90, 105], [105, 115], [118, 124], [124, 130]].map(p => `<button data-p="${p}">${p.join('–')}</button>`).join('')}</div>
+    <div class="bp-foot"><button class="th-clear" id="bpreset">${T('reset_f')}</button><span id="bpcount"></span></div>`;
+  btn.parentElement.appendChild(m); btn.classList.add('open'); openDD = { m, btn };
+  const a = $('#bplo', m), b = $('#bphi', m);
+  const draw = () => {
+    const pa = (lo - BPM_MIN) / (BPM_MAX - BPM_MIN) * 100, pb = (hi - BPM_MIN) / (BPM_MAX - BPM_MIN) * 100;
+    $('#bpfill', m).style.cssText = `left:${pa}%;right:${100 - pb}%`;
+    $('#bpv', m).textContent = lo === BPM_MIN && hi === BPM_MAX ? T('all') : `${lo} – ${hi}`;
+    a.value = lo; b.value = hi; a.style.zIndex = lo > BPM_MAX - 10 ? 5 : 3;
+    $$('[data-p]', m).forEach(x => x.classList.toggle('on', x.dataset.p === lo + ',' + hi));
+    const full = lo === BPM_MIN && hi === BPM_MAX;
+    f.bpm = full ? null : [lo, hi];
+    btn.firstChild.textContent = full ? 'BPM' : `${lo}–${hi} BPM`; btn.classList.toggle('active', !full);
+    const n = listOpts.source ? listOpts.source().length : 0; $('#bpcount', m).textContent = `${n} ${T('tracks')}`;
+  };
+  const apply = () => { clearTimeout(tm); tm = setTimeout(() => { view.page = 1; renderList(); }, 120); };
+  a.addEventListener('input', () => { lo = Math.min(+a.value, hi - 1); draw(); apply(); });
+  b.addEventListener('input', () => { hi = Math.max(+b.value, lo + 1); draw(); apply(); });
+  m.addEventListener('click', e => { e.stopPropagation(); const p = e.target.closest('[data-p]'); if (p) { [lo, hi] = p.dataset.p.split(',').map(Number); draw(); apply(); } if (e.target.closest('#bpreset')) { lo = BPM_MIN; hi = BPM_MAX; draw(); apply(); } });
+  draw();
+}
 function closeDD() { if (openDD) { openDD.m.remove(); openDD.btn.classList.remove('open'); openDD = null; } }
 document.addEventListener('click', e => { if (openDD && !e.target.closest('.dd')) closeDD(); });
 
@@ -623,11 +652,11 @@ function openAcctSheet() { const ov = overlay(`<div class="acct-sheet-in">${acct
 /* ---------------- App views ---------------- */
 function filtered(list) {
   const f = view.filters;
-  return list.filter(t => (!f.style || t.style === f.style) && (!f.key || t.key === f.key) && (!f.bpm || (t.bpm >= f.bpm[0] && t.bpm < f.bpm[1])) && (f.kind !== 'new' || t.isNew));
+  return list.filter(t => (!f.style || t.style === f.style) && (!f.key || t.key === f.key) && (!f.bpm || (t.bpm >= f.bpm[0] && t.bpm <= f.bpm[1])) && (f.kind !== 'new' || t.isNew));
 }
 function filtersHTML() {
   const f = view.filters;
-  return `${dropdown('style', f.style || 'Style', null, f.style)}${dropdown('key', f.key || T('key'), null, f.key)}${dropdown('bpm', f.bpm ? f.bpm.join('–') : 'BPM', null, f.bpm)}`;
+  return `${dropdown('style', f.style || 'Style', null, f.style)}${dropdown('key', f.key || T('key'), null, f.key)}${dropdown('bpm', f.bpm ? f.bpm.join('–') + ' BPM' : 'BPM', null, f.bpm)}`;
 }
 function fmtSeg() { return seg('fmt', 'MP3', 'WAV', S.format === 'wav' ? 'b' : 'a'); }
 function pager(total, per = 20) { const pages = Math.max(1, Math.ceil(total / per)); return `<div class="pager"><button class="icon-btn" data-page="-1">${ic('chev')}</button><span class="pill"><b>${view.page}</b>&nbsp;${T('of')} ${pages}</span><button class="icon-btn" data-page="1">${ic('chev', 'rot180')}</button></div>`; }
@@ -895,7 +924,7 @@ document.addEventListener('click', e => {
     const rer = () => { view.page = 1; if (id === 'gstyle') { $('[data-dd=gstyle]').innerHTML = (f.style || T('all')) + ic('chev'); } const h = location.hash.slice(1) || 'app'; if (isAppRoute(h)) { if (h === 'styles' && id === 'style') { go('app'); return; } renderAppView(h); } };
     if (id === 'style' || id === 'gstyle') showDD(dd, [{ label: T('all'), value: null, on: !f.style }].concat(DB.STYLES.map(s => ({ label: s, value: s, on: f.style === s }))), v => { f.style = v; rer(); });
     if (id === 'key') showDD(dd, [{ label: T('all'), value: null, on: !f.key }].concat(DB.KEYS.map(k => ({ label: k, value: k, on: f.key === k }))), v => { f.key = v; rer(); });
-    if (id === 'bpm') showDD(dd, [{ label: T('all'), value: null, on: !f.bpm }].concat([[85, 100], [100, 110], [110, 120], [120, 126], [126, 140]].map(b => ({ label: b.join('–') + ' BPM', value: b, on: f.bpm && f.bpm[0] === b[0] }))), v => { f.bpm = v; rer(); });
+    if (id === 'bpm') showBpm(dd, f, rer);
     if (id === 'kind') showDD(dd, [{ label: T('all_edits'), value: 'all', on: f.kind === 'all' }, { label: T('new_edits'), value: 'new', on: f.kind === 'new' }], v => { f.kind = v; rer(); });
     if (id === 'range') showDD(dd, [['all', T('all_time')], ['month', T('this_month')], ['week', T('this_week')]].map(([v, l]) => ({ label: l, value: v, on: view.topRange === v })), v => { view.topRange = v; rer(); });
     return;

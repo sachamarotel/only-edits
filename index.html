@@ -499,6 +499,25 @@ svg{display:block}
 .dd-menu button:hover{background:#f4f4f4}
 .dd-menu button.on{color:var(--brand)}
 .dd-menu button.on::after{content:'✓'}
+.bpm-pop{width:300px;padding:16px;max-height:none;overflow:visible}
+.bp-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-500)}
+.bp-head b{font-size:18px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.bp-slider{position:relative;height:28px;margin:12px 4px 2px}
+.bp-track{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:4px;background:#e3e3e3}
+.bp-track i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--brand);transition:left .08s,right .08s}
+.bp-slider input{position:absolute;left:-2px;right:-2px;top:0;width:calc(100% + 4px);height:28px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;z-index:3}
+.bp-slider input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--brand);box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:grab;transition:transform .2s var(--spring)}
+.bp-slider input::-webkit-slider-thumb:active{transform:scale(1.2);cursor:grabbing}
+.bp-slider input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--brand);cursor:grab}
+.bp-slider input::-webkit-slider-runnable-track{background:none}
+.bp-slider input::-moz-range-track{background:none}
+.bp-scale{display:flex;justify-content:space-between;font-size:11px;color:#a0a0a0;margin:0 2px}
+.bp-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.dd-menu .bp-presets button{justify-content:center;padding:6px 0;border-radius:20px;background:#f3f3f3;font-size:12px;font-weight:500}
+.dd-menu .bp-presets button.on{background:var(--brand);color:#fff}
+.dd-menu .bp-presets button.on::after{content:none}
+.bp-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;color:var(--ink-500)}
+.dd-menu .bp-foot button{width:auto;padding:0}
 .sel-row{display:flex;align-items:center;gap:8px}
 .sel-row .lbl{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;margin-right:4px;white-space:nowrap}
 .btn-outline{height:30px;padding:0 12px;border-radius:30px;font-size:14px;gap:6px;background:#fff;border:1px solid var(--brand);color:var(--brand);box-shadow:none}

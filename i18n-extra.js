@@ -1,11 +1,13 @@
 /* Extra keys (EN/FR) + full ES / DE / PT translations */
 Object.assign(window.I18N.en, {
+  reset_f: 'Reset',
   add_crate_sel: 'Add to crate', added_n: 'edits added to your crate', already_crate: 'Already in your crate',
   selected: 'selected', clear_sel: 'Clear', listened: 'Already played', dl_again: 'Downloaded · download again',
   repeat_on: 'Repeat on', repeat_off: 'Repeat off', muted: 'Muted', sound_on: 'Sound on', upgrade_ultra: 'Upgrade to ULTRA', ends: 'Ends Oct 14', new_edits: 'NEW EDITS', weekly_short: 'Weekly', stripe_portal: 'Stripe customer portal (demo)',
   lang_names: { UK: 'English', FR: 'French', DE: 'German', ES: 'Spanish', PT: 'Portuguese' }
 });
 Object.assign(window.I18N.fr, {
+  reset_f: 'Réinitialiser',
   add_crate_sel: 'Ajouter à la crate', added_n: 'edits ajoutés à ta crate', already_crate: 'Déjà dans ta crate',
   selected: 'sélectionné(s)', clear_sel: 'Annuler', listened: 'Déjà écouté', dl_again: 'Téléchargé · retélécharger',
   repeat_on: 'Répétition activée', repeat_off: 'Répétition désactivée', muted: 'Son coupé', sound_on: 'Son activé', upgrade_ultra: 'Passer à ULTRA', ends: 'Fin le 14 oct.', new_edits: 'NOUVEAUX EDITS', weekly_short: 'Semaine', stripe_portal: 'Portail client Stripe (démo)',
@@ -13,6 +15,7 @@ Object.assign(window.I18N.fr, {
 });
 
 window.I18N.es = {
+  reset_f: 'Restablecer',
   add_crate_sel: 'Añadir a la crate', added_n: 'edits añadidos a tu crate', already_crate: 'Ya están en tu crate',
   selected: 'seleccionados', clear_sel: 'Borrar', listened: 'Ya escuchado', dl_again: 'Descargado · volver a descargar',
   nav_vault: 'La bóveda', nav_genres: 'Géneros', nav_week: 'Esta semana', nav_pricing: 'Precios', login: 'Iniciar sesión', signup: 'Registrarse',
@@ -55,6 +58,7 @@ window.I18N.es = {
 };
 
 window.I18N.de = {
+  reset_f: 'Zurücksetzen',
   add_crate_sel: 'Zur Crate hinzufügen', added_n: 'Edits zu deiner Crate hinzugefügt', already_crate: 'Schon in deiner Crate',
   selected: 'ausgewählt', clear_sel: 'Aufheben', listened: 'Bereits gehört', dl_again: 'Heruntergeladen · erneut laden',
   nav_vault: 'Der Tresor', nav_genres: 'Genres', nav_week: 'Diese Woche', nav_pricing: 'Preise', login: 'Anmelden', signup: 'Registrieren',
@@ -97,6 +101,7 @@ window.I18N.de = {
 };
 
 window.I18N.pt = {
+  reset_f: 'Repor',
   add_crate_sel: 'Adicionar à crate', added_n: 'edits adicionados à tua crate', already_crate: 'Já estão na tua crate',
   selected: 'selecionados', clear_sel: 'Limpar', listened: 'Já ouvido', dl_again: 'Descarregado · descarregar de novo',
   nav_vault: 'O cofre', nav_genres: 'Géneros', nav_week: 'Esta semana', nav_pricing: 'Preços', login: 'Entrar', signup: 'Registar',
