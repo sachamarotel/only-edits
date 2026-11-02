@@ -599,6 +599,12 @@ svg{display:block}
 .acc-nav button.on{background:#e1e1e1}
 .acc-nav button:hover{background:#e8e8e8}
 .acc-main{flex:1;padding:24px 16px 16px 16px;overflow:auto;display:flex;flex-direction:column}
+.acc-head{display:none}
+.pf-panel{position:relative}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:22px}
+.pf-grid .full,.pf-grid .field.disabled{grid-column:1/-1}
+#savep{position:absolute;right:16px;top:16px;height:30px;font-size:14px}
+.app .tl-head{padding:0 7px}
 .acc-main h3{font-size:17px;font-weight:500;margin:0 0 14px 4px}
 .acc-panel{background:#f0f0f0;border-radius:14px;padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);animation:viewIn .35s var(--ease)}
 .acc-panel+.acc-panel{margin-top:12px}
@@ -841,6 +847,29 @@ svg{display:block}
   .lock-inline{padding:0 4%}
   .toasts{bottom:160px}
   .acct-sheet{position:fixed;left:0;right:0;bottom:0;z-index:210}
+  .modal.acc-modal{height:92vh;display:flex;flex-direction:column}
+  .acc-modal .acc{flex:1;min-height:0;flex-direction:column;width:100%}
+  .acc-head{display:flex;align-items:center;padding:14px 20px 6px}
+  .acc-head h2{font-size:22px;font-weight:600}
+  .acc-modal .m-close{top:24px;right:16px}
+  .acc-modal .acc-nav{flex:none;flex-direction:row;gap:8px;overflow-x:auto;padding:10px 16px 14px;background:transparent;border-bottom:1px solid #eee;scrollbar-width:none}
+  .acc-modal .acc-nav::-webkit-scrollbar{display:none}
+  .acc-modal .acc-nav button{flex:none;height:38px;padding:0 16px;border-radius:20px;background:#f2f2f2;font-size:14px;gap:8px;white-space:nowrap}
+  .acc-modal .acc-nav button.on{background:#151515;color:#fff}
+  .acc-modal .acc-main{flex:1;min-height:0;padding:16px 16px 28px}
+  .acc-modal .acc-main>h3{display:none}
+  .acc-modal .acc-panel{padding:16px;border-radius:16px}
+  .acc-modal .ph-row{flex-direction:column;text-align:center;gap:14px}
+  .acc-modal .ph-row>div:last-child{display:flex;flex-direction:column;align-items:center}
+  .acc-modal .ph{width:104px;height:104px}
+  .acc-modal .pf-grid{grid-template-columns:1fr;gap:8px}
+  .acc-modal .pf-grid .field{grid-column:auto}
+  .acc-modal #savep{position:static;width:100%;height:46px;font-size:16px;margin-top:16px}
+  .acc-modal .sub-card .num{font-size:34px}
+  .acc-modal .sub-card .btns{grid-template-columns:1fr}
+  .acc-modal .sub-card .btns .btn{height:40px;font-size:14px}
+  .acc-modal .fmt{grid-template-columns:1fr}
+  .acc-modal .dl-list .row{height:52px}
   .modal.sheet-acc{min-height:75vh;display:flex;flex-direction:column}
   .acct-sheet-in{flex:1;display:flex;flex-direction:column;gap:4px;padding:16px 20px 28px}
   .acct-sheet-in .who{display:flex;align-items:center;gap:14px;padding:8px 4px 22px}
