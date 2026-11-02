@@ -609,7 +609,7 @@ function toggleAcctPop() {
   const p = document.createElement('div'); p.className = 'acct-pop'; p.innerHTML = acctPopHTML(); w.appendChild(p); b.classList.add('open');
   setTimeout(() => document.addEventListener('click', function f(e) { if (!w.contains(e.target) || e.target.closest('[data-acc],[data-cp],[data-lang],[data-logout],[data-reset]')) { p.remove(); b.classList.remove('open'); document.removeEventListener('click', f); } }), 0);
 }
-function openAcctSheet() { const ov = overlay(`<div style="padding:16px 16px 24px;width:100%">${acctPopHTML()}</div>`); $$('[data-acc],[data-cp],[data-lang],[data-logout],[data-reset],[data-toast]', ov).forEach(b => b.addEventListener('click', () => ov._close())); }
+function openAcctSheet() { const ov = overlay(`<div class="acct-sheet-in">${acctPopHTML()}</div>`, { cls: 'sheet-acc' }); $$('[data-acc],[data-cp],[data-lang],[data-logout],[data-reset],[data-toast]', ov).forEach(b => b.addEventListener('click', () => ov._close())); }
 
 /* ---------------- App views ---------------- */
 function filtered(list) {
