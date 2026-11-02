@@ -228,7 +228,7 @@ document.addEventListener('click', e => { if (openDD && !e.target.closest('.dd')
 function lpHeader() {
   return `<header class="lp-header" id="lph">
     <a class="brand" href="#home">${ic('logo')}ONLY EDITS</a>
-    <nav class="lp-nav"><a href="#vault">${T('nav_vault')}</a><a href="#genres">${T('nav_genres')}</a><a href="#this-week">${T('nav_week')}</a><a href="#plans">${T('nav_pricing')}</a></nav>
+    <nav class="lp-nav"><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="#this-week">${T('nav_week')}</a></nav>
     <div class="lp-actions">${S.logged ? `<a class="btn btn-primary" href="#app">${T('home')} →</a>` : `<a class="btn btn-glass" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup"><span class="shine"></span>${T('signup')}</a>`}</div>
     <button class="burger" id="burger" aria-label="menu"><i></i></button>
   </header>`;
@@ -289,6 +289,13 @@ function renderLanding() {
         </div>
       </div>
     </section>
+    <section class="pricing" id="s-plans"><div class="pricing-bg"></div>
+      <div class="pr-in">
+        <div class="reveal"><h2><span class="grad-copper">${T('price_t1')} ${T('price_t2')}</span></h2><p class="desc">${T('price_p')}</p></div>
+        <div class="reveal d1">${seg('bill', T('monthly'), `${T('yearly')}<span class="off">-20%</span>`, S.billing === 'yearly' ? 'b' : 'a')}</div>
+        <div class="plans reveal d2" id="plans">${planCards(S.billing)}</div>
+      </div>
+    </section>
     <section class="sec container" id="s-genres">
       <div class="eyebrow reveal">${T('genres_eb')}</div>
       <h2 class="sec-title reveal d1"><span class="grad-dark">${T('genres_t1')}</span> <span style="color:#965635">${T('genres_t2')}</span></h2>
@@ -307,13 +314,6 @@ function renderLanding() {
       <div class="ea-box reveal d3"><div class="lbl">${T('ea_opens')}</div>${countdownHTML()}${eaCount()}
         <div style="display:flex;justify-content:center;margin-top:12px"><a class="btn btn-primary btn-lock" href="${S.logged ? '#early-access' : '#signup'}">${ic('padlock')}${T('ea_unlock')}</a></div></div>
       <div class="ea-blur tl">${DB.early.slice(0, 5).map(t => trackRow(t)).join('')}</div>
-    </section>
-    <section class="pricing" id="s-plans"><div class="pricing-bg"></div>
-      <div class="pr-in">
-        <div class="reveal"><h2><span class="grad-copper">${T('price_t1')} ${T('price_t2')}</span></h2><p class="desc">${T('price_p')}</p></div>
-        <div class="reveal d1">${seg('bill', T('monthly'), `${T('yearly')}<span class="off">-20%</span>`, S.billing === 'yearly' ? 'b' : 'a')}</div>
-        <div class="plans reveal d2" id="plans">${planCards(S.billing)}</div>
-      </div>
     </section>
     <section class="sec container" id="s-how">
       <div class="eyebrow reveal">${T('how_eb')}</div>
@@ -349,7 +349,7 @@ function renderLanding() {
 function footer() {
   return `<footer class="footer"><div class="container">
     <div class="f-top"><div class="f-brand"><a class="brand" href="#home"><span class="ico spinner-mark">${(ICONS.brandMark || '')}</span><span class="grad-light">ONLY EDITS</span></a><p>${T('f_desc')}</p></div>
-      <div class="f-col"><h5>${T('f_platform')}</h5><a href="#vault">${T('nav_vault')}</a><a href="#this-week">${T('f_crate')}</a><a href="#genres">${T('nav_genres')}</a><a href="#plans">${T('nav_pricing')}</a></div>
+      <div class="f-col"><h5>${T('f_platform')}</h5><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="#this-week">${T('f_crate')}</a></div>
       <div class="f-col"><h5>${T('f_resources')}</h5><a href="#vault">${T('f_how')}</a><a href="#plans">${T('f_formats')}</a><a href="#home" data-toast="support@onlyedits.com">${T('f_help')}</a></div>
       <div class="f-col"><h5>${T('f_company')}</h5><a href="#home">${T('f_about')}</a><a href="#home" data-toast="support@onlyedits.com">${T('f_support')}</a><a href="#home">${T('f_terms')}</a></div></div>
     <div class="f-bot"><span>© 2026 Only Edits</span><span>${T('f_made')}</span></div></div></footer>`;
@@ -384,7 +384,7 @@ function bindLanding() {
 function toggleMobileMenu() {
   const ex = $('.m-menu'); if (ex) { ex.remove(); return; }
   const m = document.createElement('div'); m.className = 'm-menu';
-  m.innerHTML = `<a href="#vault">${T('nav_vault')}</a><a href="#genres">${T('nav_genres')}</a><a href="#this-week">${T('nav_week')}</a><a href="#plans">${T('nav_pricing')}</a><div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><a class="btn btn-dark" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup">${T('signup')}</a></div>`;
+  m.innerHTML = `<a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="#this-week">${T('nav_week')}</a><div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><a class="btn btn-dark" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup">${T('signup')}</a></div>`;
   m.addEventListener('click', e => { if (e.target.closest('a')) m.remove(); });
   $('.lp').appendChild(m);
 }
