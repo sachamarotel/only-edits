@@ -1,14 +1,17 @@
 /* Extra keys (EN/FR) + full ES / DE / PT translations */
 Object.assign(window.I18N.en, {
+  selected: 'selected', clear_sel: 'Clear', listened: 'Already played', dl_again: 'Downloaded · download again',
   repeat_on: 'Repeat on', repeat_off: 'Repeat off', muted: 'Muted', sound_on: 'Sound on', upgrade_ultra: 'Upgrade to ULTRA', ends: 'Ends Oct 14', new_edits: 'NEW EDITS', weekly_short: 'Weekly', stripe_portal: 'Stripe customer portal (demo)',
   lang_names: { UK: 'English', FR: 'French', DE: 'German', ES: 'Spanish', PT: 'Portuguese' }
 });
 Object.assign(window.I18N.fr, {
+  selected: 'sélectionné(s)', clear_sel: 'Annuler', listened: 'Déjà écouté', dl_again: 'Téléchargé · retélécharger',
   repeat_on: 'Répétition activée', repeat_off: 'Répétition désactivée', muted: 'Son coupé', sound_on: 'Son activé', upgrade_ultra: 'Passer à ULTRA', ends: 'Fin le 14 oct.', new_edits: 'NOUVEAUX EDITS', weekly_short: 'Semaine', stripe_portal: 'Portail client Stripe (démo)',
   lang_names: { UK: 'Anglais', FR: 'Français', DE: 'Allemand', ES: 'Espagnol', PT: 'Portugais' }
 });
 
 window.I18N.es = {
+  selected: 'seleccionados', clear_sel: 'Borrar', listened: 'Ya escuchado', dl_again: 'Descargado · volver a descargar',
   nav_vault: 'La bóveda', nav_genres: 'Géneros', nav_week: 'Esta semana', nav_pricing: 'Precios', login: 'Iniciar sesión', signup: 'Registrarse',
   hero_t1: 'Edits que tu público', hero_t2: 'aún no ha escuchado.', hero_p: 'Miles de edits y remixes circulan por internet. Nuestro equipo los busca, los prueba en sets reales y solo se queda con los que merecen tu descarga.',
   hero_cta1: 'Ver los nuevos edits', hero_cta2: 'Ver la suscripción', hero_small: 'Sin ruido. Sin relleno. Solo edits que funcionan en la pista.', scroll: 'Desliza',
@@ -49,6 +52,7 @@ window.I18N.es = {
 };
 
 window.I18N.de = {
+  selected: 'ausgewählt', clear_sel: 'Aufheben', listened: 'Bereits gehört', dl_again: 'Heruntergeladen · erneut laden',
   nav_vault: 'Der Tresor', nav_genres: 'Genres', nav_week: 'Diese Woche', nav_pricing: 'Preise', login: 'Anmelden', signup: 'Registrieren',
   hero_t1: 'Edits, die dein Publikum', hero_t2: 'noch nie gehört hat.', hero_p: 'Tausende Edits und Remixe kursieren im Netz. Unser Team gräbt sie aus, testet sie in echten Sets und behält nur die, die deinen Download wert sind.',
   hero_cta1: 'Neue Edits entdecken', hero_cta2: 'Mitgliedschaft ansehen', hero_small: 'Kein Lärm. Kein Füllmaterial. Nur Edits, die auf der Tanzfläche funktionieren.', scroll: 'Scrollen',
@@ -89,6 +93,7 @@ window.I18N.de = {
 };
 
 window.I18N.pt = {
+  selected: 'selecionados', clear_sel: 'Limpar', listened: 'Já ouvido', dl_again: 'Descarregado · descarregar de novo',
   nav_vault: 'O cofre', nav_genres: 'Géneros', nav_week: 'Esta semana', nav_pricing: 'Preços', login: 'Entrar', signup: 'Registar',
   hero_t1: 'Edits que o teu público', hero_t2: 'ainda não ouviu.', hero_p: 'Milhares de edits e remixes circulam pela internet. A nossa equipa procura-os, testa-os em sets reais e fica só com os que merecem o teu download.',
   hero_cta1: 'Ver os novos edits', hero_cta2: 'Ver a subscrição', hero_small: 'Sem ruído. Sem enchimento. Só edits que funcionam na pista.', scroll: 'Deslizar',

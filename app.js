@@ -12,14 +12,17 @@ const CHECK = '<svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="n
 const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>';
 const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.2 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z"/></svg>';
 const SKIP = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7.2v9.6c0 .6.7 1 1.2.6L11 13v3.8c0 .6.7 1 1.2.6l6.6-4.8c.4-.3.4-.9 0-1.2l-6.6-4.8c-.5-.4-1.2 0-1.2.6V11L5.2 6.6C4.7 6.2 4 6.6 4 7.2z"/></svg>';
+const REPLAY = '<svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 0C8.933 0 10.683.784 11.949 2.05l.723-.722c.49-.49 1.328-.143 1.328.55v2.789c0 .429-.348.777-.778.777h-2.789c-.693 0-1.04-.837-.55-1.327l.966-.967A5.426 5.426 0 0 0 7 1.556 5.444 5.444 0 1 0 12.403 7.68a.778.778 0 0 1 1.543.193A7 7 0 1 1 7 0z"/></svg>';
+const DLDONE = '<svg viewBox="0 0 20 20" fill="none"><path d="M3.4 13.9v1.4c0 1 .8 1.9 1.9 1.9h9.4c1 0 1.9-.8 1.9-1.9v-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.2 8.6l2.6 2.6 5-5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CLOSE = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const icClose = `<span class="ico" style="width:18px;height:18px">${CLOSE}</span>`;
 
 /* ---------------- State ---------------- */
 const KEY = 'onlyedits-demo-v1';
-const DEFAULT = () => ({ logged: false, plan: null, billing: 'monthly', used: 97, history: [], crate: ['t1', 't7', 't12', 't21', 't33', 't48', 't60', 't77'], downloaded: {}, lang: 'en', flag: 'UK', format: 'mp3', delAfter: false, cancelled: false, discount: 0, first: 'John', lastn: 'Smith', email: 'John.smith@gmail.com', phone: '7 12 34 56 78', photo: null, eaTarget: Date.now() + ((6 * 24 + 23) * 3600 + 19 * 60 + 46) * 1000, pendingPlan: null, onboarded: false });
+const DEFAULT = () => ({ logged: false, plan: null, billing: 'monthly', used: 97, history: [], crate: ['t1', 't7', 't12', 't21', 't33', 't48', 't60', 't77'], downloaded: {}, lang: 'en', flag: 'UK', format: 'mp3', delAfter: false, cancelled: false, discount: 0, first: 'John', lastn: 'Smith', email: 'John.smith@gmail.com', phone: '7 12 34 56 78', photo: null, listened: {}, eaTarget: Date.now() + ((6 * 24 + 23) * 3600 + 19 * 60 + 46) * 1000, pendingPlan: null, onboarded: false });
 let S;
 try { S = Object.assign(DEFAULT(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = DEFAULT(); }
+if (!S.listened) S.listened = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S, { photo: null }))); } catch (e) {} };
 const LIMITS = { light: 100, pro: 250, ultra: 700 };
 const PRICES = {
@@ -122,13 +125,14 @@ function playTrack(t, list) {
   if (!P.queue.includes(t.id)) P.queue = [t.id];
   P.idx = P.queue.indexOf(t.id);
   if (Audio.track && Audio.track.id === t.id) { Audio.toggle(); } else { Audio.load(t); }
+  if (!S.listened[t.id]) { S.listened[t.id] = 1; save(); }
   syncPlayState();
 }
 Audio.onEnd = () => { if (P.repeat) Audio.seek(0); else nextTrack(1); };
-function nextTrack(d) { if (!P.queue.length) return; P.idx = (P.idx + d + P.queue.length) % P.queue.length; Audio.load(DB.byId(P.queue[P.idx])); syncPlayState(); }
+function nextTrack(d) { if (!P.queue.length) return; P.idx = (P.idx + d + P.queue.length) % P.queue.length; const nt = DB.byId(P.queue[P.idx]); Audio.load(nt); S.listened[nt.id] = 1; save(); syncPlayState(); }
 function syncPlayState() {
   const t = Audio.track, pl = Audio.playing;
-  $$('.trow').forEach(r => { const on = t && r.dataset.id === t.id; r.classList.toggle('playing', on); r.classList.toggle('paused', on && !pl); const b = $('.pp', r); if (b) b.innerHTML = `<span class="ico">${on && pl ? PAUSE : PLAY}</span>`; });
+  $$('.trow').forEach(r => { const id = r.dataset.id, on = t && id === t.id; r.classList.toggle('playing', on); r.classList.toggle('paused', on && !pl); r.classList.toggle('listened', !!S.listened[id]); const b = $('.pp', r); if (b) b.outerHTML = ppBtn(DB.byId(id)); if (S.listened[id] && !on) { const nw = $('.new', r); nw && nw.remove(); } });
   const pb = $('#player');
   if (pb && t) {
     pb.classList.remove('hidden');
@@ -181,24 +185,29 @@ window.addEventListener('hashchange', route);
 function trackRow(t, o = {}) {
   const inCrate = S.crate.includes(t.id), dl = S.downloaded[t.id];
   const playing = Audio.track && Audio.track.id === t.id;
-  const sel = view.sel.has(t.id);
-  return `<div class="trow ${o.rank ? 'ranked' : ''} ${playing ? 'playing' : ''} ${playing && !Audio.playing ? 'paused' : ''} ${sel ? 'sel' : ''}" data-id="${t.id}">
+  const sel = view.sel.has(t.id), heard = S.listened[t.id];
+  return `<div class="trow ${o.rank ? 'ranked' : ''} ${playing ? 'playing' : ''} ${playing && !Audio.playing ? 'paused' : ''} ${sel ? 'sel' : ''} ${heard ? 'listened' : ''}" data-id="${t.id}">
     <button class="check ${sel ? 'on' : ''}" data-act="sel" aria-label="select">${CHECK}</button>
     <div class="cov" style="background-image:url(${DB.cover(t)})" data-act="play"><div class="eq"><i></i><i></i><i></i><i></i></div></div>
     ${o.rank ? `<span class="rank">${o.rank}</span>` : ''}
-    <button class="pp" data-act="play" aria-label="play"><span class="ico">${playing && Audio.playing ? PAUSE : PLAY}</span></button>
-    <div class="tmeta"><div class="tt"><span class="n">${esc(t.title)}${t.version ? ` <span style="color:#8a8a8a;font-weight:400">(${esc(t.version)})</span>` : ''}</span>${t.isNew ? '<span class="new">NEW</span>' : ''}${dl ? `<span class="done-mark" title="${T('downloaded')}">${ic('logoDots')}</span>` : ''}</div><div class="ta">${esc(t.artist)}<span class="mobile-sub"> · ${t.bpm} · ${t.key}</span></div></div>
+    ${ppBtn(t)}
+    <div class="tmeta"><div class="tt"><span class="n">${esc(t.title)}${t.version ? ` <span style="color:#8a8a8a;font-weight:400">(${esc(t.version)})</span>` : ''}</span>${t.isNew && !heard ? '<span class="new">NEW</span>' : ''}${dl ? dlTag() : ''}</div><div class="ta">${esc(t.artist)}<span class="mobile-sub"> · ${t.bpm} · ${t.key}</span></div></div>
     <span class="tc">${t.bpm}</span><span class="tc">${t.key}</span><span class="tc">${esc(t.style)}</span><span class="tc c-energy">${t.energy}</span><span class="tc c-universe">${t.universe}</span><span class="tc c-mood">${t.mood}</span><span class="tc c-year">${t.year}</span>
-    <div class="topt"><button class="icon-btn" data-act="dl" title="Download">${ic('download')}</button>${o.crate ? `<button class="icon-btn" data-act="rm" title="Remove">${ic('bin')}</button>` : `<button class="icon-btn ${inCrate ? 'in' : ''}" data-act="crate" title="Crate">${ic('crate')}</button>`}</div>
+    <div class="topt">${dlBtn(t.id)}${o.crate ? `<button class="icon-btn" data-act="rm" title="Remove">${ic('bin')}</button>` : `<button class="icon-btn ${inCrate ? 'in' : ''}" data-act="crate" title="Crate">${ic('crate')}</button>`}</div>
   </div>`;
 }
+function ppBtn(t) {
+  const cur = Audio.track && Audio.track.id === t.id, pl = cur && Audio.playing, again = !cur && S.listened[t.id];
+  return `<button class="pp ${again ? 'again' : ''}" data-act="play" aria-label="play" title="${again ? T('listened') : ''}"><span class="ico">${pl ? PAUSE : again ? REPLAY : PLAY}</span></button>`;
+}
+function dlTag() { return `<span class="state-tag dl"><span class="ico">${DLDONE}</span>${T('downloaded')}</span>`; }
+function dlBtn(id) { const d = S.downloaded[id]; return `<button class="icon-btn ${d ? 'done' : ''}" data-act="dl" title="${d ? T('dl_again') : T('sc_dl')}">${d ? `<span class="ico">${DLDONE}</span>` : ic('download')}</button>`; }
 function headRow(o = {}) {
   const n = view.sel.size;
-  return `<div class="tl-head ${o.rank ? 'ranked' : ''}">
-    <div class="th-sel"><span class="sel-row"><span class="lbl" data-act="selall"><span class="check ${o.allSel ? 'on' : ''}">${CHECK}</span>${T('select_all')}</span>
-      <button class="btn btn-outline" data-act="dlsel" ${n ? '' : 'disabled'}>${ic('folderdl')}${T('dl_sel')} (${n})</button>
-      ${o.del !== false ? `<button class="btn btn-outline gray" data-act="delsel" ${n && o.crate ? '' : 'disabled'}>${ic('bin')}${T('del_sel')} (${o.crate ? n : 0})</button>` : ''}</span></div>
-    <span></span><span>BPM</span><span>${T('key')}</span><span>Style</span><span class="c-energy">${T('c_energy')}</span><span class="c-universe">${T('c_universe')}</span><span class="c-mood">${T('c_mood')}</span><span class="c-year">${T('c_years')}</span><span style="text-align:right">${T('c_options')}</span>
+  return `<div class="tl-head ${o.rank ? 'ranked' : ''} ${n ? 'has-sel' : ''}">
+    <div class="th-sel"><span class="sel-row"><span class="lbl" data-act="selall"><span class="check ${o.allSel ? 'on' : ''}">${CHECK}</span><span class="th-lbl">${n ? `<span class="th-count">${n} ${T('selected')}</span>` : T('select_all')}</span></span></span>
+      <span class="th-actions"><button class="btn btn-outline" data-act="dlsel">${ic('folderdl')}${T('dl_sel')} (${n})</button>${o.crate ? `<button class="btn btn-outline gray" data-act="delsel">${ic('bin')}${T('del_sel')} (${n})</button>` : ''}<button class="th-clear" data-act="clearsel">${T('clear_sel')}</button></span></div>
+    <span>BPM</span><span>${T('key')}</span><span>Style</span><span class="c-energy">${T('c_energy')}</span><span class="c-universe">${T('c_universe')}</span><span class="c-mood">${T('c_mood')}</span><span class="c-year">${T('c_years')}</span><span style="text-align:right">${T('c_options')}</span>
   </div>`;
 }
 function countdownHTML(cls = '') {
@@ -637,10 +646,17 @@ function renderList() {
 }
 function updateSelBtns() {
   const n = view.sel.size;
-  $$('[data-act=dlsel]').forEach(b => { b.disabled = !n; b.innerHTML = `${ic('folderdl')}${T('dl_sel')} (${n})`; });
-  $$('[data-act=delsel]').forEach(b => { b.disabled = !(n && listOpts.crate); b.innerHTML = `${ic('bin')}${T('del_sel')} (${listOpts.crate ? n : 0})`; });
+  $$('.tl-head').forEach(h => {
+    const was = h.classList.contains('has-sel');
+    h.classList.toggle('has-sel', !!n);
+    const l = $('.th-lbl', h); if (l) l.innerHTML = n ? `<span class="th-count">${n} ${T('selected')}</span>` : T('select_all');
+    const tl = h.closest('.tl'); tl && tl.classList.toggle('has-sel', !!n);
+    if (was && n) { const c = $('.th-count', h); c && c.animate([{ transform: 'scale(1.15)' }, { transform: 'none' }], { duration: 250 }); }
+  });
+  $$('[data-act=dlsel]').forEach(b => b.innerHTML = `${ic('folderdl')}${T('dl_sel')} (${n})`);
+  $$('[data-act=delsel]').forEach(b => b.innerHTML = `${ic('bin')}${T('del_sel')} (${n})`);
   const all = currentList.length && currentList.every(t => view.sel.has(t.id));
-  $$('[data-act=selall] .check').forEach(c => c.classList.toggle('on', !!all));
+  $$('[data-act=selall] .check').forEach(c => { c.classList.toggle('on', !!all); c.classList.toggle('mixed', !all && n > 0); });
 }
 function listBlock(o) { listOpts = o; return `<div class="tl">${headRow(o)}<div id="list"></div></div><div id="pgr"></div>`; }
 function homeHTML(mini) {
@@ -702,6 +718,7 @@ function renderAppView(r) {
   }
   c.innerHTML = html;
   c.scrollTop = 0;
+  c.onscroll = () => { const h = $('#list') && $('#list').previousElementSibling; if (h && h.classList.contains('tl-head')) h.classList.toggle('stuck', h.getBoundingClientRect().top <= c.getBoundingClientRect().top + 1 && c.scrollTop > 0); };
   renderList();
   placeSegThumbs(c);
   if (r === 'app') startCarousel();
@@ -751,8 +768,8 @@ async function download(ids) {
     const dur = S.format === 'wav' ? 1300 : 800; const t0 = performance.now();
     await new Promise(res => { (function f(now) { const k = Math.min(1, (now - t0) / dur); $$(`.trow[data-id="${id}"] .dl-ring circle`).forEach(c => c.style.strokeDashoffset = 69.1 * (1 - k)); if (k < 1) requestAnimationFrame(f); else res(); })(t0); });
     S.used++; S.downloaded[id] = 1; S.history.unshift({ id, at: Date.now(), fmt: S.format }); save();
-    btns.forEach(b => { b.disabled = false; b.innerHTML = ic('download'); });
-    const tt = $$(`.trow[data-id="${id}"] .tt`); tt.forEach(x => { if (!$('.done-mark', x)) x.insertAdjacentHTML('beforeend', `<span class="done-mark" title="${T('downloaded')}">${ic('logoDots')}</span>`); });
+    btns.forEach(b => { b.outerHTML = dlBtn(id); });
+    $$(`.trow[data-id="${id}"] .tt`).forEach(x => { if (!$('.state-tag', x)) x.insertAdjacentHTML('beforeend', dlTag()); });
     if (location.hash === '#crate' && S.delAfter) { S.crate = S.crate.filter(x => x !== id); save(); bumpCrate(); }
   }
   const t = DB.byId(ids[0]);
@@ -887,6 +904,7 @@ document.addEventListener('click', e => {
   const row = el.closest('.trow,.trow-lite'); const act = el.closest('[data-act]');
   if (act && act.dataset.act === 'selall') { const all = currentList.every(t => view.sel.has(t.id)); currentList.forEach(t => all ? view.sel.delete(t.id) : view.sel.add(t.id)); $$('#list .trow').forEach(r => { const on = view.sel.has(r.dataset.id); r.classList.toggle('sel', on); $('.check', r).classList.toggle('on', on); }); updateSelBtns(); return; }
   if (act && act.dataset.act === 'dlsel') { download([...view.sel]); return; }
+  if (act && act.dataset.act === 'clearsel') { view.sel.clear(); $$('.trow.sel').forEach(r => { r.classList.remove('sel'); $('.check', r).classList.remove('on'); }); updateSelBtns(); return; }
   if (act && act.dataset.act === 'delsel') { S.crate = S.crate.filter(id => !view.sel.has(id)); view.sel.clear(); save(); bumpCrate(); renderList(); toast(T('removed_crate'), 'bin'); return; }
   if (row && act) {
     const id = row.dataset.id, t = DB.byId(id), a = act.dataset.act;
