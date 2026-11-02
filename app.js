@@ -312,7 +312,7 @@ function renderLanding() {
       <h2 class="sec-title reveal d1" style="width:100%;max-width:none"><span class="grad-dark">${T('ea_t1')}</span> <span style="color:#965635">${T('ea_t2')}</span></h2>
       <p class="sec-desc reveal d2" style="max-width:none;width:100%">${T('ea_p')}</p>
       <div class="ea-box reveal d3"><div class="lbl">${T('ea_opens')}</div>${countdownHTML()}${eaCount()}
-        <div style="display:flex;justify-content:center;margin-top:12px"><a class="btn btn-primary btn-lock" href="${S.logged ? '#early-access' : '#signup'}">${ic('padlock')}${T('ea_unlock')}</a></div></div>
+        <div style="display:flex;justify-content:center;margin-top:12px"><a class="btn btn-primary btn-lock" href="${S.logged ? '#early-access' : '#signup'}">${ic('padlockOpen')}${T('ea_unlock')}</a></div></div>
       <div class="ea-blur tl">${DB.early.slice(0, 5).map(t => trackRow(t)).join('')}</div>
     </section>
     <section class="sec container" id="s-how">
@@ -532,7 +532,7 @@ function appShellHTML(mini) {
       <div class="topbar"><label class="search">${ic('search')}<input id="q" placeholder="${T('search')}" value="${esc(view.q)}" autocomplete="off"><kbd>/</kbd></label></div>
       <div class="content" id="content"></div>
       ${mini ? '' : playerHTML()}
-      <nav class="tabbar">${NAV.map(([r, k, i]) => `<a href="#${r}" data-r="${r}">${ic(i)}<span>${k === 'weekly' ? 'Weekly' : k === 'top200' ? 'TOP 200' : T(k)}</span>${r === 'crate' ? `<span class="badge" id="crate-badge-m">${S.crate.length}</span>` : ''}</a>`).join('')}</nav>
+      <nav class="tabbar">${NAV.map(([r, k, i]) => `<a href="#${r}" data-r="${r}">${ic(i)}<span>${k === 'weekly' ? T('weekly_short') : T(k)}</span>${r === 'crate' ? `<span class="badge" id="crate-badge-m">${S.crate.length}</span>` : ''}</a>`).join('')}</nav>
     </div>`;
 }
 function playerHTML() {
@@ -574,7 +574,7 @@ function bindAppShell() {
   $('#pl-pp').addEventListener('click', () => { if (Audio.track) { Audio.toggle(); syncPlayState(); } });
   $('#pl-prev').addEventListener('click', () => nextTrack(-1));
   $('#pl-next').addEventListener('click', () => nextTrack(1));
-  $('#pl-rep').addEventListener('click', e => { P.repeat = !P.repeat; e.currentTarget.classList.toggle('on', P.repeat); toast(P.repeat ? 'Repeat on' : 'Repeat off', 'repeat'); });
+  $('#pl-rep').addEventListener('click', e => { P.repeat = !P.repeat; e.currentTarget.classList.toggle('on', P.repeat); toast(P.repeat ? T('repeat_on') : T('repeat_off'), 'repeat'); });
   $('#pl-dl').addEventListener('click', () => Audio.track && download([Audio.track.id]));
   $('#pl-crate').addEventListener('click', e => Audio.track && toggleCrate(Audio.track.id, $('#pl-cov')));
   $('#pl-cov').addEventListener('click', () => $('#player').classList.add('big'));
@@ -593,8 +593,8 @@ function togglePop(host, cls, html, after) {
 function acctPopHTML() {
   const lim = limit(), used = Math.min(S.used, lim);
   return `<div class="who"><span class="avatar" style="width:32px;height:32px"></span><div><b>${esc(S.first + ' ' + S.lastn)}</b><small>${esc(S.email)}</small></div></div>
-    <div class="mini-plan ${S.plan}" data-acc="subscription"><div class="r1"><span>${planName(S.plan)}</span><span>${S.cancelled ? 'Ends Oct 14' : T('renews')} ›</span></div><div class="num">${used} <small>/${lim} ${T('used')}</small></div><div class="bar"><i style="width:${used / lim * 100}%"></i></div><div class="left">${lim - used} ${T('dl_left')}</div></div>
-    ${S.plan !== 'ultra' ? `<button class="pop-item red" data-cp="1" style="margin-top:6px">${ic('up', '', 'transform:rotate(45deg)')}${S.plan === 'pro' ? 'Upgrade to ULTRA' : T('upgrade')}</button>` : ''}
+    <div class="mini-plan ${S.plan}" data-acc="subscription"><div class="r1"><span>${planName(S.plan)}</span><span>${S.cancelled ? T('ends') : T('renews')} ›</span></div><div class="num">${used} <small>/${lim} ${T('used')}</small></div><div class="bar"><i style="width:${used / lim * 100}%"></i></div><div class="left">${lim - used} ${T('dl_left')}</div></div>
+    ${S.plan !== 'ultra' ? `<button class="pop-item red" data-cp="1" style="margin-top:6px">${ic('up', '', 'transform:rotate(45deg)')}${S.plan === 'pro' ? T('upgrade_ultra') : T('upgrade')}</button>` : ''}
     <div class="pop-sep"></div>
     <button class="pop-item" data-acc="profile">${ic('user')}${T('my_account')}</button>
     <button class="pop-item" data-lang="1">${ic('globe')}${T('language')}<span class="end">${ic('flag' + S.flag, '', 'width:16px;height:16px')}</span></button>
@@ -645,7 +645,7 @@ function updateSelBtns() {
 function listBlock(o) { listOpts = o; return `<div class="tl">${headRow(o)}<div id="list"></div></div><div id="pgr"></div>`; }
 function homeHTML(mini) {
   const banners = [['b_top200.webp', 'top-200'], ['b_tech.webp', 'styles'], ['b_afro_wide.webp', 'top-200'], ['b_top200_wide.webp', 'top-200']];
-  const kindLabel = view.filters.kind === 'new' ? 'NEW EDITS' : T('all_edits');
+  const kindLabel = view.filters.kind === 'new' ? T('new_edits') : T('all_edits');
   return `<div class="view">
     <div class="carousel"><div class="car-track" id="car">${banners.map(([b, r]) => `<a class="car-item" href="#${r}"><img src="assets/${b}" alt=""></a>`).join('')}</div>
       <div class="car-pag" id="carpag"><button class="on" data-car="0"></button><button data-car="1"></button><button data-car="2"></button></div></div>
@@ -655,7 +655,7 @@ function homeHTML(mini) {
 }
 function lockCard(two) {
   return `<div class="lock-card"><div class="hd"><h3>${ic('crown')}${two ? T('lock_t2') : T('lock_t')}</h3><p>${T('lock_p')}</p></div>
-    <div class="bd">${countdownHTML()}${eaCount()}<button class="btn btn-primary btn-lock" data-cp="pro">${ic('padlock')}${T('ea_unlock')}</button></div></div>`;
+    <div class="bd">${countdownHTML()}${eaCount()}<button class="btn btn-primary btn-lock" data-cp="pro">${ic('padlockOpen')}${T('ea_unlock')}</button></div></div>`;
 }
 let carTimer;
 function renderAppView(r) {
@@ -672,7 +672,7 @@ function renderAppView(r) {
   } else if (r === 'weekly') {
     html = `<div class="view"><div class="list-head" style="margin-top:24px"><h2>${T('weekly').toUpperCase()}</h2>${filtersHTML()}<span class="grow"></span>${fmtSeg()}</div>
       <div class="group-h">${locked ? ic('padlock') : ''}${T('early')} <small>24 ${T('tracks')}</small><button class="icon-btn plain toggle-btn ${view.weeklyOpen ? '' : 'closed'}" data-wtog="1">${ic('chev')}</button></div>
-      <div id="wk-ea" ${view.weeklyOpen ? '' : 'hidden'}>${locked ? `<div class="locked-wrap" style="min-height:250px"><div class="blurred tl">${DB.early.slice(0, 4).map(t => trackRow(t)).join('')}</div><div class="lock-inline"><h3>${T('lock_t2')}</h3><p>${T('lock_p')}</p>${countdownHTML()}${eaCount()}<button class="btn btn-primary btn-lock" data-cp="pro">${ic('padlock')}${T('ea_unlock')}</button></div></div>` : `<div class="tl">${DB.early.slice(0, 5).map(t => trackRow(t)).join('')}</div>`}</div>
+      <div id="wk-ea" ${view.weeklyOpen ? '' : 'hidden'}>${locked ? `<div class="locked-wrap" style="min-height:250px"><div class="blurred tl">${DB.early.slice(0, 4).map(t => trackRow(t)).join('')}</div><div class="lock-inline"><h3>${T('lock_t2')}</h3><p>${T('lock_p')}</p>${countdownHTML()}${eaCount()}<button class="btn btn-primary btn-lock" data-cp="pro">${ic('padlockOpen')}${T('ea_unlock')}</button></div></div>` : `<div class="tl">${DB.early.slice(0, 5).map(t => trackRow(t)).join('')}</div>`}</div>
       <div class="group-h" style="margin-top:28px">${T('weekly')} <small>349 ${T('tracks')}</small></div>${listBlock({ source: () => filtered(DB.weekly), per: 20 })}</div>`;
   } else if (r === 'top-200') {
     const lbl = { all: T('all_time'), month: T('this_month'), week: T('this_week') }[view.topRange];
@@ -771,8 +771,8 @@ function openAccount(tab = 'profile') {
     const m = $('#accmain', ov); const lim = limit(), used = Math.min(S.used, lim);
     if (k === 'profile') m.innerHTML = `<h3>${T('profile')}</h3><div class="acc-panel"><div class="ph-row"><div class="ph" id="ph" ${S.photo ? `style="background-image:url(${S.photo})"` : ''}></div><div><label class="btn btn-light" style="height:32px;font-size:14px">${T('change_photo')}<input type="file" accept="image/*" id="phf" hidden></label><div style="font-size:10px;color:#8a8a8a;margin:6px 0 0 4px">${T('photo_hint')}</div></div><button class="btn btn-primary" id="savep" style="margin-left:auto;align-self:flex-start;height:30px;font-size:14px">${T('save')}</button></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:22px"><div class="field"><label>${T('first')}</label><input id="pf" value="${esc(S.first)}"></div><div class="field"><label>${T('last')}</label><input id="pl" value="${esc(S.lastn)}"></div><div class="field disabled" style="grid-column:1/-1"><label>${T('email')}</label><input value="${esc(S.email)}" disabled></div><div class="field" style="grid-column:1/-1"><label>${T('phone')}</label><div class="phone-row"><select><option>+33</option><option>+32</option><option>+41</option></select><input id="pp" value="${esc(S.phone)}"></div></div></div></div>`;
-    if (k === 'subscription') m.innerHTML = `<h3>${T('subscription')}</h3><div class="sub-card" style="--tint:${S.plan === 'pro' ? '#a1191b' : S.plan === 'ultra' ? '#7a5f52' : '#5a5150'}"><div class="r1"><span>${planName(S.plan)}</span><span>${S.cancelled ? 'Ends Oct 14' : T('renews')}${S.billing === 'yearly' ? ' · ' + T('yearly') : ''}</span></div><div class="num">${used} <small>/${lim} ${T('used')}</small></div><div class="bar"><i style="width:0"></i></div><div style="font-size:11px;margin-top:6px">${lim - used} ${T('dl_left')}</div><div class="btns"><button class="btn" data-cp="1">${T('change_plan')}</button><button class="btn red" id="toyear" ${S.billing === 'yearly' ? 'disabled style="opacity:.5"' : ''}>${T('switch_yearly')}</button></div></div>
-      <div class="acc-panel" style="margin-top:12px"><h3 style="margin:0 0 12px;font-size:16px">${T('billing')}</h3><div class="bill"><span class="mc"></span><div><b style="font-size:13px;font-weight:500">Mastercard •••• 4417</b><small>${T('card_exp')}</small></div><button class="btn btn-light" style="margin-left:auto;height:30px;font-size:13px" data-toast="Stripe customer portal (demo)">${T('edit')}</button></div></div>`;
+    if (k === 'subscription') m.innerHTML = `<h3>${T('subscription')}</h3><div class="sub-card" style="--tint:${S.plan === 'pro' ? '#a1191b' : S.plan === 'ultra' ? '#7a5f52' : '#5a5150'}"><div class="r1"><span>${planName(S.plan)}</span><span>${S.cancelled ? T('ends') : T('renews')}${S.billing === 'yearly' ? ' · ' + T('yearly') : ''}</span></div><div class="num">${used} <small>/${lim} ${T('used')}</small></div><div class="bar"><i style="width:0"></i></div><div style="font-size:11px;margin-top:6px">${lim - used} ${T('dl_left')}</div><div class="btns"><button class="btn" data-cp="1">${T('change_plan')}</button><button class="btn red" id="toyear" ${S.billing === 'yearly' ? 'disabled style="opacity:.5"' : ''}>${T('switch_yearly')}</button></div></div>
+      <div class="acc-panel" style="margin-top:12px"><h3 style="margin:0 0 12px;font-size:16px">${T('billing')}</h3><div class="bill"><span class="mc"></span><div><b style="font-size:13px;font-weight:500">Mastercard •••• 4417</b><small>${T('card_exp')}</small></div><button class="btn btn-light" style="margin-left:auto;height:30px;font-size:13px" data-toast="${T('stripe_portal')}">${T('edit')}</button></div></div>`;
     if (k === 'history') { const h = S.history; m.innerHTML = `<h3>${T('downloads_tab')}</h3><div class="acc-panel"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${seg('fmt', 'MP3', 'WAV', S.format === 'wav' ? 'b' : 'a')}</div><div style="font-size:11px;color:#6d6d6d;margin:12px 0 4px">${h.length + 234} ${T('dl_count')}</div><div class="dl-list">${(h.length ? h.map(x => x.id) : DB.tracks.slice(0, 6).map(t => t.id)).slice(0, 30).map(id => { const t = DB.byId(id); return `<div class="row trow-lite" data-id="${id}"><div class="cov" style="background-image:url(${DB.cover(t)})"></div><button class="pp" data-act="play" style="width:20px;color:var(--brand-ink)"><span class="ico" style="width:14px;height:14px">${PLAY}</span></button><div class="grow"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></div><button class="icon-btn plain" data-redl="${id}">${ic('download')}</button></div>`; }).join('')}</div></div>`; }
     if (k === 'prefs') m.innerHTML = `<h3>${T('preferences')}</h3><div class="acc-panel"><h3 style="margin:0 0 12px;font-size:16px">${T('default_format')}</h3><div class="fmt"><button data-fmt="mp3" class="${S.format === 'mp3' ? 'on' : ''}"><b>MP3</b><small>${T('mp3_p')}</small><span class="radio"></span></button><button data-fmt="wav" class="${S.format === 'wav' ? 'on' : ''}"><b>WAV</b><small>${T('wav_p')}</small><span class="radio"></span></button></div><div style="font-size:11px;color:#6d6d6d;margin-top:10px">${T('format_hint')}</div></div>
       <div class="acc-panel"><h3 style="margin:0 0 6px;font-size:16px">${T('language')}</h3><div style="font-size:11px;color:#6d6d6d;margin-bottom:6px">${T('display_lang')}</div><button class="field" style="flex-direction:row;align-items:center;gap:8px;width:100%;justify-content:flex-start;font-size:13px" data-lang="1">${ic('flag' + S.flag, '', 'width:16px;height:16px')}${langName(S.flag)}${ic('chev', '', 'width:20px;height:20px;margin-left:auto;transform:rotate(-90deg)')}</button></div>`;
@@ -790,11 +790,11 @@ function openAccount(tab = 'profile') {
 const langName = f => ({ UK: 'English', FR: 'Français', DE: 'Deutsch', ES: 'Español', PT: 'Português' })[f];
 function openLang() {
   const L = [['UK', 'English'], ['FR', 'French'], ['DE', 'Deutsch'], ['ES', 'Spanish'], ['PT', 'Portuguese']];
-  const ov = overlay(`<div class="lang-m"><button class="icon-btn m-close" data-close>${icClose}</button><h3>${T('language')}</h3><div class="lang-list">${L.map(([f, n]) => `<button data-f="${f}" class="${S.flag === f ? 'on' : ''}">${ic('flag' + f)}${S.lang === 'fr' ? ({ English: 'Anglais', French: 'Français', Deutsch: 'Allemand', Spanish: 'Espagnol', Portuguese: 'Portugais' })[n] : n}<span class="ck">${CHECK.replace('#fff', '#151515')}</span></button>`).join('')}</div></div>`, { light: true });
+  const ov = overlay(`<div class="lang-m"><button class="icon-btn m-close" data-close>${icClose}</button><h3>${T('language')}</h3><div class="lang-list">${L.map(([f, n]) => `<button data-f="${f}" class="${S.flag === f ? 'on' : ''}">${ic('flag' + f)}${T('lang_names')[f]}<span class="ck">${CHECK.replace('#fff', '#151515')}</span></button>`).join('')}</div></div>`, { light: true });
   $$('[data-f]', ov).forEach(b => b.addEventListener('click', () => {
-    S.flag = b.dataset.f; if (S.flag === 'UK') S.lang = 'en'; if (S.flag === 'FR') S.lang = 'fr'; save();
+    S.flag = b.dataset.f; S.lang = { UK: 'en', FR: 'fr', DE: 'de', ES: 'es', PT: 'pt' }[S.flag]; save();
     $$('[data-f]', ov).forEach(x => x.classList.toggle('on', x === b));
-    setTimeout(() => { ov._close(); rerenderAll(); if (!['UK', 'FR'].includes(S.flag)) toast(langName(S.flag) + ' — demo: UI text stays ' + (S.lang === 'fr' ? 'FR' : 'EN'), 'globe'); }, 350);
+    setTimeout(() => { ov._close(); rerenderAll(); }, 350);
   }));
 }
 function rerenderAll() { const h = location.hash.slice(1) || 'home'; current = null; route(); }
@@ -878,7 +878,7 @@ document.addEventListener('click', e => {
     if (id === 'style' || id === 'gstyle') showDD(dd, [{ label: T('all'), value: null, on: !f.style }].concat(DB.STYLES.map(s => ({ label: s, value: s, on: f.style === s }))), v => { f.style = v; rer(); });
     if (id === 'key') showDD(dd, [{ label: T('all'), value: null, on: !f.key }].concat(DB.KEYS.map(k => ({ label: k, value: k, on: f.key === k }))), v => { f.key = v; rer(); });
     if (id === 'bpm') showDD(dd, [{ label: T('all'), value: null, on: !f.bpm }].concat([[85, 100], [100, 110], [110, 120], [120, 126], [126, 140]].map(b => ({ label: b.join('–') + ' BPM', value: b, on: f.bpm && f.bpm[0] === b[0] }))), v => { f.bpm = v; rer(); });
-    if (id === 'kind') showDD(dd, [{ label: T('all_edits'), value: 'all', on: f.kind === 'all' }, { label: 'NEW EDITS', value: 'new', on: f.kind === 'new' }], v => { f.kind = v; rer(); });
+    if (id === 'kind') showDD(dd, [{ label: T('all_edits'), value: 'all', on: f.kind === 'all' }, { label: T('new_edits'), value: 'new', on: f.kind === 'new' }], v => { f.kind = v; rer(); });
     if (id === 'range') showDD(dd, [['all', T('all_time')], ['month', T('this_month')], ['week', T('this_week')]].map(([v, l]) => ({ label: l, value: v, on: view.topRange === v })), v => { view.topRange = v; rer(); });
     return;
   }
@@ -909,7 +909,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft' && t) { e.shiftKey ? nextTrack(-1) : Audio.seek(Audio.pos() - 10); }
   if ((e.key === 'c' || e.key === 'C') && t) toggleCrate(t.id, $('#pl-cov'));
   if ((e.key === 'd' || e.key === 'D') && t) download([t.id]);
-  if ((e.key === 'm' || e.key === 'M')) { const m = Audio.mute(); $('#pl-vol') && $('#pl-vol').classList.toggle('on', m); toast(m ? 'Muted' : 'Sound on', 'volume'); }
+  if ((e.key === 'm' || e.key === 'M')) { const m = Audio.mute(); $('#pl-vol') && $('#pl-vol').classList.toggle('on', m); toast(m ? T('muted') : T('sound_on'), 'volume'); }
 });
 addEventListener('resize', () => { placeSegThumbs(); const h = location.hash.slice(1); if (isAppRoute(h)) setNavActive(h); });
 
