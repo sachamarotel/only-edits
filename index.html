@@ -892,6 +892,19 @@ svg{display:block}
   .lock-inline{padding:0 4%}
   .toasts{bottom:160px}
   .acct-sheet{position:fixed;left:0;right:0;bottom:0;z-index:210}
+  .dd-backdrop{position:fixed;inset:0;z-index:290;background:rgba(0,0,0,.4);animation:fade .3s}
+  .dd-backdrop.out{animation:fadeout .25s forwards}
+  .dd-menu.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;min-width:0;max-height:75vh;overflow:auto;border-radius:24px 24px 0 0;padding:6px 16px calc(24px + env(safe-area-inset-bottom));z-index:300;animation:sheetIn .4s var(--ease);transform-origin:50% 100%}
+  .dd-menu.sheet.out{animation:sheetOut .25s forwards}
+  .dd-menu.sheet .m-sheet-handle{display:block;margin:4px auto 10px}
+  .dd-title{font-size:17px;font-weight:600;padding:4px 4px 10px}
+  .dd-menu.sheet>button{height:46px;font-size:15px;padding:0 8px;border-radius:10px}
+  .dd-menu.sheet.bpm-pop{width:auto}
+  .dd-menu.sheet .bp-head{margin-top:-34px;justify-content:flex-end;pointer-events:none}
+  .dd-menu.sheet .bp-head span{display:none}
+  .dd-menu.sheet .bp-slider{margin:18px 6px 4px}
+  .dd-menu.sheet .bp-presets button{padding:10px 0;font-size:13px}
+  .dd-menu.sheet .bp-foot{margin-top:18px;font-size:14px}
   .modal.acc-modal{height:92vh;display:flex;flex-direction:column}
   .acc-modal .acc{flex:1;min-height:0;flex-direction:column;width:100%}
   .acc-head{display:flex;align-items:center;padding:14px 20px 6px}

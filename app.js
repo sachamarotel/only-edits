@@ -227,7 +227,7 @@ function showDD(btn, items, onPick) {
   closeDD();
   const m = document.createElement('div'); m.className = 'dd-menu';
   m.innerHTML = items.map((it, i) => `<button data-i="${i}" class="${it.on ? 'on' : ''}">${esc(it.label)}</button>`).join('');
-  btn.parentElement.appendChild(m); btn.classList.add('open'); openDD = { m, btn };
+  mountDD(btn, m);
   m.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); const it = items[+b.dataset.i]; closeDD(); onPick(it.value); });
 }
 const BPM_MIN = 80, BPM_MAX = 140;
@@ -240,7 +240,7 @@ function showBpm(btn, f, rer) {
     <div class="bp-scale"><span>${BPM_MIN}</span><span>100</span><span>120</span><span>${BPM_MAX}</span></div>
     <div class="bp-presets">${[[90, 105], [105, 115], [118, 124], [124, 130]].map(p => `<button data-p="${p}">${p.join('–')}</button>`).join('')}</div>
     <div class="bp-foot"><button class="th-clear" id="bpreset">${T('reset_f')}</button><span id="bpcount"></span></div>`;
-  btn.parentElement.appendChild(m); btn.classList.add('open'); openDD = { m, btn };
+  mountDD(btn, m);
   const a = $('#bplo', m), b = $('#bphi', m);
   const draw = () => {
     const pa = (lo - BPM_MIN) / (BPM_MAX - BPM_MIN) * 100, pb = (hi - BPM_MIN) / (BPM_MAX - BPM_MIN) * 100;
@@ -259,8 +259,20 @@ function showBpm(btn, f, rer) {
   m.addEventListener('click', e => { e.stopPropagation(); const p = e.target.closest('[data-p]'); if (p) { [lo, hi] = p.dataset.p.split(',').map(Number); draw(); apply(); } if (e.target.closest('#bpreset')) { lo = BPM_MIN; hi = BPM_MAX; draw(); apply(); } });
   draw();
 }
-function closeDD() { if (openDD) { openDD.m.remove(); openDD.btn.classList.remove('open'); openDD = null; } }
-document.addEventListener('click', e => { if (openDD && !e.target.closest('.dd')) closeDD(); });
+function mountDD(btn, m) {
+  btn.classList.add('open');
+  if (isMobile()) {
+    const bd = document.createElement('div'); bd.className = 'dd-backdrop';
+    m.classList.add('sheet'); m.insertAdjacentHTML('afterbegin', `<div class="m-sheet-handle"></div><div class="dd-title">${esc(btn.dataset.dd === 'bpm' ? 'BPM' : btn.textContent.trim())}</div>`);
+    document.body.append(bd, m); openDD = { m, btn, bd };
+    bd.addEventListener('click', e => { e.stopPropagation(); closeDD(); });
+  } else { btn.parentElement.appendChild(m); openDD = { m, btn }; }
+}
+function closeDD() {
+  if (!openDD) return; const { m, btn, bd } = openDD; openDD = null; btn.classList.remove('open');
+  if (bd) { m.classList.add('out'); bd.classList.add('out'); setTimeout(() => { m.remove(); bd.remove(); }, 250); } else m.remove();
+}
+document.addEventListener('click', e => { if (openDD && !e.target.closest('.dd, .dd-menu')) closeDD(); });
 
 /* ---------------- Landing ---------------- */
 function lpHeader() {
