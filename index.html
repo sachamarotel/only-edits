@@ -966,6 +966,26 @@ svg{display:block}
   .acct-sheet-in .pop-item:first-of-type{margin-top:10px!important}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- CTA hover: left-to-right fill ---------- */
+.btn{isolation:isolate;--hov:rgba(0,0,0,.08)}
+.btn::before{content:'';position:absolute;inset:-1px;z-index:-1;background:var(--hov);border-radius:inherit;transform:scaleX(0);transform-origin:left center;transition:transform .5s var(--ease)}
+.btn:hover::before{transform:scaleX(1)}
+.btn:disabled::before{display:none}
+.btn .shine{display:none}
+.btn-primary{--hov:#b8230b}.btn.btn-primary:hover{background:var(--brand)}
+.btn-white{--hov:#ffd9cf}
+.btn-glass{--hov:rgba(255,255,255,.22)}.btn.btn-glass:hover{background:rgba(244,244,244,.3)}
+.lp-actions .btn-glass{--hov:rgba(0,0,0,.08)}
+.btn-light{--hov:#fff}.btn.btn-light:hover{background:rgba(244,244,244,.9)}
+.btn-dark{--hov:#3a3a3a}.btn.btn-dark:hover{background:#1c1c1c}
+.plan .btn-darkglass{--hov:#3a3a3a}.plan .btn-darkglass:hover{background:rgba(20,20,20,.85)}
+.btn-google{--hov:#e2e2e2}.btn.btn-google:hover{background:#f1f1f1}
+.verify .btn{--hov:#ececec}.verify .btn:hover{background:#fff}
+.btn-outline{--hov:rgba(235,47,18,.1)}.btn-outline.gray{--hov:rgba(0,0,0,.06)}
+.btn-keep{--hov:#eef3fc}.btn-cancel{--hov:#fdebe7}
+.vcard .btn{--hov:rgba(255,255,255,.25)}
+.sub-card .btns .btn{--hov:#f1f1f1}
 </style>
 </head>
 <body>
