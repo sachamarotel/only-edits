@@ -50,7 +50,12 @@
   const top = tracks.filter(t => !t.early).slice().sort((a, b) => b.plays - a.plays).slice(0, 200);
 
   const STYLE_CARDS = ['Chillwave', 'Synthpop', 'Indie Rock', 'Lo-fi Hip Hop', 'Funk', 'Ambient', 'Electro Swing', 'Post-Rock', 'Deep House', 'Progressive Trance'];
-  const GENRES = ['Afro House', 'House', 'Tech House', 'Disco House', 'Latin House', 'Deep House', 'Melodic House', 'Electro House', 'Melodic Techno', 'Arabic House'];
+  const GENRES = [
+    { name: 'Afro House', img: 'ba1', tint: '#d04a24', h: 150 }, { name: 'House', img: 'ba3', tint: '#ffa72b', h: 216 },
+    { name: 'Tech House', img: 'ba6', tint: '#ff6c22', h: 216 }, { name: 'Disco House', img: 'ba2', tint: '#ffd000', h: 216 },
+    { name: 'Latin House', img: 'ba5', tint: '#ff6c22', h: 216 }, { name: 'Deep House', img: 'ba7', tint: '#d04a24', h: 216 },
+    { name: 'Melodic House', img: 'ba8', tint: '#d04a24', h: 216 }, { name: 'Electro House', img: 'ba9', tint: '#ffb82b', h: 216 },
+    { name: 'Melodic Techno', img: 'ba6', tint: '#ff205f', h: 216 }, { name: 'Arabic House', img: 'ba9', tint: '#ffb82b', h: 216 }];
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 
   window.DB = { tracks, early, weekly, top, STYLES, KEYS, STYLE_CARDS, GENRES, slug, COVERS,

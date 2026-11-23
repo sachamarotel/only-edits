@@ -109,7 +109,7 @@ svg{display:block}
 .burger{display:none}
 
 .hero{position:relative;height:898px;background:var(--night);overflow:hidden;color:#fff;padding-top:80px}
-.hero-bg{position:absolute;left:50%;top:-6px;width:1550px;height:920px;transform:translateX(-50%);background:url(assets/hero.webp) center/cover no-repeat;will-change:transform}
+.hero-bg{position:absolute;left:50%;top:-6px;width:1550px;height:920px;transform:translateX(-50%);background:url(assets/hero2.webp) center/cover no-repeat;will-change:transform}
 .hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,rgba(255,120,60,.18),transparent 70%);mix-blend-mode:screen;animation:breathe 6s ease-in-out infinite}
 .hero-sweep{position:absolute;left:50%;top:150px;width:980px;height:500px;transform:translateX(-50%);border-radius:500px 500px 0 0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
 .hero-sweep::before{content:'';position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,170,120,.22),transparent);animation:sweep 7s var(--ease) infinite 1.2s}
@@ -153,8 +153,7 @@ svg{display:block}
 .vcard .btn{height:46px;align-self:flex-start;padding:0 24px 0 12px;font-size:15px;color:#fff;background:rgba(244,244,244,.3);border-color:rgba(255,255,255,.3);backdrop-filter:blur(17px)}
 .vcard .btn .ico{width:20px;height:20px}
 .stack{position:absolute;right:30px;bottom:-30px;width:452px;height:396px}
-.stack{mix-blend-mode:color-burn;opacity:.63}
-.stack .art{position:absolute;width:250px;height:250px;border-radius:7px;background:url(assets/oe_card.webp) center/108% no-repeat;box-shadow:inset 0 0 4px #000,6px 3px 9.3px rgba(0,0,0,.33);transition:transform .7s var(--spring)}
+.stack .art{position:absolute;width:250px;height:250px;border-radius:7px;background:radial-gradient(130% 90% at 50% -10%,#c4161c 0%,#6d0b0e 38%,#1c0204 72%,#0b0102 100%);box-shadow:inset 0 0 4px #000,6px 3px 9.3px rgba(0,0,0,.33);display:flex;align-items:center;justify-content:center;transition:transform .7s var(--spring)}
 .stack .a0{left:243px;top:22px}.stack .a1{left:203px;top:50px}.stack .a2{left:160px;top:76px}.stack .a3{left:119px;top:100px}.stack .a4{left:78px;top:132px}
 .v-main:hover .stack .a0{transform:translate(40px,-26px) rotate(10deg)}
 .v-main:hover .stack .a1{transform:translate(26px,-16px) rotate(6deg)}
@@ -1027,9 +1026,76 @@ svg{display:block}
   .wl-form input,.wl-form .btn{width:100%;height:46px}
   .wl-proof{width:100%;margin-top:40px}
 }
+
+/* ---------- Vault: crisp Only Edits cards ---------- */
+.oe-mark{width:146px;height:86px;display:block;filter:drop-shadow(0 0 6px rgba(255,40,20,.9)) drop-shadow(0 0 18px rgba(255,40,20,.45))}
+.oe-mark svg{width:100%;height:100%;overflow:visible}
+.oe-mark svg path{fill:rgba(120,6,6,.55)!important;stroke:#ff3a24;stroke-width:.45px;vector-effect:non-scaling-stroke;stroke-width:1.6px}
+.stack .art{animation:cardGlow 4s ease-in-out infinite}
+.stack .a1{animation-delay:.3s}.stack .a2{animation-delay:.6s}.stack .a3{animation-delay:.9s}.stack .a4{animation-delay:1.2s}
+@keyframes cardGlow{50%{filter:brightness(1.18)}}
+
+/* ---------- Genres with live text ---------- */
+.gcard.gtext{display:block;isolation:isolate}
+.gcard.gtext img{position:absolute;left:-21px;top:-3px;width:268px;max-width:none;height:auto;object-fit:cover}
+.g-ov{position:absolute;inset:0;background:var(--tint);mix-blend-mode:hard-light}
+.g-ov::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.7))}
+.g-name{position:absolute;left:12px;right:10px;bottom:12px;color:#fff;font-size:23px;line-height:.95;font-weight:600;font-variation-settings:"wdth" 121;font-style:oblique 5deg;letter-spacing:0}
+@media (max-width:1180px){.g-name{font-size:19px}}
+@media (max-width:760px){.g-name{font-size:17px;left:9px;bottom:9px}.gcard.gtext img{width:120%;left:-10%}}
+
+/* ---------- Reviews (Figma v2) ---------- */
+.rcard{background:rgba(0,0,0,.5);background-image:linear-gradient(rgba(115,16,1,.2),rgba(115,16,1,.2));background-blend-mode:screen;border:1px solid rgba(0,0,0,.3);backdrop-filter:blur(81px);-webkit-backdrop-filter:blur(81px);padding:25px;justify-content:flex-start;gap:12px}
+.rstack{background:radial-gradient(70% 90% at 50% 50%,#4a0a03,#160301 70%);border-radius:17px}
+.rcard::before{display:none}
+.rcard h4{font-size:32px;font-weight:500;font-variation-settings:"wdth" 105;opacity:1;line-height:1.25}
+.rcard q{font-size:24px;font-weight:600;line-height:1.25}
+.rcard .who,.rcard .dt{font-size:14px;font-weight:500;opacity:.75}
+.rcard .stars{font-weight:500;font-size:14px}
+@media (max-width:760px){.rcard h4{font-size:22px}.rcard q{font-size:16px}}
+
+/* ---------- Footer (Figma v2) ---------- */
+.footer{background:#070100;border-top:1px solid #1b1b1b}
+.f-brand .brand{gap:8px}
+.f-brand .brand .ico{width:34px;height:20px}
+.f-brand p{color:#8b8b8b}
+.f-col h5{color:#a8a8a8}
+.f-col a{color:#e0e0e0}
+.f-bot{border-top-color:rgba(235,47,18,.45);color:#8b8b8b}
+
+/* ---------- Hero animated background ---------- */
+@property --sw{syntax:'<percentage>';inherits:false;initial-value:-15%}
+.ha-stage{position:absolute;left:0;top:0;width:1512px;height:878px;transform-origin:0 0;transform:scale(1.0251);display:none}
+.hero-bg.anim{background-image:none;background-color:#000}
+.hero-bg.anim .ha-stage{display:block}
+.hero-bg.anim::after{display:none}
+.hero.anim-on .hero-sweep{display:none}
+.ha-scene{position:absolute;inset:0}
+.ha-dark,.ha-ring{position:absolute;inset:0;background:url(assets/hero2.webp) 0 0/1512px 878px no-repeat}
+.ha-dark{filter:brightness(.32) saturate(.9)}
+.ha-ring{--sw:-15%;-webkit-mask-image:var(--band),linear-gradient(90deg,#000 calc(var(--sw) - 14%),transparent var(--sw));mask-image:var(--band),linear-gradient(90deg,#000 calc(var(--sw) - 14%),transparent var(--sw));-webkit-mask-composite:source-in;mask-composite:intersect;animation:ringSweep 13s cubic-bezier(.45,.05,.35,1) infinite}
+.ha-ring.r0{--band:radial-gradient(circle at 748px 633px,transparent 0px,#000 6px,#000 215px,transparent 229px);animation-name:ringSweep0}
+@keyframes ringSweep0{0%,4%{--sw:-15%;opacity:1}20%{--sw:120%}82%{--sw:120%;opacity:1}94%,100%{--sw:120%;opacity:0}}
+.ha-ring.r1{--band:radial-gradient(circle at 748px 633px,transparent 207px,#000 221px,#000 310px,transparent 324px);animation-name:ringSweep1}
+@keyframes ringSweep1{0%,16%{--sw:-15%;opacity:1}32%{--sw:120%}82%{--sw:120%;opacity:1}94%,100%{--sw:120%;opacity:0}}
+.ha-ring.r2{--band:radial-gradient(circle at 748px 633px,transparent 302px,#000 316px,#000 350px,transparent 364px);animation-name:ringSweep2}
+@keyframes ringSweep2{0%,28%{--sw:-15%;opacity:1}44%{--sw:120%}82%{--sw:120%;opacity:1}94%,100%{--sw:120%;opacity:0}}
+.ha-ring.r3{--band:radial-gradient(circle at 748px 633px,transparent 342px,#000 356px,#000 410px,transparent 424px);animation-name:ringSweep3}
+@keyframes ringSweep3{0%,40%{--sw:-15%;opacity:1}56%{--sw:120%}82%{--sw:120%;opacity:1}94%,100%{--sw:120%;opacity:0}}
+.ha-ring.r4{--band:radial-gradient(circle at 748px 633px,transparent 402px,#000 416px,#000 530px,transparent 544px);animation-name:ringSweep4}
+@keyframes ringSweep4{0%,52%{--sw:-15%;opacity:1}68%{--sw:120%}82%{--sw:120%;opacity:1}94%,100%{--sw:120%;opacity:0}}
+.ha-water{-webkit-mask-image:linear-gradient(180deg,transparent 664px,#000 700px),linear-gradient(90deg,#000 365px,transparent 372px,transparent 405px,#000 412px,#000 1098px,transparent 1105px,transparent 1135px,#000 1142px);mask-image:linear-gradient(180deg,transparent 664px,#000 700px),linear-gradient(90deg,#000 365px,transparent 372px,transparent 405px,#000 412px,#000 1098px,transparent 1105px,transparent 1135px,#000 1142px);-webkit-mask-composite:source-in;mask-composite:intersect;filter:url(#oe-ripple)}
+.hero-toggle{position:absolute;right:28px;top:110px;z-index:6;display:flex;align-items:center;gap:8px;height:32px;padding:0 14px 0 10px;border-radius:30px;background:rgba(244,244,244,.16);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:500;backdrop-filter:blur(10px);transition:background .25s}
+.hero-toggle:hover{background:rgba(244,244,244,.28)}
+.ht-dot{width:22px;height:13px;border-radius:10px;background:rgba(255,255,255,.3);position:relative;transition:background .25s}
+.ht-dot::after{content:'';position:absolute;left:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff;transition:transform .3s var(--spring)}
+.hero-toggle.on .ht-dot{background:var(--brand)}
+.hero-toggle.on .ht-dot::after{transform:translateX(9px)}
+@media (max-width:760px){.ha-stage{transform:scale(.7937)}.hero-toggle{top:auto;bottom:64px;right:50%;transform:translateX(50%)}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="oe-ripple" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.0035 0.045" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="16s" values="0.0035 0.045;0.0045 0.055;0.0035 0.045" repeatCount="indefinite"/></feTurbulence><feOffset in="n" dx="0" dy="0" result="m"><animate attributeName="dx" dur="9s" values="0;24;0" repeatCount="indefinite"/></feOffset><feDisplacementMap in="SourceGraphic" in2="m" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="root"></div>
 <div class="toasts" id="toasts"></div>
 <script src="icons.js"></script>

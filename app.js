@@ -308,14 +308,30 @@ function seg(id, a, b, val, extra = '') {
   return `<div class="seg ${extra}" data-seg="${id}"><span class="thumb"></span><button data-v="a" class="${val === 'a' ? 'on' : ''}">${a}</button><button data-v="b" class="${val === 'b' ? 'on' : ''}">${b}</button></div>`;
 }
 function placeSegThumbs(root = document) { $$('.seg', root).forEach(s => { const on = $('button.on', s), th = $('.thumb', s); if (on && th) { th.style.left = on.offsetLeft + 'px'; th.style.width = on.offsetWidth + 'px'; } }); }
-function reviewCards(list) { return list.map((r, i) => `<div class="rcard p${Math.min(i, 2)}" data-i="${i}"><h4>${esc(r[0])}</h4><div class="stars">${[0, 1, 2, 3, 4].map(k => ic('star', k < r[1] ? '' : 'off')).join('')}<span style="margin-left:8px">${r[1]}/5</span></div><q>${esc(r[2])}</q><div class="who">${esc(r[3])}</div><div class="dt">${r[4]}</div></div>`).join(''); }
+function reviewCards(list) {
+  list = T('reviews2'); return list.map((r, i) => `<div class="rcard p${Math.min(i, 2)}" data-i="${i}"><h4>${esc(r[0])}</h4><div class="stars">${[0, 1, 2, 3, 4].map(k => ic('star', k < r[1] ? '' : 'off')).join('')}<span style="margin-left:8px">${r[1]}/5</span></div><q>${esc(r[2])}</q><div class="who">${esc(r[3])}</div><div class="dt">${r[4]}</div></div>`).join(''); }
 
+function heroStage() {
+  const scene = cls => `<div class="ha-scene ${cls}"><div class="ha-dark"></div><div class="ha-ring r0"></div><div class="ha-ring r1"></div><div class="ha-ring r2"></div><div class="ha-ring r3"></div><div class="ha-ring r4"></div></div>`;
+  return `<div class="ha-stage">${scene('ha-base')}${scene('ha-water')}</div>`;
+}
+function bindHeroToggle() {
+  const b = $('#hero-toggle'); if (!b) return;
+  b.addEventListener('click', () => {
+    S.heroAnim = !S.heroAnim; save();
+    $('#hero-bg').classList.toggle('anim', S.heroAnim);
+    $('.ht-lbl', b).textContent = S.heroAnim ? T('hero_anim_on') : T('hero_anim_off');
+    b.classList.toggle('on', S.heroAnim); $('#hero').classList.toggle('anim-on', S.heroAnim);
+  });
+  b.classList.toggle('on', !!S.heroAnim); $('#hero').classList.toggle('anim-on', !!S.heroAnim);
+}
 function renderLanding() {
-  const genres = DB.GENRES.map(g => `<a class="gcard reveal" href="${S.logged ? '#styles' : '#signup'}"><img src="assets/g_${DB.slug(g)}.webp" alt="${esc(g.replace(/ \d$/, ''))}" loading="lazy"></a>`).join('');
+  const genres = DB.GENRES.map(g => `<a class="gcard gtext reveal" href="${S.logged ? '#styles' : '#signup'}" style="--tint:${g.tint}"><img src="assets/${g.img}.webp" alt="" loading="lazy" style="height:${g.h}px"><span class="g-ov"></span><span class="g-name">${esc(g.name)}</span></a>`).join('');
   $('#root').innerHTML = `<div class="lp">
   ${lpHeader()}
   <section class="hero" id="hero">
-    <div class="hero-bg" id="hero-bg"></div><div class="hero-sweep"></div>
+    <div class="hero-bg ${S.heroAnim ? 'anim' : ''}" id="hero-bg">${heroStage()}</div><div class="hero-sweep"></div>
+    <button class="hero-toggle" id="hero-toggle"><span class="ht-dot"></span><span class="ht-lbl">${S.heroAnim ? T('hero_anim_on') : T('hero_anim_off')}</span></button>
     <div class="hero-content">
       <div class="hero-brand reveal">${ic('logoHero')}<span class="grad-light wide">ONLY EDITS</span></div>
       <h1 class="grad-light reveal d1">${T('hero_t1')}<br>${T('hero_t2')}</h1>
@@ -333,7 +349,7 @@ function renderLanding() {
       <p class="sec-desc reveal d2">${T('vault_p')}</p>
       <div class="vault reveal d3">
         <div class="vcard v-main"><div style="max-width:220px"><div class="count"><span data-count="15400">0</span>+</div><p style="margin-top:10px">${T('vault_count')}</p></div>
-          <div class="stack">${[0, 1, 2, 3, 4].map(i => `<div class="art a${i}"></div>`).join('')}</div>
+          <div class="stack">${[0, 1, 2, 3, 4].map(i => `<div class="art a${i}"><span class="oe-mark">${ICONS.logo}</span></div>`).join('')}</div>
           <a class="btn" href="${S.logged ? '#app' : '#signup'}">${ic('arrow')}${T('discover').toUpperCase()}</a></div>
         <div class="v-col">
           <div class="vcard v-fresh"><div class="vimg"></div><div><h3>${T('fresh')}</h3><p style="margin-top:10px">${T('fresh_p')}</p></div><a class="btn" href="${S.logged ? '#weekly' : '#signup'}">${ic('arrow')}${T('discover').toUpperCase()}</a></div>
@@ -390,6 +406,7 @@ function renderLanding() {
   const pi = $('#preview-inner');
   if (pi && !isMobile()) { pi.innerHTML = `<div class="app app-mini" style="position:relative;height:802px;width:1312px">${appShellHTML(true)}</div>`; $('.content', pi).innerHTML = homeHTML(true); }
   bindLanding();
+  bindHeroToggle();
   syncPlayState();
 }
 /* ---------------- Early access waitlist landing ---------------- */
@@ -422,7 +439,7 @@ function renderWaitlist(done) {
 
 function footer() {
   return `<footer class="footer"><div class="container">
-    <div class="f-top"><div class="f-brand"><a class="brand" href="#home"><span class="ico spinner-mark">${(ICONS.brandMark || '')}</span><span class="grad-light">ONLY EDITS</span></a><p>${T('f_desc')}</p></div>
+    <div class="f-top"><div class="f-brand"><a class="brand" href="#home">${ic('logoHero')}<span class="grad-light wide">ONLY EDITS</span></a><p>${T('f_desc')}</p></div>
       <div class="f-col"><h5>${T('f_platform')}</h5><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? '#weekly' : '#signup'}">${T('f_crate')}</a></div>
       <div class="f-col"><h5>${T('f_resources')}</h5><a href="#vault">${T('f_how')}</a><a href="#plans">${T('f_formats')}</a><a href="#home" data-toast="support@onlyedits.com">${T('f_help')}</a></div>
       <div class="f-col"><h5>${T('f_company')}</h5><a href="#home">${T('f_about')}</a><a href="#home" data-toast="support@onlyedits.com">${T('f_support')}</a><a href="#home">${T('f_terms')}</a></div></div>
