@@ -1,5 +1,6 @@
 /* Extra keys (EN/FR) + full ES / DE / PT translations */
 Object.assign(window.I18N.en, {
+  wl_badge: 'Early access · Opening soon', wl_badge2: "You're on the list", wl_t1: 'Get the edits before everyone else.', wl_t2: "You're in. Watch your inbox.", wl_p1: 'Only Edits opens soon: a record pool of hand-picked edits, tested in real sets. Drop your email to be one of the first DJs in.', wl_p2: "We'll email your invite as soon as early access opens. Until then, the team keeps digging for edits your crowd hasn't heard yet.", wl_ph: 'Enter your email', wl_cta: 'Get early access', wl_note: 'Free to join. No spam, just your invite.', wl_err: 'Please enter a valid email.', wl_pr1: 'selected edits', wl_pr2t: 'Thursdays', wl_pr2: 'new drops, weekly', wl_pr3: 'sorted for your set', wl_change: 'Use another email', cta_btn: 'Test Only Edits',
   swipe_hint: 'Tip: swipe a track to the right to select it',
   reset_f: 'Reset',
   add_crate_sel: 'Add to crate', added_n: 'edits added to your crate', already_crate: 'Already in your crate',
@@ -8,6 +9,7 @@ Object.assign(window.I18N.en, {
   lang_names: { UK: 'English', FR: 'French', DE: 'German', ES: 'Spanish', PT: 'Portuguese' }
 });
 Object.assign(window.I18N.fr, {
+  wl_badge: 'Accès anticipé · Ouverture prochaine', wl_badge2: 'Tu es sur la liste', wl_t1: 'Reçois les edits avant tout le monde.', wl_t2: 'C\'est bon. Surveille ta boîte mail.', wl_p1: 'Only Edits ouvre bientôt : un record pool d\'edits triés sur le volet, testés en conditions réelles. Laisse ton e-mail pour faire partie des premiers DJs.', wl_p2: 'On t\'envoie ton invitation dès l\'ouverture de l\'accès anticipé. D\'ici là, l\'équipe continue de dénicher des edits que ton public n\'a jamais entendus.', wl_ph: 'Ton adresse e-mail', wl_cta: 'Obtenir l\'accès anticipé', wl_note: 'Gratuit. Pas de spam, juste ton invitation.', wl_err: 'Entre une adresse e-mail valide.', wl_pr1: 'edits sélectionnés', wl_pr2t: 'Le jeudi', wl_pr2: 'nouveautés chaque semaine', wl_pr3: 'triés pour ton set', wl_change: 'Utiliser une autre adresse', cta_btn: 'Tester Only Edits',
   swipe_hint: 'Astuce : glisse un track vers la droite pour le sélectionner',
   reset_f: 'Réinitialiser',
   add_crate_sel: 'Ajouter à la crate', added_n: 'edits ajoutés à ta crate', already_crate: 'Déjà dans ta crate',
@@ -17,6 +19,7 @@ Object.assign(window.I18N.fr, {
 });
 
 window.I18N.es = {
+  wl_badge: 'Acceso anticipado · Muy pronto', wl_badge2: 'Ya estás en la lista', wl_t1: 'Consigue los edits antes que nadie.', wl_t2: 'Ya estás dentro. Revisa tu correo.', wl_p1: 'Only Edits abre pronto: un record pool de edits seleccionados a mano y probados en sets reales. Deja tu e-mail para ser de los primeros DJs.', wl_p2: 'Te enviaremos tu invitación en cuanto abra el acceso anticipado. Mientras tanto, el equipo sigue buscando edits que tu público aún no ha escuchado.', wl_ph: 'Tu e-mail', wl_cta: 'Obtener acceso anticipado', wl_note: 'Gratis. Sin spam, solo tu invitación.', wl_err: 'Introduce un e-mail válido.', wl_pr1: 'edits seleccionados', wl_pr2t: 'Los jueves', wl_pr2: 'novedades cada semana', wl_pr3: 'ordenados para tu set', wl_change: 'Usar otro e-mail', cta_btn: 'Probar Only Edits',
   swipe_hint: 'Consejo: desliza un track a la derecha para seleccionarlo',
   reset_f: 'Restablecer',
   add_crate_sel: 'Añadir a la crate', added_n: 'edits añadidos a tu crate', already_crate: 'Ya están en tu crate',
@@ -61,6 +64,7 @@ window.I18N.es = {
 };
 
 window.I18N.de = {
+  wl_badge: 'Early Access · Bald verfügbar', wl_badge2: 'Du stehst auf der Liste', wl_t1: 'Hol dir die Edits vor allen anderen.', wl_t2: 'Du bist dabei. Check dein Postfach.', wl_p1: 'Only Edits startet bald: ein Record Pool mit handverlesenen Edits, getestet in echten Sets. Trag deine E-Mail ein und gehör zu den ersten DJs.', wl_p2: 'Wir schicken dir deine Einladung, sobald der Early Access startet. Bis dahin sucht das Team weiter nach Edits, die dein Publikum noch nicht kennt.', wl_ph: 'Deine E-Mail', wl_cta: 'Early Access sichern', wl_note: 'Kostenlos. Kein Spam, nur deine Einladung.', wl_err: 'Bitte gib eine gültige E-Mail ein.', wl_pr1: 'ausgewählte Edits', wl_pr2t: 'Donnerstags', wl_pr2: 'neue Drops, wöchentlich', wl_pr3: 'sortiert für dein Set', wl_change: 'Andere E-Mail verwenden', cta_btn: 'Only Edits testen',
   swipe_hint: 'Tipp: Wische einen Track nach rechts, um ihn auszuwählen',
   reset_f: 'Zurücksetzen',
   add_crate_sel: 'Zur Crate hinzufügen', added_n: 'Edits zu deiner Crate hinzugefügt', already_crate: 'Schon in deiner Crate',
@@ -105,6 +109,7 @@ window.I18N.de = {
 };
 
 window.I18N.pt = {
+  wl_badge: 'Acesso antecipado · Em breve', wl_badge2: 'Já estás na lista', wl_t1: 'Recebe os edits antes de toda a gente.', wl_t2: 'Estás dentro. Vê o teu e-mail.', wl_p1: 'O Only Edits abre em breve: um record pool de edits escolhidos a dedo e testados em sets reais. Deixa o teu e-mail para seres dos primeiros DJs.', wl_p2: 'Enviamos-te o convite assim que o acesso antecipado abrir. Até lá, a equipa continua à procura de edits que o teu público ainda não ouviu.', wl_ph: 'O teu e-mail', wl_cta: 'Obter acesso antecipado', wl_note: 'Grátis. Sem spam, só o teu convite.', wl_err: 'Introduz um e-mail válido.', wl_pr1: 'edits selecionados', wl_pr2t: 'Às quintas', wl_pr2: 'novidades todas as semanas', wl_pr3: 'ordenados para o teu set', wl_change: 'Usar outro e-mail', cta_btn: 'Experimentar Only Edits',
   swipe_hint: 'Dica: desliza um track para a direita para o selecionar',
   reset_f: 'Repor',
   add_crate_sel: 'Adicionar à crate', added_n: 'edits adicionados à tua crate', already_crate: 'Já estão na tua crate',

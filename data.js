@@ -50,7 +50,7 @@
   const top = tracks.filter(t => !t.early).slice().sort((a, b) => b.plays - a.plays).slice(0, 200);
 
   const STYLE_CARDS = ['Chillwave', 'Synthpop', 'Indie Rock', 'Lo-fi Hip Hop', 'Funk', 'Ambient', 'Electro Swing', 'Post-Rock', 'Deep House', 'Progressive Trance'];
-  const GENRES = ['Dreamwave', 'Lo-fi Beats', 'Ambient Chill', 'Synthwave Vibes', 'Downtempo Grooves', 'Soft Electronica', 'Nu-Disco Beats', 'Mellow House', 'Mellow House 2', 'Mellow House 3'];
+  const GENRES = ['Afro House', 'House', 'Tech House', 'Disco House', 'Latin House', 'Deep House', 'Melodic House', 'Electro House', 'Melodic Techno', 'Arabic House'];
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 
   window.DB = { tracks, early, weekly, top, STYLES, KEYS, STYLE_CARDS, GENRES, slug, COVERS,

@@ -169,12 +169,13 @@ function route() {
   } else if (r === 'pricing' || r === 'checkout') {
     if (current !== 'pricing') { renderPricingPage(); current = 'pricing'; }
     if (r === 'checkout') openCheckout(S.pendingPlan || 'pro');
-  } else if (r === 'success') { renderLandingIfNeeded(); showSuccess(); }
+  } else if (r === 'waitlist' || r === 'waitlist-done') { if (current !== r) { renderWaitlist(r === 'waitlist-done'); current = r; } }
+  else if (r === 'success') { renderLandingIfNeeded(); showSuccess(); }
   else if (r === 'onboarding') { renderLandingIfNeeded(); showOnboarding(); }
   else {
     renderLandingIfNeeded();
     if (r === 'signup') openAuth('signup'); else if (r === 'login') openAuth('login'); else if (r === 'verify') openVerify();
-    else if (['vault', 'genres', 'this-week', 'plans'].includes(r)) { const el = document.getElementById('s-' + r); el && el.scrollIntoView({ behavior: 'smooth' }); }
+    else if (['vault', 'genres', 'early', 'plans'].includes(r)) { const el = document.getElementById('s-' + r); el && el.scrollIntoView({ behavior: 'smooth' }); }
   }
   document.documentElement.lang = S.lang;
 }
@@ -279,7 +280,7 @@ document.addEventListener('click', e => { if (openDD && !e.target.closest('.dd, 
 function lpHeader() {
   return `<header class="lp-header" id="lph">
     <a class="brand" href="#home">${ic('logo')}ONLY EDITS</a>
-    <nav class="lp-nav"><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="#this-week">${T('nav_week')}</a></nav>
+    <nav class="lp-nav"><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? '#weekly' : '#signup'}">${T('nav_week')}</a></nav>
     <div class="lp-actions">${S.logged ? `<a class="btn btn-primary" href="#app">${T('home')} →</a>` : `<a class="btn btn-glass" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup"><span class="shine"></span>${T('signup')}</a>`}</div>
     <button class="burger" id="burger" aria-label="menu"><i></i></button>
   </header>`;
@@ -332,7 +333,7 @@ function renderLanding() {
       <p class="sec-desc reveal d2">${T('vault_p')}</p>
       <div class="vault reveal d3">
         <div class="vcard v-main"><div style="max-width:220px"><div class="count"><span data-count="15400">0</span>+</div><p style="margin-top:10px">${T('vault_count')}</p></div>
-          <div class="stack">${[5, 4, 3, 2, 1].map((k, i) => `<div class="art a${i}" style="background-image:url(assets/stack${k}.webp)"></div>`).join('')}</div>
+          <div class="stack">${[0, 1, 2, 3, 4].map(i => `<div class="art a${i}"></div>`).join('')}</div>
           <a class="btn" href="${S.logged ? '#app' : '#signup'}">${ic('arrow')}${T('discover').toUpperCase()}</a></div>
         <div class="v-col">
           <div class="vcard v-fresh"><div class="vimg"></div><div><h3>${T('fresh')}</h3><p style="margin-top:10px">${T('fresh_p')}</p></div><a class="btn" href="${S.logged ? '#weekly' : '#signup'}">${ic('arrow')}${T('discover').toUpperCase()}</a></div>
@@ -351,12 +352,6 @@ function renderLanding() {
       <div class="eyebrow reveal">${T('genres_eb')}</div>
       <h2 class="sec-title reveal d1"><span class="grad-dark">${T('genres_t1')}</span> <span style="color:#965635">${T('genres_t2')}</span></h2>
       <div class="genres">${genres}</div>
-    </section>
-    <section class="sec container" id="s-this-week">
-      <div class="eyebrow reveal">${T('week_eb')}</div>
-      <h2 class="sec-title reveal d1"><span class="grad-dark">${T('week_t1')}</span> <span style="color:#965635">${T('week_t2')}</span></h2>
-      <p class="sec-desc reveal d2">${T('week_p')}</p>
-      <div class="tl reveal d3" data-list="landing">${landingRows()}</div>
     </section>
     <section class="sec container ea" id="s-early">
       <div class="eyebrow reveal" style="width:100%">${T('ea_eb')}<span class="chip-dark">${T('ea_badge')}</span></div>
@@ -397,10 +392,38 @@ function renderLanding() {
   bindLanding();
   syncPlayState();
 }
+/* ---------------- Early access waitlist landing ---------------- */
+function renderWaitlist(done) {
+  $('#root').innerHTML = `<div class="wl">
+    <header class="wl-head"><a class="brand" href="#home">${ic('logo')}ONLY EDITS</a>${done ? '' : `<button class="btn btn-primary" data-scroll="wl-email">${T('wl_cta')}</button>`}</header>
+    <section class="wl-hero"><div class="hero-bg wl-bg"></div><div class="hero-sweep"></div>
+      <div class="wl-in">
+        <div class="hero-brand reveal in">${ic('logoHero')}<span class="grad-light wide">ONLY EDITS</span></div>
+        <span class="wl-badge reveal in d1"><i></i>${done ? T('wl_badge2') : T('wl_badge')}</span>
+        <h1 class="grad-light reveal in d1">${done ? T('wl_t2') : T('wl_t1')}</h1>
+        <p class="wl-p reveal in d2">${done ? T('wl_p2') : T('wl_p1')}</p>
+        ${done ? '' : `<form class="wl-form reveal in d3" id="wl-form" novalidate><input id="wl-email" type="email" placeholder="${T('wl_ph')}" autocomplete="email" value="${esc(S.waitEmail || '')}"><button class="btn btn-white" type="submit">${T('wl_cta')}</button></form><small class="wl-note reveal in d3">${T('wl_note')}</small><small class="wl-err" id="wl-err" hidden>${T('wl_err')}</small>`}
+        <div class="wl-proof reveal in d4"><div><b>15,400+</b><span>${T('wl_pr1')}</span></div><i></i><div><b>${T('wl_pr2t')}</b><span>${T('wl_pr2')}</span></div><i></i><div><b>Key &amp; BPM</b><span>${T('wl_pr3')}</span></div></div>
+        ${done ? `<button class="wl-back" id="wl-back">${T('wl_change')}</button>` : ''}
+      </div>
+    </section></div>`;
+  scrollTo(0, 0);
+  const f = $('#wl-form');
+  f && f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = $('#wl-email').value.trim();
+    if (v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { $('#wl-err').hidden = false; $('#wl-email').focus(); return; }
+    const b = $('button', f); b.innerHTML = '<span class="spin" style="border-color:rgba(0,0,0,.2);border-top-color:#000"></span>';
+    S.waitEmail = v; save(); await sleep(700); go('waitlist-done');
+  });
+  const back = $('#wl-back'); back && back.addEventListener('click', () => go('waitlist'));
+  if (done) { const cv = document.createElement('canvas'); cv.className = 'confetti'; document.body.appendChild(cv); confetti(cv); setTimeout(() => cv.remove(), 4000); }
+}
+
 function footer() {
   return `<footer class="footer"><div class="container">
     <div class="f-top"><div class="f-brand"><a class="brand" href="#home"><span class="ico spinner-mark">${(ICONS.brandMark || '')}</span><span class="grad-light">ONLY EDITS</span></a><p>${T('f_desc')}</p></div>
-      <div class="f-col"><h5>${T('f_platform')}</h5><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="#this-week">${T('f_crate')}</a></div>
+      <div class="f-col"><h5>${T('f_platform')}</h5><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? '#weekly' : '#signup'}">${T('f_crate')}</a></div>
       <div class="f-col"><h5>${T('f_resources')}</h5><a href="#vault">${T('f_how')}</a><a href="#plans">${T('f_formats')}</a><a href="#home" data-toast="support@onlyedits.com">${T('f_help')}</a></div>
       <div class="f-col"><h5>${T('f_company')}</h5><a href="#home">${T('f_about')}</a><a href="#home" data-toast="support@onlyedits.com">${T('f_support')}</a><a href="#home">${T('f_terms')}</a></div></div>
     <div class="f-bot"><span>© 2026 Only Edits</span><span>${T('f_made')}</span></div></div></footer>`;
@@ -435,7 +458,7 @@ function bindLanding() {
 function toggleMobileMenu() {
   const ex = $('.m-menu'); if (ex) { ex.remove(); return; }
   const m = document.createElement('div'); m.className = 'm-menu';
-  m.innerHTML = `<a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="#this-week">${T('nav_week')}</a><div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><a class="btn btn-dark" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup">${T('signup')}</a></div>`;
+  m.innerHTML = `<a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? '#weekly' : '#signup'}">${T('nav_week')}</a><div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><a class="btn btn-dark" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup">${T('signup')}</a></div>`;
   m.addEventListener('click', e => { if (e.target.closest('a')) m.remove(); });
   $('.lp').appendChild(m);
 }

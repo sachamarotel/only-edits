@@ -153,7 +153,8 @@ svg{display:block}
 .vcard .btn{height:46px;align-self:flex-start;padding:0 24px 0 12px;font-size:15px;color:#fff;background:rgba(244,244,244,.3);border-color:rgba(255,255,255,.3);backdrop-filter:blur(17px)}
 .vcard .btn .ico{width:20px;height:20px}
 .stack{position:absolute;right:30px;bottom:-30px;width:452px;height:396px}
-.stack .art{position:absolute;width:250px;height:250px;border-radius:7px;background-size:cover;background-position:center;box-shadow:inset 0 0 4px #000,6px 3px 9.3px rgba(0,0,0,.33);transition:transform .7s var(--spring)}
+.stack{mix-blend-mode:color-burn;opacity:.63}
+.stack .art{position:absolute;width:250px;height:250px;border-radius:7px;background:url(assets/oe_card.webp) center/108% no-repeat;box-shadow:inset 0 0 4px #000,6px 3px 9.3px rgba(0,0,0,.33);transition:transform .7s var(--spring)}
 .stack .a0{left:243px;top:22px}.stack .a1{left:203px;top:50px}.stack .a2{left:160px;top:76px}.stack .a3{left:119px;top:100px}.stack .a4{left:78px;top:132px}
 .v-main:hover .stack .a0{transform:translate(40px,-26px) rotate(10deg)}
 .v-main:hover .stack .a1{transform:translate(26px,-16px) rotate(6deg)}
@@ -161,9 +162,10 @@ svg{display:block}
 .v-main:hover .stack .a3{transform:translate(-4px,-2px) rotate(-2deg)}
 .v-main:hover .stack .a4{transform:translate(-24px,6px) rotate(-6deg)}
 .disc{position:absolute;left:78px;top:132px;width:250px;height:250px;pointer-events:none}
-.vimg{position:absolute;right:16px;top:-10px;width:231px;height:222px;border-radius:10px;background:url(assets/vault_cal.webp) center/cover;opacity:.55;mix-blend-mode:luminosity;transition:transform .8s var(--ease)}
+.vimg{position:absolute;right:12px;top:12px;bottom:0;width:204px;border-radius:10px 10px 0 0;background:url(assets/vault_cal2.webp) top/cover;mix-blend-mode:hard-light;transition:transform .8s var(--ease)}
 .v-fresh:hover .vimg{transform:translateY(8px) rotate(-2deg)}
-.vimg2{position:absolute;right:-30px;top:-60px;width:300px;height:330px;background:url(assets/vault_sakura.webp) center/cover;filter:blur(20px);opacity:.9;animation:spin 18s linear infinite}
+.vimg2{position:absolute;right:10px;top:0;width:286px;height:201px;background:url(assets/vault_blob.webp) center/cover;mix-blend-mode:multiply;filter:blur(2px);animation:blobPulse 5s ease-in-out infinite}
+@keyframes blobPulse{50%{transform:scale(1.08)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .genres{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:30px}
@@ -986,6 +988,45 @@ svg{display:block}
 .btn-keep{--hov:#eef3fc}.btn-cancel{--hov:#fdebe7}
 .vcard .btn{--hov:rgba(255,255,255,.25)}
 .sub-card .btns .btn{--hov:#f1f1f1}
+
+/* ---------- Early access waitlist landing ---------- */
+.wl{min-height:100vh;background:var(--night);color:#fff}
+.wl-head{position:fixed;inset:0 0 auto 0;z-index:50;height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 140px;background:#fff;color:#151515}
+.wl-head .btn{height:34px;font-size:14px;padding:0 16px}
+.wl-hero{position:relative;min-height:100vh;overflow:hidden;padding-top:75px}
+.wl-bg{top:69px}
+.wl-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:22px;padding:52px 20px 70px;text-align:center}
+.wl-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:50px;background:rgba(244,244,244,.3);border:1px solid rgba(255,255,255,.3);font-size:13px;font-weight:500;backdrop-filter:blur(8px)}
+.wl-badge i{width:7px;height:7px;border-radius:50%;background:#ff5a2b;box-shadow:0 0 0 0 rgba(255,90,43,.7);animation:dotPing 1.8s infinite}
+@keyframes dotPing{70%{box-shadow:0 0 0 8px rgba(255,90,43,0)}100%{box-shadow:0 0 0 0 rgba(255,90,43,0)}}
+.wl h1{font-size:56px;line-height:1.05;font-weight:500;letter-spacing:-.03em;font-variation-settings:"wdth" 105;max-width:692px}
+.wl-p{font-size:16px;color:#e4cdba;max-width:692px;line-height:1.3}
+.wl-form{display:flex;gap:10px;margin-top:6px;filter:drop-shadow(0 5px 3.7px rgba(0,0,0,.4))}
+.wl-form input{width:340px;height:50px;border-radius:50px;padding:0 18px;background:rgba(244,244,244,.3);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;outline:none;backdrop-filter:blur(8px);transition:border .2s,background .2s}
+.wl-form input::placeholder{color:rgba(255,255,255,.85)}
+.wl-form input:focus{border-color:#fff;background:rgba(244,244,244,.38)}
+.wl-form .btn{height:50px;padding:0 24px}
+.wl-note{font-size:14px;font-weight:300;color:#c1b6ad;margin-top:-10px}
+.wl-err{font-size:13px;color:#ffb09a;margin-top:-14px}
+.wl-proof{display:flex;align-items:center;width:560px;max-width:100%;padding:14px 6px;border-radius:17px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);margin-top:4px}
+.wl-proof div{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
+.wl-proof b{font-size:17px;font-weight:600}
+.wl-proof span{font-size:11px;color:#e4cdba}
+.wl-proof>i{width:1px;height:30px;background:rgba(255,255,255,.25)}
+.wl-back{font-size:13px;color:#c1b6ad;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .wl-head{height:55px;padding:0 16px}
+  .wl-head .btn{display:none}
+  .wl-hero{padding-top:55px}
+  .wl-bg{width:1200px;height:720px;top:60px}
+  .wl-in{padding:40px 16px 60px;gap:18px}
+  .wl-in .hero-brand{display:none}
+  .wl h1{font-size:46px}
+  .wl-p{font-size:14px}
+  .wl-form{flex-direction:column;width:100%}
+  .wl-form input,.wl-form .btn{width:100%;height:46px}
+  .wl-proof{width:100%;margin-top:40px}
+}
 </style>
 </head>
 <body>
