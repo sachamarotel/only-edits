@@ -109,9 +109,9 @@ svg{display:block}
 .burger{display:none}
 
 .hero{position:relative;height:898px;background:var(--night);overflow:hidden;color:#fff;padding-top:80px}
-.hero-bg{position:absolute;left:50%;top:-6px;width:1550px;height:920px;transform:translateX(-50%);background:url(assets/hero2.webp) center/cover no-repeat;will-change:transform}
+.hero-bg{position:absolute;left:50%;top:-6px;width:1550px;height:920px;transform:translateX(-50%);background:url(assets/hero3.webp) center/cover no-repeat;will-change:transform}
 .hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,rgba(255,120,60,.18),transparent 70%);mix-blend-mode:screen;animation:breathe 6s ease-in-out infinite}
-.hero-sweep{position:absolute;left:50%;top:150px;width:980px;height:500px;transform:translateX(-50%);border-radius:500px 500px 0 0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+.hero-sweep{display:none!important;position:absolute;left:50%;top:150px;width:980px;height:500px;transform:translateX(-50%);border-radius:500px 500px 0 0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
 .hero-sweep::before{content:'';position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,170,120,.22),transparent);animation:sweep 7s var(--ease) infinite 1.2s}
 @keyframes sweep{0%{left:-40%}55%,100%{left:120%}}
 @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
@@ -1065,26 +1065,26 @@ svg{display:block}
 
 /* ---------- Hero animated background ---------- */
 @property --sw{syntax:'<percentage>';inherits:false;initial-value:-15%}
-.ha-stage{position:absolute;left:0;top:0;width:1512px;height:878px;transform-origin:0 0;transform:scale(1.0251);display:none}
+.ha-stage{position:absolute;left:0;top:0;width:1512px;height:897px;transform-origin:0 0;transform:scale(1.0251);display:none}
 .hero-bg.anim{background-image:none;background-color:#000}
 .hero-bg.anim .ha-stage{display:block}
 .hero-bg.anim::after{display:none}
 .hero.anim-on .hero-sweep{display:none}
 .ha-scene{position:absolute;inset:0}
-.ha-dark,.ha-ring{position:absolute;inset:0;background:url(assets/hero2.webp) 0 0/1512px 878px no-repeat}
+.ha-dark,.ha-ring{position:absolute;inset:0;background:url(assets/hero3.webp) 0 0/1512px 897px no-repeat}
 .ha-dark{filter:brightness(.32) saturate(.9)}
 .ha-ring{--sw:-15%;-webkit-mask-image:var(--band),linear-gradient(90deg,#000 calc(var(--sw) - 14%),transparent var(--sw));mask-image:var(--band),linear-gradient(90deg,#000 calc(var(--sw) - 14%),transparent var(--sw));-webkit-mask-composite:source-in;mask-composite:intersect;animation:ringSweep 13s cubic-bezier(.45,.05,.35,1) infinite}
-.ha-ring.r0{--band:radial-gradient(circle at 748px 633px,transparent 0px,#000 6px,#000 215px,transparent 229px);animation-name:ringSweep0}
+.ha-ring.r0{--band:radial-gradient(circle at 746px 586px,transparent 0px,#000 6px,#000 200px,transparent 214px);animation-name:ringSweep0}
 @keyframes ringSweep0{0%,4%{--sw:-15%;opacity:1}20%{--sw:120%}82%{--sw:120%;opacity:1}94%,100%{--sw:120%;opacity:0}}
-.ha-ring.r1{--band:radial-gradient(circle at 748px 633px,transparent 207px,#000 221px,#000 310px,transparent 324px);animation-name:ringSweep1}
+.ha-ring.r1{--band:radial-gradient(circle at 746px 586px,transparent 192px,#000 206px,#000 290px,transparent 304px);animation-name:ringSweep1}
 @keyframes ringSweep1{0%,16%{--sw:-15%;opacity:1}32%{--sw:120%}82%{--sw:120%;opacity:1}94%,100%{--sw:120%;opacity:0}}
-.ha-ring.r2{--band:radial-gradient(circle at 748px 633px,transparent 302px,#000 316px,#000 350px,transparent 364px);animation-name:ringSweep2}
+.ha-ring.r2{--band:radial-gradient(circle at 746px 586px,transparent 282px,#000 296px,#000 325px,transparent 339px);animation-name:ringSweep2}
 @keyframes ringSweep2{0%,28%{--sw:-15%;opacity:1}44%{--sw:120%}82%{--sw:120%;opacity:1}94%,100%{--sw:120%;opacity:0}}
-.ha-ring.r3{--band:radial-gradient(circle at 748px 633px,transparent 342px,#000 356px,#000 410px,transparent 424px);animation-name:ringSweep3}
+.ha-ring.r3{--band:radial-gradient(circle at 746px 586px,transparent 317px,#000 331px,#000 380px,transparent 394px);animation-name:ringSweep3}
 @keyframes ringSweep3{0%,40%{--sw:-15%;opacity:1}56%{--sw:120%}82%{--sw:120%;opacity:1}94%,100%{--sw:120%;opacity:0}}
-.ha-ring.r4{--band:radial-gradient(circle at 748px 633px,transparent 402px,#000 416px,#000 530px,transparent 544px);animation-name:ringSweep4}
+.ha-ring.r4{--band:radial-gradient(circle at 746px 586px,transparent 372px,#000 386px,#000 492px,transparent 506px);animation-name:ringSweep4}
 @keyframes ringSweep4{0%,52%{--sw:-15%;opacity:1}68%{--sw:120%}82%{--sw:120%;opacity:1}94%,100%{--sw:120%;opacity:0}}
-.ha-water{-webkit-mask-image:linear-gradient(180deg,transparent 664px,#000 700px),linear-gradient(90deg,#000 365px,transparent 372px,transparent 405px,#000 412px,#000 1098px,transparent 1105px,transparent 1135px,#000 1142px);mask-image:linear-gradient(180deg,transparent 664px,#000 700px),linear-gradient(90deg,#000 365px,transparent 372px,transparent 405px,#000 412px,#000 1098px,transparent 1105px,transparent 1135px,#000 1142px);-webkit-mask-composite:source-in;mask-composite:intersect;filter:url(#oe-ripple)}
+.ha-water{-webkit-mask-image:linear-gradient(180deg,transparent 612px,#000 640px),linear-gradient(90deg,#000 392px,transparent 398px,transparent 432px,#000 438px,#000 1064px,transparent 1070px,transparent 1102px,#000 1108px);mask-image:linear-gradient(180deg,transparent 612px,#000 640px),linear-gradient(90deg,#000 392px,transparent 398px,transparent 432px,#000 438px,#000 1064px,transparent 1070px,transparent 1102px,#000 1108px);-webkit-mask-composite:source-in;mask-composite:intersect;filter:url(#oe-ripple)}
 .hero-toggle{position:absolute;right:28px;top:110px;z-index:6;display:flex;align-items:center;gap:8px;height:32px;padding:0 14px 0 10px;border-radius:30px;background:rgba(244,244,244,.16);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:500;backdrop-filter:blur(10px);transition:background .25s}
 .hero-toggle:hover{background:rgba(244,244,244,.28)}
 .ht-dot{width:22px;height:13px;border-radius:10px;background:rgba(255,255,255,.3);position:relative;transition:background .25s}
