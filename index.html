@@ -6,8 +6,9 @@
 <title>ONLY EDITS — Record pool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@75..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&display=swap" rel="stylesheet">
 <style>
 :root{
   --brand:#eb2f12;--brand-hover:#d0270d;--brand-ink:#5e2210;--brand-50:#fdebe7;--brand-200:#ffcbc2;--ember:#ff5a2b;--ember-deep:#811113;
@@ -1039,8 +1040,9 @@ svg{display:block}
 .gcard.gtext{display:block;isolation:isolate}
 .gcard.gtext img{position:absolute;left:-21px;top:-3px;width:268px;max-width:none;height:auto;object-fit:cover}
 .g-ov{position:absolute;inset:0;background:var(--tint);mix-blend-mode:hard-light}
-.g-ov::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.7))}
-.g-name{position:absolute;left:12px;right:10px;bottom:12px;color:#fff;font-size:23px;line-height:.95;font-weight:600;font-variation-settings:"wdth" 121;font-style:oblique 5deg;letter-spacing:0}
+.gcard.gtext::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.7));pointer-events:none}
+.gcard.gtext .g-name{z-index:2}
+.g-name{position:absolute;left:12px;right:10px;bottom:12px;color:#fff;font-size:23px;line-height:.95;font-weight:600;font-variation-settings:"wdth" 121;font-stretch:121%;font-style:oblique 3deg;letter-spacing:0}
 @media (max-width:1180px){.g-name{font-size:19px}}
 @media (max-width:760px){.g-name{font-size:17px;left:9px;bottom:9px}.gcard.gtext img{width:120%;left:-10%}}
 
