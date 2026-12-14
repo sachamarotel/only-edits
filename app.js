@@ -482,14 +482,14 @@ function pricingV2(billing = 'monthly') {
   const info = p => { const pr = PRICES[billing][p];
     return { pr, price: money(pr.now), suf: m && pr.then ? '/' + T('pv2_1st') : '/mo', then: m ? (pr.then ? `${T('then')} ${money(pr.then)}/mo` : T('billed28')) : `${T('billed_year')} ${money(pr.year)}` }; };
   const row = p => { const x = info(p);
-    return `<button class="plan-opt pv2-row ${p} ${sel === p ? 'on' : ''}" data-pv2="${p}"><span class="rd"></span><div class="tx"><b>${p === 'light' ? 'Light' : p.toUpperCase()}${p !== 'light' ? `<span class="tag-white">${T('ea_badge')}</span>` : ''}</b><div class="ln">${LIMITS[p]} ${T('pv2_dl')}<br>${money(x.pr.per)} ${T('pv2_pt')}${p !== 'light' || !m ? ` · ${x.then}` : ''}</div></div><span class="pz">${x.price}<small>${x.suf}</small></span></button>`; };
+    return `<button class="plan-opt pv2-row ${p} ${sel === p ? 'on' : ''}" data-pv2="${p}"><span class="rd"></span><div class="tx"><b>${p === 'light' ? 'Light' : p.toUpperCase()}${p !== 'light' ? `<span class="tag-white">${T('ea_badge')}</span>` : ''}</b><div class="ln">${LIMITS[p]} ${T('pv2_dl')}<span class="sep"> · </span><br class="mbr">${money(x.pr.per)} ${T('pv2_pt')}${p !== 'light' || !m ? ` · ${x.then.charAt(0).toLowerCase() + x.then.slice(1)}` : ''}</div></div><span class="pz">${x.price}<small>${x.suf}</small></span></button>`; };
   const x = info(sel);
   const feats = T('pv2_feats');
   const btn = sel === 'light' ? T('get_light') : sel === 'pro' ? T('get_pro') + ' ' + x.price : T('get_ultra');
   return `<div class="pv2-list">${['light', 'pro', 'ultra'].map(row).join('')}</div>
     <div class="pv2-recap ${sel}">
       <div class="rc-head"><span class="rc-pill">${planName(sel)}</span>${sel !== 'light' ? `<span>${T('ea_badge')}</span>` : ''}</div>
-      <div class="rc-price"><b>${x.price}</b><span>${m && x.pr.then ? T('first_month') : T('per_month')}</span></div>
+      <div class="rc-price"><b>${x.price}</b><span>${m && x.pr.then ? T('pv2_first') : T('per_month')}</span></div>
       <div class="rc-sub">${x.then} · ${LIMITS[sel]} ${T('pv2_dl')} · ${money(x.pr.per)} ${T('pv2_pt')}</div>
       <ul class="rc-list">${feats.map((f, i) => `<li class="${sel === 'light' && i === 0 ? 'off' : ''}">${f}</li>`).join('')}</ul>
       <button class="btn btn-lg rc-cta" data-plan="${sel}"><span class="shine"></span>${btn}</button>
