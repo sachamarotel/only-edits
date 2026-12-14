@@ -496,7 +496,7 @@ function pricingV2(billing = 'monthly') {
   const info = p => { const pr = PRICES[billing][p];
     return { pr, price: money(pr.now), suf: m && pr.then ? '/' + T('pv2_1st') : '/mo', then: m ? (pr.then ? `${T('then')} ${money(pr.then)}/mo` : T('billed28')) : `${T('billed_year')} ${money(pr.year)}` }; };
   const row = p => { const x = info(p);
-    return `<button class="plan-opt pv2-row ${p} ${sel === p ? 'on' : ''}" data-pv2="${p}"><span class="rd"></span><div class="tx"><b>${p === 'light' ? 'Light' : p.toUpperCase()}${p !== 'light' ? `<span class="tag-white">${T('ea_badge')}</span>` : ''}</b><div class="ln">${LIMITS[p]} ${T('pv2_dl')}<span class="sep"> · </span><br class="mbr">${money(x.pr.per)} ${T('pv2_pt')}${p !== 'light' || !m ? ` · ${x.then.charAt(0).toLowerCase() + x.then.slice(1)}` : ''}</div></div><span class="pz">${x.price}<small>${x.suf}</small></span></button>`; };
+    return `<div class="pv2-ring ${p} ${sel === p ? 'on' : ''}"><button class="plan-opt pv2-row ${p} ${sel === p ? 'on' : ''}" data-pv2="${p}"><span class="rd"></span><div class="tx"><b>${p === 'light' ? 'Light' : p.toUpperCase()}${p !== 'light' ? `<span class="tag-white">${T('ea_badge')}</span>` : ''}</b><div class="ln">${LIMITS[p]} ${T('pv2_dl')}<span class="sep"> · </span><br class="mbr">${money(x.pr.per)} ${T('pv2_pt')}${p !== 'light' || !m ? ` · ${x.then.charAt(0).toLowerCase() + x.then.slice(1)}` : ''}</div></div><span class="pz">${x.price}<small>${x.suf}</small></span></button></div>`; };
   const x = info(sel);
   const feats = T('pv2_feats');
   const btn = sel === 'light' ? T('get_light') : sel === 'pro' ? T('get_pro') + ' ' + x.price : T('get_ultra');

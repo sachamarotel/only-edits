@@ -1258,6 +1258,20 @@ svg{display:block}
 .hv2[data-look="c"] .hv2-tint{opacity:.55}
 .ver-switch .vs-sep{width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 6px}
 @media (max-width:760px){.hv2-ctrl{display:none}.hv2{cursor:auto}.hv2-content{padding-bottom:100px}.ver-switch{flex-wrap:nowrap;font-size:11px;max-width:calc(100% - 16px)}.ver-switch button{padding:0 9px;font-size:12px}}
+
+/* Pricing V2 — copie exacte du composant Figma « Abonnement » */
+.pv2-list{gap:0!important;padding:0!important}
+.pv2-ring{position:relative;padding:12px;border-radius:29px;border:1px solid transparent;transition:box-shadow .3s,border-color .3s,background .3s}
+.pv2-ring.on{background:rgba(55,3,1,.01);border-color:rgba(255,115,89,.35);box-shadow:inset 0 0 31px rgba(235,47,18,.71)}
+.pv2-ring.light.on{border-color:rgba(255,203,194,.2);box-shadow:inset 0 0 31px rgba(131,131,131,.71)}
+.pv2-ring.ultra.on{border-color:rgba(255,203,194,.25);box-shadow:inset 0 0 31px rgba(170,120,95,.71)}
+.pv2 .plan-opt,.pv2 .plan-opt.on{box-shadow:none!important;transform:none!important;opacity:1}
+.pv2 .plan-opt{border-radius:17px;padding:16px;gap:16px;min-height:72px;image-rendering:pixelated;background-size:cover}
+.pv2 .plan-opt .rd{width:20px;height:20px;border:1px solid rgba(255,255,255,.5);background:#7f7f7f;mix-blend-mode:luminosity}
+.pv2 .plan-opt.pro .rd{background:#9b9b9b}
+.pv2 .plan-opt .rd::after{content:'';width:10px;height:10px;border-radius:50%;background:#fff;opacity:0}
+.pv2 .plan-opt.on .rd::after{opacity:1}
+@media (max-width:760px){.pv2-ring{padding:10px;border-radius:26px}.pv2 .plan-opt{padding:14px;gap:12px}}
 </style>
 </head>
 <body>
