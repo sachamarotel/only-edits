@@ -418,15 +418,16 @@ const HV2_GENRES = [
   { name: 'Afro House', c: '#FF5626' }, { name: 'Tech House', c: '#FF7E22' }, { name: 'Latin House', c: '#FFBC2B' }, { name: 'Melodic House', c: '#EB2F12' }
 ];
 /* Rendus photo à comparer (switch « Photos » en bas à gauche) */
+const HV2_IMG = ['hv2_circle', '50% 50%'];
 const HV2_LOOKS = {
-  a: { label: 'Duotone', shots: [['hv2_djred', '50% 30%'], ['hv2_djblur', '45% 50%'], ['hv2_stage', '50% 60%'], ['hv2_hand', '40% 50%']] },
-  b: { label: 'Naturel', shots: [['hv2_djblur', '45% 50%'], ['hv2_hands', '50% 60%'], ['hv2_smoke', '50% 55%'], ['hv2_room', '60% 50%']] },
-  c: { label: 'Teinte', shots: [['hv2_djred', '50% 30%'], ['hv2_beams', '50% 50%'], ['hv2_stage', '50% 60%'], ['hv2_neon', '50% 50%']] }
+  a: { label: 'Duotone', shots: [HV2_IMG, HV2_IMG, HV2_IMG, HV2_IMG] },
+  b: { label: 'Naturel', shots: [HV2_IMG, HV2_IMG, HV2_IMG, HV2_IMG] },
+  c: { label: 'Teinte', shots: [HV2_IMG, HV2_IMG, HV2_IMG, HV2_IMG] }
 };
 function heroV2() {
   const G = HV2_GENRES, look = HV2_LOOKS[S.hv2Look] ? S.hv2Look : 'a', L = HV2_LOOKS[look];
   return `<section class="hero hv2 pre" id="hero" data-look="${look}" style="--g:${G[0].c}">
-    <div class="hv2-media">${L.shots.map((sh, i) => `<div class="hv2-shot ${i === 0 ? 'on' : ''}" style="background-image:url(assets/${sh[0]}.webp);background-position:${sh[1]}"></div>`).join('')}</div>
+    <div class="hv2-media">${(new Set(L.shots.map(x => x[0])).size === 1 ? [L.shots[0]] : L.shots).map((sh, i) => `<div class="hv2-shot ${i === 0 ? 'on' : ''}" style="background-image:url(assets/${sh[0]}.webp);background-position:${sh[1]}"></div>`).join('')}</div>
     <div class="hv2-tint"></div><div class="hv2-shade"></div><div class="hv2-flash"></div>
     <div class="hv2-bars">${G.map((g, i) => `<i data-g="${i}"><b></b></i>`).join('')}</div>
     <div class="hv2-content">
@@ -462,7 +463,7 @@ function bindHeroV2() {
   const setG = (n, user) => {
     const prev = idx; idx = (n + G.length) % G.length; const g = G[idx];
     hero.style.setProperty('--g', g.c);
-    shots.forEach((s, i) => s.classList.toggle('on', i === idx));
+    shots.forEach((s, i) => s.classList.toggle('on', shots.length === 1 || i === idx));
     const nn = $('#hv2-n'), nm = $('#hv2-nm'); if (nn) nn.textContent = String(idx + 1).padStart(2, '0');
     if (nm && prev !== idx) { nm.classList.add('sw'); setTimeout(() => { nm.textContent = g.name; nm.classList.remove('sw'); }, 180); }
     if (prev !== idx || user) {
