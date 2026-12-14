@@ -448,6 +448,14 @@ function heroV2() {
 let hv2Timer = null;
 function bindHeroV2() {
   const hero = $('#hero'); if (!hero || !hero.classList.contains('hv2')) return;
+  if (isMobile() && !$('.hv2-vid', hero)) {
+    const v = document.createElement('video'); v.className = 'hv2-vid';
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', 'auto');
+    v.poster = 'assets/hv2_dj_m_poster.webp'; v.src = 'assets/hv2_dj_m.mp4';
+    $('.hv2-media', hero).appendChild(v); hero.classList.add('has-vid');
+    const go = () => v.play().catch(() => {}); go(); document.addEventListener('touchstart', go, { once: true, passive: true });
+  }
   const lph = $('#lph'); lph && lph.classList.toggle('on-hero', scrollY < hero.offsetHeight - 90);
   const G = HV2_GENRES, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let idx = 0, paused = false;

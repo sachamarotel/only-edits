@@ -1288,6 +1288,12 @@ svg{display:block}
 .hv2[data-look="b"] .hv2-tint{opacity:0!important}
 .hv2[data-look="b"] .hv2-media::after{display:none}
 .hv2[data-look="b"] .hv2-shade{background:linear-gradient(180deg,transparent 0%,transparent 70%,rgba(0,0,0,.85) 100%)}
+
+/* Mobile : vidéo DJ de dos (sans son) */
+.hv2-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform-origin:50% 50%}
+.hv2.has-vid .hv2-shot{display:none}
+.hv2[data-look="a"] .hv2-vid{filter:grayscale(1) contrast(1.2) brightness(.95)}
+@media (min-width:761px){.hv2-vid{display:none}.hv2.has-vid .hv2-shot{display:block}}
 </style>
 </head>
 <body>
