@@ -170,3 +170,10 @@ window.I18N.fr.pv2_first = 'le 1er mois';
 window.I18N.es.pv2_first = 'el 1er mes';
 window.I18N.de.pv2_first = 'im 1. Monat';
 window.I18N.pt.pv2_first = 'no 1.º mês';
+
+/* V3 — pricing clair orienté conversion */
+Object.assign(window.I18N.en, { pv3_today: 'today', pv3_popular: 'Most popular', pv3_value: 'Best value', pv3_due: 'Due today', pv3_cancel: 'Cancel anytime', pv3_proof: ['15,400+ hand-picked edits', 'New crate every Friday', 'Every file is yours to keep'], pv3_trust: ['🔒 Secure payment', 'Cancel in 2 clicks', 'MP3 & WAV'] });
+Object.assign(window.I18N.fr, { pv3_today: "aujourd'hui", pv3_popular: 'Le plus choisi', pv3_value: 'Meilleur prix par track', pv3_due: "À payer aujourd'hui", pv3_cancel: 'Sans engagement', pv3_proof: ['15 400+ edits triés à la main', 'Nouvelle crate chaque vendredi', 'Chaque fichier t\'appartient'], pv3_trust: ['🔒 Paiement sécurisé', 'Résiliable en 2 clics', 'MP3 & WAV'] });
+Object.assign(window.I18N.es, { pv3_today: 'hoy', pv3_popular: 'El más elegido', pv3_value: 'Mejor precio por track', pv3_due: 'A pagar hoy', pv3_cancel: 'Cancela cuando quieras', pv3_proof: ['15.400+ edits elegidos a mano', 'Nueva crate cada viernes', 'Cada archivo es tuyo'], pv3_trust: ['🔒 Pago seguro', 'Cancela en 2 clics', 'MP3 y WAV'] });
+Object.assign(window.I18N.de, { pv3_today: 'heute', pv3_popular: 'Am beliebtesten', pv3_value: 'Bester Preis pro Track', pv3_due: 'Heute fällig', pv3_cancel: 'Jederzeit kündbar', pv3_proof: ['15.400+ handverlesene Edits', 'Jeden Freitag eine neue Crate', 'Jede Datei gehört dir'], pv3_trust: ['🔒 Sichere Zahlung', 'In 2 Klicks kündbar', 'MP3 & WAV'] });
+Object.assign(window.I18N.pt, { pv3_today: 'hoje', pv3_popular: 'O mais escolhido', pv3_value: 'Melhor preço por track', pv3_due: 'A pagar hoje', pv3_cancel: 'Cancela quando quiseres', pv3_proof: ['15.400+ edits escolhidos a dedo', 'Nova crate todas as sextas', 'Cada ficheiro é teu'], pv3_trust: ['🔒 Pagamento seguro', 'Cancela em 2 cliques', 'MP3 e WAV'] });

@@ -328,9 +328,9 @@ function bindHeroToggle() {
 }
 function renderLanding() {
   const genres = DB.GENRES.map(g => `<a class="gcard gtext reveal" href="${S.logged ? '#styles' : '#signup'}" style="--tint:${g.tint}"><img src="assets/${g.img}.webp" alt="" loading="lazy" style="height:${g.h}px"><span class="g-ov"></span><span class="g-name">${esc(g.name)}</span></a>`).join('');
-  $('#root').innerHTML = `<div class="lp ${S.ver === 'v2' ? 'v2' : ''}">
+  $('#root').innerHTML = `<div class="lp ${S.ver !== 'v1' ? 'v2' : ''} ${S.ver === 'v3' ? 'v3' : ''}">
   ${lpHeader()}
-  ${S.ver === 'v2' ? heroV2() : `  <section class="hero" id="hero">
+  ${S.ver !== 'v1' ? heroV2() : `  <section class="hero" id="hero">
     <div class="hero-bg ${S.heroAnim ? 'anim' : ''}" id="hero-bg">${heroStage()}</div><div class="hero-sweep"></div>
     <button class="hero-toggle" id="hero-toggle"><span class="ht-dot"></span><span class="ht-lbl">${S.heroAnim ? T('hero_anim_on') : T('hero_anim_off')}</span></button>
     <div class="hero-content">
@@ -343,7 +343,7 @@ function renderLanding() {
     <div class="scroll-hint" data-scroll="s-vault">${T('scroll')}</div>
   </section>
 `}
-  ${S.ver === 'v2' ? '' : `<div class="preview-wrap"><div class="preview" id="preview"><div class="preview-inner" id="preview-inner"></div></div><div class="preview-fade"></div></div>`}
+  ${S.ver !== 'v1' ? '' : `<div class="preview-wrap"><div class="preview" id="preview"><div class="preview-inner" id="preview-inner"></div></div><div class="preview-fade"></div></div>`}
   <main class="lp-main">
     <section class="sec container" id="s-vault">
       <div class="eyebrow reveal">${T('vault_eb')}</div>
@@ -363,7 +363,7 @@ function renderLanding() {
       <div class="pr-in">
         <div class="reveal"><h2><span class="grad-copper">${T('price_t1')} ${T('price_t2')}</span></h2><p class="desc">${T('price_p')}</p></div>
         <div class="reveal d1">${seg('bill', T('monthly'), `${T('yearly')}<span class="off">-20%</span>`, S.billing === 'yearly' ? 'b' : 'a')}</div>
-        <div class="${S.ver === 'v2' ? 'pv2' : 'plans'} reveal d2" id="plans">${plansHTML(S.billing)}</div>
+        <div class="${S.ver === 'v3' ? 'pv3' : S.ver === 'v2' ? 'pv2' : 'plans'} reveal d2" id="plans">${plansHTML(S.billing)}</div>
       </div>
     </section>
     <section class="sec container" id="s-genres">
@@ -408,7 +408,7 @@ function renderLanding() {
   const pi = $('#preview-inner');
   if (pi && !isMobile()) { pi.innerHTML = `<div class="app app-mini" style="position:relative;height:802px;width:1312px">${appShellHTML(true)}</div>`; $('.content', pi).innerHTML = homeHTML(true); }
   bindLanding();
-  if (S.ver === 'v2') bindHeroV2(); else bindHeroToggle();
+  if (S.ver !== 'v1') bindHeroV2(); else bindHeroToggle();
   syncPlayState();
   mountVerSwitch('landing');
 }
@@ -499,7 +499,33 @@ function bindHeroV2() {
   requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('build')));
   setTimeout(() => { hero.classList.remove('pre', 'build'); hero.classList.add('drop', 'flash'); start(); setTimeout(() => hero.classList.remove('flash'), 400); }, 1500);
 }
-function plansHTML(billing) { return S.ver === 'v2' ? pricingV2(billing) : planCards(billing); }
+function plansHTML(billing) { return S.ver === 'v3' ? pricingV3(billing) : S.ver === 'v2' ? pricingV2(billing) : planCards(billing); }
+function pricingV3(billing = 'monthly') {
+  const sel = S.pv2Sel || 'pro', m = billing === 'monthly', feats = T('pv2_feats');
+  const info = p => { const pr = PRICES[billing][p];
+    return { pr, now: money(pr.now), unit: m && pr.then ? T('pv3_today') : '/mo', then: m ? (pr.then ? `${T('then')} ${money(pr.then)}/mo` : T('billed28')) : `${T('billed_year')} ${money(pr.year)}` }; };
+  const cta = p => p === 'light' ? T('get_light') : p === 'pro' ? `${T('get_pro')} ${info(p).now}` : T('get_ultra');
+  const card = p => { const x = info(p), on = sel === p;
+    return `<div class="pv3-card ${p} ${on ? 'on' : ''}" data-pv2="${p}" role="radio" aria-checked="${on}">
+      ${p === 'pro' ? `<span class="pv3-badge">${T('pv3_popular')}</span>` : p === 'ultra' ? `<span class="pv3-badge alt">${T('pv3_value')}</span>` : ''}
+      <div class="pv3-top"><span class="pv3-rd"></span><b>${planName(p)}</b>${p !== 'light' ? `<span class="pv3-ea">${T('ea_badge')}</span>` : ''}</div>
+      <div class="pv3-price"><span class="n">${x.now}</span><span class="u">${x.unit}</span></div>
+      <div class="pv3-then">${x.then}</div>
+      <div class="pv3-dl"><b>${LIMITS[p]}</b> ${T('pv2_dl')} <span>· ${money(x.pr.per)} ${T('pv2_pt')}</span></div>
+      <ul class="pv3-f">${feats.map((f, i) => `<li class="${p === 'light' && i === 0 ? 'off' : ''}">${f}</li>`).join('')}</ul>
+      <button class="btn btn-lg pv3-cta ${p === 'pro' ? 'btn-primary' : ''}" data-plan="${p}">${p === 'pro' ? '<span class="shine"></span>' : ''}${cta(p)}</button>
+    </div>`; };
+  const x = info(sel);
+  return `<div class="pv3-proof">${T('pv3_proof').map(t => `<span>${t}</span>`).join('')}</div>
+    <div class="pv3-grid">${['light', 'pro', 'ultra'].map(card).join('')}</div>
+    <div class="pv3-sum">
+      <div class="r"><span>${planName(sel)} · ${LIMITS[sel]} ${T('pv2_dl')}</span><span>${money(x.pr.per)} ${T('pv2_pt')}</span></div>
+      <div class="r big"><span>${T('pv3_due')}</span><b>${x.now}</b></div>
+      <div class="r sm"><span>${x.then}</span><span>${T('pv3_cancel')}</span></div>
+      <button class="btn btn-primary btn-lg pv3-go" data-plan="${sel}"><span class="shine"></span>${cta(sel)}</button>
+    </div>
+    <div class="pv3-trust">${T('pv3_trust').map(t => `<span>${t}</span>`).join('')}</div>`;
+}
 function pricingV2(billing = 'monthly') {
   const sel = S.pv2Sel || 'pro', m = billing === 'monthly';
   const info = p => { const pr = PRICES[billing][p];
@@ -523,7 +549,7 @@ function mountVerSwitch(page) {
   let w = $('#ver-switch'); if (w) w.remove();
   w = document.createElement('div'); w.id = 'ver-switch'; w.className = 'ver-switch';
   const lk = HV2_LOOKS[S.hv2Look] ? S.hv2Look : 'a';
-  w.innerHTML = `<span>Version</span><button data-ver="v1" class="${S.ver === 'v1' ? 'on' : ''}">V1</button><button data-ver="v2" class="${S.ver !== 'v1' ? 'on' : ''}">V2</button>${S.ver !== 'v1' && page !== 'pricing' ? `<i class="vs-sep"></i><span>Photos</span>${Object.entries(HV2_LOOKS).map(([k, v]) => `<button data-look="${k}" class="${lk === k ? 'on' : ''}">${v.label}</button>`).join('')}` : ''}`;
+  w.innerHTML = `<span>Version</span><button data-ver="v1" class="${S.ver === 'v1' ? 'on' : ''}">V1</button><button data-ver="v2" class="${S.ver === 'v2' ? 'on' : ''}">V2</button><button data-ver="v3" class="${S.ver === 'v3' ? 'on' : ''}">V3</button>${S.ver !== 'v1' && page !== 'pricing' ? `<i class="vs-sep"></i><span>Photos</span>${Object.entries(HV2_LOOKS).map(([k, v]) => `<button data-look="${k}" class="${lk === k ? 'on' : ''}">${v.label}</button>`).join('')}` : ''}`;
   document.body.appendChild(w);
 }
 
@@ -610,12 +636,12 @@ function rotateReviews(d) {
 
 /* ---------------- Pricing page ---------------- */
 function renderPricingPage() {
-  $('#root').innerHTML = `<div class="pp-page"><div class="pp-top"><div class="bg"></div>
+  $('#root').innerHTML = `<div class="pp-page ${S.ver === 'v3' ? 'v3p' : ''}"><div class="pp-top"><div class="bg"></div>
     <div class="pp-bar"><a class="brand" href="#home">${ic('logoHero')}ONLY EDITS</a>${S.logged ? `<a class="btn btn-glass" href="#app">${T('back')}</a>` : ''}</div>
     <div class="pricing" style="background:transparent;margin:0;padding:50px 0 0"><div class="pr-in">
       <div class="reveal in"><h2><span class="grad-copper">${T('price_t1')} ${T('price_t2')}</span></h2><p class="desc">${T('price_p')}</p></div>
       ${seg('bill', T('monthly'), `${T('yearly')}<span class="off">-20%</span>`, S.billing === 'yearly' ? 'b' : 'a')}
-      <div class="${S.ver === 'v2' ? 'pv2' : 'plans'}" id="plans">${plansHTML(S.billing)}</div>
+      <div class="${S.ver === 'v3' ? 'pv3' : S.ver === 'v2' ? 'pv2' : 'plans'}" id="plans">${plansHTML(S.billing)}</div>
     </div></div>
     <div style="text-align:center;margin-top:70px;position:relative"><div class="eyebrow" style="justify-content:center">${T('rev_eb')}</div><h2 style="font-size:32px;font-weight:400;letter-spacing:-.03em"><span class="grad-copper">${T('rev2_t1')} ${T('rev2_t2')}</span></h2><p style="font-size:14px;margin-top:20px">${T('rev2_p')}</p>
       <div class="rcar" style="margin-top:8px"><button class="icon-btn" data-rev="-1" style="background:rgba(255,255,255,.1);border-color:transparent;color:#fff">${ic('chev')}</button><div class="peel" id="peel">${reviewCards(T('reviews'))}</div><button class="icon-btn" data-rev="1" style="background:rgba(255,255,255,.1);border-color:transparent;color:#fff">${ic('chev', 'rot180')}</button></div></div>
@@ -1074,7 +1100,7 @@ document.addEventListener('click', e => {
   const sc = el.closest('[data-scroll]'); if (sc) { document.getElementById(sc.dataset.scroll).scrollIntoView({ behavior: 'smooth' }); return; }
   const rv = el.closest('[data-rev]'); if (rv) { rotateReviews(+rv.dataset.rev); return; }
   const pk = el.closest('#peel'); if (pk && !el.closest('button')) { rotateReviews(1); return; }
-  const pv = el.closest('[data-pv2]'); if (pv) { S.pv2Sel = pv.dataset.pv2; save(); const pls = $('#plans'); if (pls) pls.innerHTML = plansHTML(S.billing); return; }
+  const pv = el.closest('[data-pv2]'); if (pv && !el.closest('[data-plan]')) { S.pv2Sel = pv.dataset.pv2; save(); const pls = $('#plans'); if (pls) pls.innerHTML = plansHTML(S.billing); return; }
   const lkb = el.closest('#ver-switch [data-look]'); if (lkb) { S.hv2Look = lkb.dataset.look; save(); current = null; route(); return; }
   const vs = el.closest('[data-ver]'); if (vs) { if (S.ver !== vs.dataset.ver) { S.ver = vs.dataset.ver; save(); current = null; route(); scrollTo(0, 0); } return; }
   const pl = el.closest('[data-plan]'); if (pl) { S.pendingPlan = pl.dataset.plan; save(); if (S.logged) go('checkout'); else go('signup'); return; }
