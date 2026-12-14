@@ -8,3 +8,4 @@ Photos sous licence Unsplash (usage commercial libre, sans attribution obligatoi
 - Tech House : Marcela Laskoski — https://unsplash.com/photos/YrtFlrLo2DQ
 - Latin House : Antoine J. — https://unsplash.com/photos/r3XvSBEQQLo
 - Melodic House : https://unsplash.com/photos/bkO7PBIx6Eo
+- Photos ajoutées (Unsplash License) : foto DIAL (uJS1JR7Pa_g), Aleksandr Popov (xfQZM-SBhkE), Valentin Bolder (BZOtLUdDcoU), A J. (rkxO7r2v888), Marcel Strauß (f5AV7R4u7VA)

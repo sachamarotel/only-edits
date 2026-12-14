@@ -1100,7 +1100,7 @@ svg{display:block}
 .v2 .lp-header.on-hero .brand{color:#fff}
 .v2 .lp-header.on-hero .lp-nav a{color:rgba(255,255,255,.85)}
 .v2 .lp-header.on-hero .lp-actions .btn-glass{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25)}
-.hv2{height:100vh;height:100svh;min-height:640px;max-height:1100px;padding:0;background:#050101;--g:#FF5626}
+.hv2{overflow:clip;height:100vh;height:100svh;min-height:640px;max-height:1100px;padding:0;background:#050101;--g:#FF5626}
 .hv2-media,.hv2-tint,.hv2-shade,.hv2-flash{position:absolute;inset:0;will-change:transform}
 .hv2-media{overflow:hidden;transition:filter 1.3s cubic-bezier(.45,0,.75,.6)}
 .hv2.pre .hv2-media{filter:blur(28px) brightness(.4) saturate(.6)}
@@ -1224,6 +1224,40 @@ svg{display:block}
   .rc-cancel{color:#9a9a9a;opacity:1;margin-top:0}
   .ver-switch{left:50%;transform:translateX(-50%);bottom:12px}
 }
+
+/* V2 : barre de contrôle desktop (remplace les onglets) */
+.hv2-ctrl{position:absolute;left:0;right:0;margin:0 auto;bottom:72px;width:1232px;max-width:calc(100% - 64px);z-index:3;display:grid;grid-template-columns:260px 1fr 260px;align-items:center;gap:32px;color:#fff}
+.hv2-ctrl>*{opacity:0}
+.hv2.live .hv2-ctrl>*{animation:hv2in .6s var(--ease) .6s both}
+.hv2-idx{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.hv2-idx .n{font-size:30px;font-weight:600;letter-spacing:-.02em}
+.hv2-idx .t{font-size:14px;opacity:.5}
+.hv2-idx .nm{margin-left:14px;font-size:15px;font-weight:500;opacity:.85;transition:opacity .18s,transform .18s}
+.hv2-idx .nm.sw{opacity:0;transform:translateY(-6px)}
+.hv2-prog{display:flex;gap:8px}
+.hv2-prog button{flex:1;padding:12px 0;cursor:pointer}
+.hv2-prog i{display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;transition:height .2s}
+.hv2-prog button:hover i{height:4px}
+.hv2-prog b{display:block;height:100%;width:0;background:#fff}
+.hv2-prog .on b{animation:hv2fill 3s linear forwards}
+.hv2-prog .on.hold b,.hv2-prog .done b{animation:none;width:100%}
+.hv2-arrows{display:flex;justify-content:flex-end;gap:10px}
+.hv2-arrows button{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .25s,transform .25s var(--spring)}
+.hv2-arrows button:hover{background:#fff;transform:scale(1.06)}
+.hv2-arrows button:hover svg{stroke:#000}
+.hv2-arrows svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hv2{cursor:grab}.hv2:active{cursor:grabbing}.hv2 a,.hv2 button{cursor:pointer}
+.hv2-content{padding-bottom:120px}
+/* Rendus photo */
+.hv2-shot{inset:-3%;animation-name:hv2kb2}
+@keyframes hv2kb2{from{transform:scale(1) translate(0,0)}to{transform:scale(1.07) translate(-1.5%,-1%)}}
+.hv2[data-look="a"] .hv2-shot{filter:grayscale(1) contrast(1.2) brightness(.95)}
+.hv2[data-look="a"] .hv2-tint{opacity:.9}
+.hv2[data-look="b"] .hv2-tint{opacity:0}
+.hv2[data-look="b"] .hv2-shade{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(8,3,2,.4) 40%,rgba(8,3,2,.94) 100%)}
+.hv2[data-look="c"] .hv2-tint{opacity:.55}
+.ver-switch .vs-sep{width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 6px}
+@media (max-width:760px){.hv2-ctrl{display:none}.hv2{cursor:auto}.hv2-content{padding-bottom:100px}.ver-switch{flex-wrap:nowrap;font-size:11px;max-width:calc(100% - 16px)}.ver-switch button{padding:0 9px;font-size:12px}}
 </style>
 </head>
 <body>

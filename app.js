@@ -19,7 +19,7 @@ const icClose = `<span class="ico" style="width:18px;height:18px">${CLOSE}</span
 
 /* ---------------- State ---------------- */
 const KEY = 'onlyedits-demo-v1';
-const DEFAULT = () => ({ logged: false, plan: null, billing: 'monthly', used: 97, history: [], crate: ['t1', 't7', 't12', 't21', 't33', 't48', 't60', 't77'], downloaded: {}, lang: 'en', flag: 'UK', format: 'mp3', delAfter: false, cancelled: false, discount: 0, first: 'John', lastn: 'Smith', email: 'John.smith@gmail.com', phone: '7 12 34 56 78', photo: null, listened: {}, eaTarget: Date.now() + ((6 * 24 + 23) * 3600 + 19 * 60 + 46) * 1000, pendingPlan: null, onboarded: false, ver: 'v2', pv2Sel: 'pro', swipeSeen: false });
+const DEFAULT = () => ({ logged: false, plan: null, billing: 'monthly', used: 97, history: [], crate: ['t1', 't7', 't12', 't21', 't33', 't48', 't60', 't77'], downloaded: {}, lang: 'en', flag: 'UK', format: 'mp3', delAfter: false, cancelled: false, discount: 0, first: 'John', lastn: 'Smith', email: 'John.smith@gmail.com', phone: '7 12 34 56 78', photo: null, listened: {}, eaTarget: Date.now() + ((6 * 24 + 23) * 3600 + 19 * 60 + 46) * 1000, pendingPlan: null, onboarded: false, ver: 'v2', pv2Sel: 'pro', swipeSeen: false, hv2Look: 'a' });
 let S;
 try { S = Object.assign(DEFAULT(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = DEFAULT(); }
 if (!S.listened) S.listened = {};
@@ -410,20 +410,23 @@ function renderLanding() {
   bindLanding();
   if (S.ver === 'v2') bindHeroV2(); else bindHeroToggle();
   syncPlayState();
-  mountVerSwitch();
+  mountVerSwitch('landing');
 }
 
 /* ---------------- V2 : Hero vidéo + pricing DS ---------------- */
 const HV2_GENRES = [
-  { name: 'Afro House', c: '#FF5626', img: 'hv2_afro.webp', pos: '50% 30%' },
-  { name: 'Tech House', c: '#FF7E22', img: 'hv2_tech.webp', pos: '40% 50%' },
-  { name: 'Latin House', c: '#FFBC2B', img: 'hv2_latin.webp', pos: '50% 50%' },
-  { name: 'Melodic House', c: '#EB2F12', img: 'hv2_melodic.webp', pos: '50% 50%' }
+  { name: 'Afro House', c: '#FF5626' }, { name: 'Tech House', c: '#FF7E22' }, { name: 'Latin House', c: '#FFBC2B' }, { name: 'Melodic House', c: '#EB2F12' }
 ];
+/* Rendus photo à comparer (switch « Photos » en bas à gauche) */
+const HV2_LOOKS = {
+  a: { label: 'Duotone', shots: [['hv2_djred', '50% 30%'], ['hv2_djblur', '45% 50%'], ['hv2_stage', '50% 60%'], ['hv2_hand', '40% 50%']] },
+  b: { label: 'Naturel', shots: [['hv2_djblur', '45% 50%'], ['hv2_hands', '50% 60%'], ['hv2_smoke', '50% 55%'], ['hv2_room', '60% 50%']] },
+  c: { label: 'Teinte', shots: [['hv2_djred', '50% 30%'], ['hv2_beams', '50% 50%'], ['hv2_stage', '50% 60%'], ['hv2_neon', '50% 50%']] }
+};
 function heroV2() {
-  const G = HV2_GENRES;
-  return `<section class="hero hv2 pre" id="hero" style="--g:${G[0].c}">
-    <div class="hv2-media">${G.map((g, i) => `<div class="hv2-shot ${i === 0 ? 'on' : ''}" style="background-image:url(assets/${g.img});background-position:${g.pos}"></div>`).join('')}</div>
+  const G = HV2_GENRES, look = HV2_LOOKS[S.hv2Look] ? S.hv2Look : 'a', L = HV2_LOOKS[look];
+  return `<section class="hero hv2 pre" id="hero" data-look="${look}" style="--g:${G[0].c}">
+    <div class="hv2-media">${L.shots.map((sh, i) => `<div class="hv2-shot ${i === 0 ? 'on' : ''}" style="background-image:url(assets/${sh[0]}.webp);background-position:${sh[1]}"></div>`).join('')}</div>
     <div class="hv2-tint"></div><div class="hv2-shade"></div><div class="hv2-flash"></div>
     <div class="hv2-bars">${G.map((g, i) => `<i data-g="${i}"><b></b></i>`).join('')}</div>
     <div class="hv2-content">
@@ -432,10 +435,13 @@ function heroV2() {
       <p class="hv2-p">${T('hv2_p')}</p>
       <div class="hv2-btns"><a class="btn btn-primary btn-lg" href="${S.logged ? '#app' : '#signup'}"><span class="shine"></span>${T('hv2_cta1')} ${money(PRICES.monthly.pro.now)}</a><a class="btn btn-glass btn-lg" href="${S.logged ? '#weekly' : '#signup'}">${T('hv2_cta2')}</a></div>
       <small class="hv2-small">${T('hv2_small')}</small>
-      <div class="hv2-tabs">${G.map((g, i) => `<button data-g="${i}"><span>${g.name}</span><i><b></b></i></button>`).join('')}</div>
+    </div>
+    <div class="hv2-ctrl">
+      <div class="hv2-idx"><span class="n" id="hv2-n">01</span><span class="t">/ 0${G.length}</span><span class="nm" id="hv2-nm">${G[0].name}</span></div>
+      <div class="hv2-prog">${G.map((g, i) => `<button data-g="${i}" aria-label="${g.name}"><i><b></b></i></button>`).join('')}</div>
+      <div class="hv2-arrows"><button data-step="-1" aria-label="prev"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button data-step="1" aria-label="next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
     </div>
     <div class="hv2-hint" id="hv2-hint">← ${T('hv2_swipe')} →</div>
-    <div class="hv2-scroll" data-scroll="s-vault">${T('scroll').toUpperCase()} ↓</div>
   </section>`;
 }
 let hv2Timer = null;
@@ -445,7 +451,7 @@ function bindHeroV2() {
   const G = HV2_GENRES, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let idx = 0, paused = false;
   clearTimeout(hv2Timer);
-  const shots = $$('.hv2-shot', hero), bars = $$('.hv2-bars i', hero), tabs = $$('.hv2-tabs button', hero), gw = $('#hv2-g');
+  const shots = $$('.hv2-shot', hero), bars = $$('.hv2-bars i', hero), tabs = $$('.hv2-prog button', hero), gw = $('#hv2-g');
   const marks = () => {
     bars.forEach((b, i) => { b.className = i < idx ? 'done' : ''; });
     tabs.forEach(t => t.classList.remove('on', 'hold'));
@@ -457,6 +463,8 @@ function bindHeroV2() {
     const prev = idx; idx = (n + G.length) % G.length; const g = G[idx];
     hero.style.setProperty('--g', g.c);
     shots.forEach((s, i) => s.classList.toggle('on', i === idx));
+    const nn = $('#hv2-n'), nm = $('#hv2-nm'); if (nn) nn.textContent = String(idx + 1).padStart(2, '0');
+    if (nm && prev !== idx) { nm.classList.add('sw'); setTimeout(() => { nm.textContent = g.name; nm.classList.remove('sw'); }, 180); }
     if (prev !== idx || user) {
       const old = $('.w:not(.out)', gw); if (old && prev !== idx) { old.classList.add('out'); setTimeout(() => old.remove(), 500); }
       if (prev !== idx) { const w = document.createElement('span'); w.className = 'w in'; w.style.setProperty('--c', g.c); w.textContent = g.name; gw.appendChild(w); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.remove('in'))); }
@@ -465,6 +473,12 @@ function bindHeroV2() {
   };
   const schedule = () => { clearTimeout(hv2Timer); if (!paused && document.body.contains(hero)) hv2Timer = setTimeout(() => setG(idx + 1), 3000); };
   tabs.forEach(t => t.addEventListener('click', () => { paused = true; setG(+t.dataset.g, true); }));
+  $$('.hv2-arrows button', hero).forEach(b => b.addEventListener('click', () => { paused = true; setG(idx + +b.dataset.step, true); }));
+  const onKey = e => { if (!document.body.contains(hero)) { removeEventListener('keydown', onKey); return; } if (scrollY > hero.offsetHeight * .6 || e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { paused = true; setG(idx + (e.key === 'ArrowRight' ? 1 : -1), true); } };
+  addEventListener('keydown', onKey);
+  // glisser à la souris (desktop)
+  let mx = null; hero.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.target.closest('a,button')) mx = e.clientX; });
+  hero.addEventListener('pointerup', e => { if (mx == null) return; const dx = e.clientX - mx; mx = null; if (Math.abs(dx) > 60) { paused = true; setG(idx + (dx < 0 ? 1 : -1), true); } });
   // swipe (mobile)
   let sx = null, sy = null;
   hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
@@ -496,10 +510,11 @@ function pricingV2(billing = 'monthly') {
       <div class="rc-cancel">${T('pv2_cancel')}</div>
     </div>`;
 }
-function mountVerSwitch() {
+function mountVerSwitch(page) {
   let w = $('#ver-switch'); if (w) w.remove();
   w = document.createElement('div'); w.id = 'ver-switch'; w.className = 'ver-switch';
-  w.innerHTML = `<span>Version</span><button data-ver="v1" class="${S.ver === 'v1' ? 'on' : ''}">V1</button><button data-ver="v2" class="${S.ver !== 'v1' ? 'on' : ''}">V2</button>`;
+  const lk = HV2_LOOKS[S.hv2Look] ? S.hv2Look : 'a';
+  w.innerHTML = `<span>Version</span><button data-ver="v1" class="${S.ver === 'v1' ? 'on' : ''}">V1</button><button data-ver="v2" class="${S.ver !== 'v1' ? 'on' : ''}">V2</button>${S.ver !== 'v1' && page !== 'pricing' ? `<i class="vs-sep"></i><span>Photos</span>${Object.entries(HV2_LOOKS).map(([k, v]) => `<button data-look="${k}" class="${lk === k ? 'on' : ''}">${v.label}</button>`).join('')}` : ''}`;
   document.body.appendChild(w);
 }
 
@@ -555,7 +570,7 @@ function bindLanding() {
   const onScroll = () => {
     const y = scrollY, h = $('#lph'); if (!h) return;
     h.classList.toggle('hide', y > 300 && y > last); last = y;
-    const hv = $('.hv2'); if (hv) { const H = hv.offsetHeight; if (y < H + 50) { $('.hv2-media', hv).style.transform = `translateY(${y}px)`; $('.hv2-tint', hv).style.transform = $('.hv2-shade', hv).style.transform = `translateY(${y}px)`; const c = $('.hv2-content', hv); c.style.transform = `translateY(${y * .75}px)`; c.style.opacity = Math.max(0, 1 - y / (H * .6)); } h.classList.toggle('on-hero', y < H - 90); }
+    const hv = $('.hv2'); if (hv) { const H = hv.offsetHeight; if (y < H + 50) { $('.hv2-media', hv).style.transform = `translateY(${y}px)`; $('.hv2-tint', hv).style.transform = $('.hv2-shade', hv).style.transform = `translateY(${y}px)`; $$('.hv2-content, .hv2-ctrl', hv).forEach(c => { c.style.transform = `translateY(${y * .75}px)`; c.style.opacity = Math.max(0, 1 - y / (H * .6)); }); } h.classList.toggle('on-hero', y < H - 90); }
     const bg = $('#hero-bg'); if (bg && y < 1000) bg.style.transform = `translateX(-50%) translateY(${y * .35}px) scale(${1 + y / 4000})`;
     const ci = $('#cta-img'); if (ci) { const r = ci.parentElement.getBoundingClientRect(); ci.style.transform = `scale(1.1) translateY(${(r.top - innerHeight / 2) * -.06}px)`; }
   };
@@ -597,7 +612,7 @@ function renderPricingPage() {
       <div class="rcar" style="margin-top:8px"><button class="icon-btn" data-rev="-1" style="background:rgba(255,255,255,.1);border-color:transparent;color:#fff">${ic('chev')}</button><div class="peel" id="peel">${reviewCards(T('reviews'))}</div><button class="icon-btn" data-rev="1" style="background:rgba(255,255,255,.1);border-color:transparent;color:#fff">${ic('chev', 'rot180')}</button></div></div>
   </div>${footer()}</div>`;
   placeSegThumbs();
-  mountVerSwitch();
+  mountVerSwitch('pricing');
   const pk = S.pendingPlan; if (pk) { const b = $(`[data-plan="${pk}"]`); b && b.closest('.plan').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 700, delay: 400 }); }
   scrollTo(0, 0);
 }
@@ -1051,6 +1066,7 @@ document.addEventListener('click', e => {
   const rv = el.closest('[data-rev]'); if (rv) { rotateReviews(+rv.dataset.rev); return; }
   const pk = el.closest('#peel'); if (pk && !el.closest('button')) { rotateReviews(1); return; }
   const pv = el.closest('[data-pv2]'); if (pv) { S.pv2Sel = pv.dataset.pv2; save(); const pls = $('#plans'); if (pls) pls.innerHTML = plansHTML(S.billing); return; }
+  const lkb = el.closest('#ver-switch [data-look]'); if (lkb) { S.hv2Look = lkb.dataset.look; save(); current = null; route(); return; }
   const vs = el.closest('[data-ver]'); if (vs) { if (S.ver !== vs.dataset.ver) { S.ver = vs.dataset.ver; save(); current = null; route(); scrollTo(0, 0); } return; }
   const pl = el.closest('[data-plan]'); if (pl) { S.pendingPlan = pl.dataset.plan; save(); if (S.logged) go('checkout'); else go('signup'); return; }
   const sg = el.closest('.seg button'); if (sg) {
