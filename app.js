@@ -415,10 +415,10 @@ function renderLanding() {
 
 /* ---------------- V2 : Hero vidéo + pricing DS ---------------- */
 const HV2_GENRES = [
-  { name: 'Afro House', c: '#FF5626', img: 'cta_crowd.webp', pos: '50% 50%' },
-  { name: 'Tech House', c: '#FF7E22', img: 'hero3.webp', pos: '50% 45%' },
-  { name: 'Latin House', c: '#FFBC2B', img: 'cta_crowd.webp', pos: '15% 30%' },
-  { name: 'Melodic House', c: '#EB2F12', img: 'hero3.webp', pos: '75% 70%' }
+  { name: 'Afro House', c: '#FF5626', img: 'hv2_afro.webp', pos: '50% 30%' },
+  { name: 'Tech House', c: '#FF7E22', img: 'hv2_tech.webp', pos: '40% 50%' },
+  { name: 'Latin House', c: '#FFBC2B', img: 'hv2_latin.webp', pos: '50% 50%' },
+  { name: 'Melodic House', c: '#EB2F12', img: 'hv2_melodic.webp', pos: '50% 50%' }
 ];
 function heroV2() {
   const G = HV2_GENRES;

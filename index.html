@@ -1110,9 +1110,9 @@ svg{display:block}
 .hv2-shot:nth-child(2n){animation-direction:alternate-reverse}
 .hv2-shot.on{opacity:1}
 @keyframes hv2kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2.5%,-1.5%)}}
-.hv2-tint{background-color:var(--g);mix-blend-mode:hard-light;opacity:.8;transition:background-color .4s ease,opacity 1.2s}
+.hv2-tint{background-color:var(--g);mix-blend-mode:hard-light;opacity:.55;transition:background-color .4s ease,opacity 1.2s}
 .hv2.pre .hv2-tint{opacity:.45}
-.hv2-shade{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(8,3,2,.55) 50%,rgba(8,3,2,.95) 100%)}
+.hv2-shade{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(8,3,2,.45) 45%,rgba(8,3,2,.92) 100%)}
 .hv2-flash{background:#eb2f12;mix-blend-mode:screen;opacity:0;pointer-events:none;z-index:1}
 .hv2.flash .hv2-flash{animation:hv2flash .34s ease-out}
 @keyframes hv2flash{0%{opacity:.8}100%{opacity:0}}
@@ -1206,6 +1206,7 @@ svg{display:block}
   .hv2-bars{display:flex;position:absolute;top:72px;left:20px;right:20px;gap:6px;z-index:3}
   .hv2-bars i{flex:1;width:auto}
   .hv2-scroll{display:none}
+  .hv2-hint{top:36%}
   .v2 .lp-main{border-radius:28px 28px 0 0;margin-top:-28px}
   .pv2 .mbr{display:inline}.pv2 .sep{display:none}
   .pv2-list{gap:22px;padding:11px}
