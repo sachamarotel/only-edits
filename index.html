@@ -1273,6 +1273,16 @@ svg{display:block}
 .pv2 .plan-opt.on .rd::after{opacity:1}
 @media (max-width:760px){.pv2-ring{padding:10px;border-radius:26px}.pv2 .plan-opt{padding:14px;gap:12px}}
 
+
+/* V2 : zoom centré, image mobile dédiée, touche de rouge */
+.hv2-shot{inset:0!important;transform-origin:50% 50%;animation:hv2zoom 18s ease-in-out infinite alternate!important}
+@keyframes hv2zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hv2-media::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 75% at 50% 50%,transparent 55%,rgba(235,47,18,.35) 100%)}
+.hv2[data-look="b"] .hv2-tint{opacity:.28}
+@media (max-width:760px){
+  .hv2-shot{background-image:url(assets/hv2_circle_m.webp)!important;background-position:50% 40%!important;background-size:cover}
+  .hv2-media::after{background:radial-gradient(90% 60% at 50% 40%,transparent 50%,rgba(235,47,18,.35) 100%)}
+}
 </style>
 </head>
 <body>
