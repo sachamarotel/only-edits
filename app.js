@@ -501,23 +501,28 @@ function bindHeroV2() {
 }
 function plansHTML(billing) { return S.ver === 'v3' ? pricingV3(billing) : S.ver === 'v2' ? pricingV2(billing) : planCards(billing); }
 function pricingV3(billing = 'monthly') {
-  const sel = S.pv2Sel || 'pro', m = billing === 'monthly', feats = T('pv2_feats');
+  const sel = S.pv2Sel || 'pro', m = billing === 'monthly';
+  const feats = [T('pv3_eafeat')].concat(T('pv2_feats').slice(1));
+  const BOLT = '<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor"/></svg>';
+  const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   const info = p => { const pr = PRICES[billing][p];
-    return { pr, now: money(pr.now), unit: m && pr.then ? T('pv3_today') : '/mo', then: m ? (pr.then ? `${T('then')} ${money(pr.then)}/mo` : T('billed28')) : `${T('billed_year')} ${money(pr.year)}` }; };
+    return { pr, now: money(pr.now), unit: m && pr.then ? T('pv3_today') : '/mo', then: m ? (pr.then ? `${T('then')} ${money(pr.then)} ${T('pv3_28')}` : T('billed28')) : `${T('billed_year')} ${money(pr.year)}`, wk: Math.floor(LIMITS[p] / 4), pct: Math.max(8, Math.round(LIMITS[p] / 700 * 100)) }; };
+  const tag = p => p === 'light' ? `<span class="pv3-tag no">${LOCK}${T('pv3_noea')}</span>` : `<span class="pv3-tag">${BOLT}${T('pv3_ea')}</span>`;
+  const gauge = (p, x) => `<span class="pv3-gauge ${p}"><i style="--w:${x.pct}%"></i></span>`;
   const cta = p => p === 'light' ? T('get_light') : p === 'pro' ? `${T('get_pro')} ${info(p).now}` : T('get_ultra');
   const card = p => { const x = info(p), on = sel === p;
     return `<div class="pv3-card ${p} ${on ? 'on' : ''}" data-pv2="${p}" role="radio" aria-checked="${on}">
       ${p === 'pro' ? `<span class="pv3-badge">${T('pv3_popular')}</span>` : p === 'ultra' ? `<span class="pv3-badge alt">${T('pv3_value')}</span>` : ''}
-      <div class="pv3-top"><span class="pv3-rd"></span><b>${planName(p)}</b>${p !== 'light' ? `<span class="pv3-ea">${T('ea_badge')}</span>` : ''}</div>
+      <div class="pv3-top"><span class="pv3-rd"></span><b>${planName(p)}</b>${tag(p)}</div>
       <div class="pv3-price"><span class="n">${x.now}</span><span class="u">${x.unit}</span></div>
       <div class="pv3-then">${x.then}</div>
-      <div class="pv3-dl"><b>${LIMITS[p]}</b> ${T('pv2_dl')} <span>· ${money(x.pr.per)} ${T('pv2_pt')}</span></div>
+      <div class="pv3-dl"><div class="l"><b>${LIMITS[p]}</b><span class="t">${T('pv3_dlmo')}</span><span class="w">≈ ${x.wk} ${T('pv3_week')}</span></div>
+        <div class="lm"><b>${LIMITS[p]}</b> ${T('pv2_dl')} · ${money(x.pr.per)} ${T('pv2_pt')}</div>${gauge(p, x)}</div>
       <ul class="pv3-f">${feats.map((f, i) => `<li class="${p === 'light' && i === 0 ? 'off' : ''}">${f}</li>`).join('')}</ul>
       <button class="btn btn-lg pv3-cta ${p === 'pro' ? 'btn-primary' : ''}" data-plan="${p}">${p === 'pro' ? '<span class="shine"></span>' : ''}${cta(p)}</button>
     </div>`; };
   const x = info(sel);
-  return `<div class="pv3-proof">${T('pv3_proof').map(t => `<span>${t}</span>`).join('')}</div>
-    <div class="pv3-grid">${['light', 'pro', 'ultra'].map(card).join('')}</div>
+  return `<div class="pv3-grid">${['light', 'pro', 'ultra'].map(card).join('')}</div>
     <div class="pv3-sum">
       <div class="r"><span>${planName(sel)} · ${LIMITS[sel]} ${T('pv2_dl')}</span><span>${money(x.pr.per)} ${T('pv2_pt')}</span></div>
       <div class="r big"><span>${T('pv3_due')}</span><b>${x.now}</b></div>
