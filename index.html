@@ -1283,6 +1283,11 @@ svg{display:block}
   .hv2-shot{background-image:url(assets/hv2_circle_m.webp)!important;background-position:50% 40%!important;background-size:cover}
   .hv2-media::after{background:radial-gradient(90% 60% at 50% 40%,transparent 50%,rgba(235,47,18,.35) 100%)}
 }
+
+/* Naturel = photo brute, sans teinte ni halo */
+.hv2[data-look="b"] .hv2-tint{opacity:0!important}
+.hv2[data-look="b"] .hv2-media::after{display:none}
+.hv2[data-look="b"] .hv2-shade{background:linear-gradient(180deg,transparent 0%,transparent 70%,rgba(0,0,0,.85) 100%)}
 </style>
 </head>
 <body>
