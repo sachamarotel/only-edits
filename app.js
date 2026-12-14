@@ -19,7 +19,7 @@ const icClose = `<span class="ico" style="width:18px;height:18px">${CLOSE}</span
 
 /* ---------------- State ---------------- */
 const KEY = 'onlyedits-demo-v1';
-const DEFAULT = () => ({ logged: false, plan: null, billing: 'monthly', used: 97, history: [], crate: ['t1', 't7', 't12', 't21', 't33', 't48', 't60', 't77'], downloaded: {}, lang: 'en', flag: 'UK', format: 'mp3', delAfter: false, cancelled: false, discount: 0, first: 'John', lastn: 'Smith', email: 'John.smith@gmail.com', phone: '7 12 34 56 78', photo: null, listened: {}, eaTarget: Date.now() + ((6 * 24 + 23) * 3600 + 19 * 60 + 46) * 1000, pendingPlan: null, onboarded: false });
+const DEFAULT = () => ({ logged: false, plan: null, billing: 'monthly', used: 97, history: [], crate: ['t1', 't7', 't12', 't21', 't33', 't48', 't60', 't77'], downloaded: {}, lang: 'en', flag: 'UK', format: 'mp3', delAfter: false, cancelled: false, discount: 0, first: 'John', lastn: 'Smith', email: 'John.smith@gmail.com', phone: '7 12 34 56 78', photo: null, listened: {}, eaTarget: Date.now() + ((6 * 24 + 23) * 3600 + 19 * 60 + 46) * 1000, pendingPlan: null, onboarded: false, ver: 'v2', pv2Sel: 'pro', swipeSeen: false });
 let S;
 try { S = Object.assign(DEFAULT(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = DEFAULT(); }
 if (!S.listened) S.listened = {};
@@ -178,6 +178,7 @@ function route() {
     else if (['vault', 'genres', 'early', 'plans'].includes(r)) { const el = document.getElementById('s-' + r); el && el.scrollIntoView({ behavior: 'smooth' }); }
   }
   document.documentElement.lang = S.lang;
+  const vsw = $('#ver-switch'); if (vsw) vsw.hidden = !(current === 'landing' || current === 'pricing');
 }
 function renderLandingIfNeeded() { if (current !== 'landing') { renderLanding(); current = 'landing'; } }
 window.addEventListener('hashchange', route);
@@ -327,9 +328,9 @@ function bindHeroToggle() {
 }
 function renderLanding() {
   const genres = DB.GENRES.map(g => `<a class="gcard gtext reveal" href="${S.logged ? '#styles' : '#signup'}" style="--tint:${g.tint}"><img src="assets/${g.img}.webp" alt="" loading="lazy" style="height:${g.h}px"><span class="g-ov"></span><span class="g-name">${esc(g.name)}</span></a>`).join('');
-  $('#root').innerHTML = `<div class="lp">
+  $('#root').innerHTML = `<div class="lp ${S.ver === 'v2' ? 'v2' : ''}">
   ${lpHeader()}
-  <section class="hero" id="hero">
+  ${S.ver === 'v2' ? heroV2() : `  <section class="hero" id="hero">
     <div class="hero-bg ${S.heroAnim ? 'anim' : ''}" id="hero-bg">${heroStage()}</div><div class="hero-sweep"></div>
     <button class="hero-toggle" id="hero-toggle"><span class="ht-dot"></span><span class="ht-lbl">${S.heroAnim ? T('hero_anim_on') : T('hero_anim_off')}</span></button>
     <div class="hero-content">
@@ -341,7 +342,8 @@ function renderLanding() {
     </div>
     <div class="scroll-hint" data-scroll="s-vault">${T('scroll')}</div>
   </section>
-  <div class="preview-wrap"><div class="preview" id="preview"><div class="preview-inner" id="preview-inner"></div></div><div class="preview-fade"></div></div>
+`}
+  ${S.ver === 'v2' ? '' : `<div class="preview-wrap"><div class="preview" id="preview"><div class="preview-inner" id="preview-inner"></div></div><div class="preview-fade"></div></div>`}
   <main class="lp-main">
     <section class="sec container" id="s-vault">
       <div class="eyebrow reveal">${T('vault_eb')}</div>
@@ -361,7 +363,7 @@ function renderLanding() {
       <div class="pr-in">
         <div class="reveal"><h2><span class="grad-copper">${T('price_t1')} ${T('price_t2')}</span></h2><p class="desc">${T('price_p')}</p></div>
         <div class="reveal d1">${seg('bill', T('monthly'), `${T('yearly')}<span class="off">-20%</span>`, S.billing === 'yearly' ? 'b' : 'a')}</div>
-        <div class="plans reveal d2" id="plans">${planCards(S.billing)}</div>
+        <div class="${S.ver === 'v2' ? 'pv2' : 'plans'} reveal d2" id="plans">${plansHTML(S.billing)}</div>
       </div>
     </section>
     <section class="sec container" id="s-genres">
@@ -406,9 +408,101 @@ function renderLanding() {
   const pi = $('#preview-inner');
   if (pi && !isMobile()) { pi.innerHTML = `<div class="app app-mini" style="position:relative;height:802px;width:1312px">${appShellHTML(true)}</div>`; $('.content', pi).innerHTML = homeHTML(true); }
   bindLanding();
-  bindHeroToggle();
+  if (S.ver === 'v2') bindHeroV2(); else bindHeroToggle();
   syncPlayState();
+  mountVerSwitch();
 }
+
+/* ---------------- V2 : Hero vidéo + pricing DS ---------------- */
+const HV2_GENRES = [
+  { name: 'Afro House', c: '#FF5626', img: 'cta_crowd.webp', pos: '50% 50%' },
+  { name: 'Tech House', c: '#FF7E22', img: 'hero3.webp', pos: '50% 45%' },
+  { name: 'Latin House', c: '#FFBC2B', img: 'cta_crowd.webp', pos: '15% 30%' },
+  { name: 'Melodic House', c: '#EB2F12', img: 'hero3.webp', pos: '75% 70%' }
+];
+function heroV2() {
+  const G = HV2_GENRES;
+  return `<section class="hero hv2 pre" id="hero" style="--g:${G[0].c}">
+    <div class="hv2-media">${G.map((g, i) => `<div class="hv2-shot ${i === 0 ? 'on' : ''}" style="background-image:url(assets/${g.img});background-position:${g.pos}"></div>`).join('')}</div>
+    <div class="hv2-tint"></div><div class="hv2-shade"></div><div class="hv2-flash"></div>
+    <div class="hv2-bars">${G.map((g, i) => `<i data-g="${i}"><b></b></i>`).join('')}</div>
+    <div class="hv2-content">
+      <div class="hv2-eb">${T('hv2_eb')}</div>
+      <h1 class="hv2-h1"><span class="hv2-g" id="hv2-g"><span class="w" style="--c:${G[0].c}">${G[0].name}</span></span><span>${T('hv2_l1')}</span><span>${T('hv2_l2')}</span></h1>
+      <p class="hv2-p">${T('hv2_p')}</p>
+      <div class="hv2-btns"><a class="btn btn-primary btn-lg" href="${S.logged ? '#app' : '#signup'}"><span class="shine"></span>${T('hv2_cta1')} ${money(PRICES.monthly.pro.now)}</a><a class="btn btn-glass btn-lg" href="${S.logged ? '#weekly' : '#signup'}">${T('hv2_cta2')}</a></div>
+      <small class="hv2-small">${T('hv2_small')}</small>
+      <div class="hv2-tabs">${G.map((g, i) => `<button data-g="${i}"><span>${g.name}</span><i><b></b></i></button>`).join('')}</div>
+    </div>
+    <div class="hv2-hint" id="hv2-hint">← ${T('hv2_swipe')} →</div>
+    <div class="hv2-scroll" data-scroll="s-vault">${T('scroll').toUpperCase()} ↓</div>
+  </section>`;
+}
+let hv2Timer = null;
+function bindHeroV2() {
+  const hero = $('#hero'); if (!hero || !hero.classList.contains('hv2')) return;
+  const lph = $('#lph'); lph && lph.classList.toggle('on-hero', scrollY < hero.offsetHeight - 90);
+  const G = HV2_GENRES, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let idx = 0, paused = false;
+  clearTimeout(hv2Timer);
+  const shots = $$('.hv2-shot', hero), bars = $$('.hv2-bars i', hero), tabs = $$('.hv2-tabs button', hero), gw = $('#hv2-g');
+  const marks = () => {
+    bars.forEach((b, i) => { b.className = i < idx ? 'done' : ''; });
+    tabs.forEach(t => t.classList.remove('on', 'hold'));
+    void hero.offsetWidth;
+    if (bars[idx]) bars[idx].className = paused ? 'done' : 'on';
+    if (tabs[idx]) tabs[idx].classList.add('on', ...(paused ? ['hold'] : []));
+  };
+  const setG = (n, user) => {
+    const prev = idx; idx = (n + G.length) % G.length; const g = G[idx];
+    hero.style.setProperty('--g', g.c);
+    shots.forEach((s, i) => s.classList.toggle('on', i === idx));
+    if (prev !== idx || user) {
+      const old = $('.w:not(.out)', gw); if (old && prev !== idx) { old.classList.add('out'); setTimeout(() => old.remove(), 500); }
+      if (prev !== idx) { const w = document.createElement('span'); w.className = 'w in'; w.style.setProperty('--c', g.c); w.textContent = g.name; gw.appendChild(w); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.remove('in'))); }
+    }
+    marks(); schedule();
+  };
+  const schedule = () => { clearTimeout(hv2Timer); if (!paused && document.body.contains(hero)) hv2Timer = setTimeout(() => setG(idx + 1), 3000); };
+  tabs.forEach(t => t.addEventListener('click', () => { paused = true; setG(+t.dataset.g, true); }));
+  // swipe (mobile)
+  let sx = null, sy = null;
+  hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { setG(idx + (dx < 0 ? 1 : -1), true); const h = $('#hv2-hint'); h && h.classList.remove('show'); if (!S.swipeSeen) { S.swipeSeen = true; save(); } } }, { passive: true });
+  // intro « drop »
+  const start = () => { hero.classList.add('live'); marks(); schedule();
+    if (isMobile() && !S.swipeSeen) { const h = $('#hv2-hint'); setTimeout(() => h && h.classList.add('show'), 1400); setTimeout(() => { h && h.classList.remove('show'); S.swipeSeen = true; save(); }, 3800); } };
+  if (reduce) { hero.classList.remove('pre'); start(); return; }
+  requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('build')));
+  setTimeout(() => { hero.classList.remove('pre', 'build'); hero.classList.add('drop', 'flash'); start(); setTimeout(() => hero.classList.remove('flash'), 400); }, 1500);
+}
+function plansHTML(billing) { return S.ver === 'v2' ? pricingV2(billing) : planCards(billing); }
+function pricingV2(billing = 'monthly') {
+  const sel = S.pv2Sel || 'pro', m = billing === 'monthly';
+  const info = p => { const pr = PRICES[billing][p];
+    return { pr, price: money(pr.now), suf: m && pr.then ? '/' + T('pv2_1st') : '/mo', then: m ? (pr.then ? `${T('then')} ${money(pr.then)}/mo` : T('billed28')) : `${T('billed_year')} ${money(pr.year)}` }; };
+  const row = p => { const x = info(p);
+    return `<button class="plan-opt pv2-row ${p} ${sel === p ? 'on' : ''}" data-pv2="${p}"><span class="rd"></span><div class="tx"><b>${p === 'light' ? 'Light' : p.toUpperCase()}${p !== 'light' ? `<span class="tag-white">${T('ea_badge')}</span>` : ''}</b><div class="ln">${LIMITS[p]} ${T('pv2_dl')}<br>${money(x.pr.per)} ${T('pv2_pt')}${p !== 'light' || !m ? ` · ${x.then}` : ''}</div></div><span class="pz">${x.price}<small>${x.suf}</small></span></button>`; };
+  const x = info(sel);
+  const feats = T('pv2_feats');
+  const btn = sel === 'light' ? T('get_light') : sel === 'pro' ? T('get_pro') + ' ' + x.price : T('get_ultra');
+  return `<div class="pv2-list">${['light', 'pro', 'ultra'].map(row).join('')}</div>
+    <div class="pv2-recap ${sel}">
+      <div class="rc-head"><span class="rc-pill">${planName(sel)}</span>${sel !== 'light' ? `<span>${T('ea_badge')}</span>` : ''}</div>
+      <div class="rc-price"><b>${x.price}</b><span>${m && x.pr.then ? T('first_month') : T('per_month')}</span></div>
+      <div class="rc-sub">${x.then} · ${LIMITS[sel]} ${T('pv2_dl')} · ${money(x.pr.per)} ${T('pv2_pt')}</div>
+      <ul class="rc-list">${feats.map((f, i) => `<li class="${sel === 'light' && i === 0 ? 'off' : ''}">${f}</li>`).join('')}</ul>
+      <button class="btn btn-lg rc-cta" data-plan="${sel}"><span class="shine"></span>${btn}</button>
+      <div class="rc-cancel">${T('pv2_cancel')}</div>
+    </div>`;
+}
+function mountVerSwitch() {
+  let w = $('#ver-switch'); if (w) w.remove();
+  w = document.createElement('div'); w.id = 'ver-switch'; w.className = 'ver-switch';
+  w.innerHTML = `<span>Version</span><button data-ver="v1" class="${S.ver === 'v1' ? 'on' : ''}">V1</button><button data-ver="v2" class="${S.ver !== 'v1' ? 'on' : ''}">V2</button>`;
+  document.body.appendChild(w);
+}
+
 /* ---------------- Early access waitlist landing ---------------- */
 function renderWaitlist(done) {
   $('#root').innerHTML = `<div class="wl">
@@ -461,6 +555,7 @@ function bindLanding() {
   const onScroll = () => {
     const y = scrollY, h = $('#lph'); if (!h) return;
     h.classList.toggle('hide', y > 300 && y > last); last = y;
+    const hv = $('.hv2'); if (hv) { const H = hv.offsetHeight; if (y < H + 50) { $('.hv2-media', hv).style.transform = `translateY(${y}px)`; $('.hv2-tint', hv).style.transform = $('.hv2-shade', hv).style.transform = `translateY(${y}px)`; const c = $('.hv2-content', hv); c.style.transform = `translateY(${y * .75}px)`; c.style.opacity = Math.max(0, 1 - y / (H * .6)); } h.classList.toggle('on-hero', y < H - 90); }
     const bg = $('#hero-bg'); if (bg && y < 1000) bg.style.transform = `translateX(-50%) translateY(${y * .35}px) scale(${1 + y / 4000})`;
     const ci = $('#cta-img'); if (ci) { const r = ci.parentElement.getBoundingClientRect(); ci.style.transform = `scale(1.1) translateY(${(r.top - innerHeight / 2) * -.06}px)`; }
   };
@@ -496,12 +591,13 @@ function renderPricingPage() {
     <div class="pricing" style="background:transparent;margin:0;padding:50px 0 0"><div class="pr-in">
       <div class="reveal in"><h2><span class="grad-copper">${T('price_t1')} ${T('price_t2')}</span></h2><p class="desc">${T('price_p')}</p></div>
       ${seg('bill', T('monthly'), `${T('yearly')}<span class="off">-20%</span>`, S.billing === 'yearly' ? 'b' : 'a')}
-      <div class="plans" id="plans">${planCards(S.billing)}</div>
+      <div class="${S.ver === 'v2' ? 'pv2' : 'plans'}" id="plans">${plansHTML(S.billing)}</div>
     </div></div>
     <div style="text-align:center;margin-top:70px;position:relative"><div class="eyebrow" style="justify-content:center">${T('rev_eb')}</div><h2 style="font-size:32px;font-weight:400;letter-spacing:-.03em"><span class="grad-copper">${T('rev2_t1')} ${T('rev2_t2')}</span></h2><p style="font-size:14px;margin-top:20px">${T('rev2_p')}</p>
       <div class="rcar" style="margin-top:8px"><button class="icon-btn" data-rev="-1" style="background:rgba(255,255,255,.1);border-color:transparent;color:#fff">${ic('chev')}</button><div class="peel" id="peel">${reviewCards(T('reviews'))}</div><button class="icon-btn" data-rev="1" style="background:rgba(255,255,255,.1);border-color:transparent;color:#fff">${ic('chev', 'rot180')}</button></div></div>
   </div>${footer()}</div>`;
   placeSegThumbs();
+  mountVerSwitch();
   const pk = S.pendingPlan; if (pk) { const b = $(`[data-plan="${pk}"]`); b && b.closest('.plan').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 700, delay: 400 }); }
   scrollTo(0, 0);
 }
@@ -954,11 +1050,13 @@ document.addEventListener('click', e => {
   const sc = el.closest('[data-scroll]'); if (sc) { document.getElementById(sc.dataset.scroll).scrollIntoView({ behavior: 'smooth' }); return; }
   const rv = el.closest('[data-rev]'); if (rv) { rotateReviews(+rv.dataset.rev); return; }
   const pk = el.closest('#peel'); if (pk && !el.closest('button')) { rotateReviews(1); return; }
+  const pv = el.closest('[data-pv2]'); if (pv) { S.pv2Sel = pv.dataset.pv2; save(); const pls = $('#plans'); if (pls) pls.innerHTML = plansHTML(S.billing); return; }
+  const vs = el.closest('[data-ver]'); if (vs) { if (S.ver !== vs.dataset.ver) { S.ver = vs.dataset.ver; save(); current = null; route(); scrollTo(0, 0); } return; }
   const pl = el.closest('[data-plan]'); if (pl) { S.pendingPlan = pl.dataset.plan; save(); if (S.logged) go('checkout'); else go('signup'); return; }
   const sg = el.closest('.seg button'); if (sg) {
     const s = sg.closest('.seg'); if (s.dataset.seg === 'cbill') return;
     $$('button', s).forEach(b => b.classList.toggle('on', b === sg)); placeSegThumbs(s.parentElement);
-    if (s.dataset.seg === 'bill') { S.billing = sg.dataset.v === 'b' ? 'yearly' : 'monthly'; save(); const pls = $('#plans'); pls.innerHTML = planCards(S.billing); $$('.pcard', pls).forEach(c => c.addEventListener('mousemove', ev => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (ev.clientX - r.left) / r.width * 100 + '%'); c.style.setProperty('--my', (ev.clientY - r.top) / r.height * 100 + '%'); })); }
+    if (s.dataset.seg === 'bill') { S.billing = sg.dataset.v === 'b' ? 'yearly' : 'monthly'; save(); const pls = $('#plans'); pls.innerHTML = plansHTML(S.billing); $$('.pcard', pls).forEach(c => c.addEventListener('mousemove', ev => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (ev.clientX - r.left) / r.width * 100 + '%'); c.style.setProperty('--my', (ev.clientY - r.top) / r.height * 100 + '%'); })); }
     if (s.dataset.seg === 'fmt') { S.format = sg.dataset.v === 'b' ? 'wav' : 'mp3'; save(); refreshFmt(); toast((S.format === 'wav' ? 'WAV · ' + T('wav_p') : 'MP3 · ' + T('mp3_p')), 'note'); }
     return;
   }
