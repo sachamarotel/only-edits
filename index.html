@@ -1397,6 +1397,14 @@ svg{display:block}
   .pv3-gauge{grid-area:g;margin:4px 0 0 32px}
   .pv3-trust span:first-child::before{content:'🔒 '}
 }
+
+/* Desktop : les platines tournent lentement vers la droite, sans zoom */
+.hv2-disc{position:absolute;pointer-events:none;user-select:none;animation:hv2spin 240s linear infinite;will-change:transform}
+@keyframes hv2spin{to{transform:rotate(360deg)}}
+.hv2[data-look="a"] .hv2-disc{filter:grayscale(1) contrast(1.2) brightness(.95)}
+@media (min-width:761px){.hv2-shot{animation:none!important;transform:none!important}}
+@media (max-width:760px){.hv2-disc{display:none}}
+@media (prefers-reduced-motion:reduce){.hv2-disc{animation:none}}
 </style>
 </head>
 <body>
