@@ -19,7 +19,7 @@ const icClose = `<span class="ico" style="width:18px;height:18px">${CLOSE}</span
 
 /* ---------------- State ---------------- */
 const KEY = 'onlyedits-demo-v1';
-const DEFAULT = () => ({ logged: false, plan: null, billing: 'monthly', used: 97, history: [], crate: ['t1', 't7', 't12', 't21', 't33', 't48', 't60', 't77'], downloaded: {}, lang: 'en', flag: 'UK', format: 'mp3', delAfter: false, cancelled: false, discount: 0, first: 'John', lastn: 'Smith', email: 'John.smith@gmail.com', phone: '7 12 34 56 78', photo: null, listened: {}, eaTarget: Date.now() + ((6 * 24 + 23) * 3600 + 19 * 60 + 46) * 1000, pendingPlan: null, onboarded: false, ver: 'v2', pv2Sel: 'pro', swipeSeen: false, hv2Look: 'a' });
+const DEFAULT = () => ({ logged: false, plan: null, billing: 'monthly', used: 97, history: [], crate: ['t1', 't7', 't12', 't21', 't33', 't48', 't60', 't77'], downloaded: {}, lang: 'en', flag: 'UK', format: 'mp3', delAfter: false, cancelled: false, discount: 0, first: 'John', lastn: 'Smith', email: 'John.smith@gmail.com', phone: '7 12 34 56 78', photo: null, listened: {}, eaTarget: Date.now() + ((6 * 24 + 23) * 3600 + 19 * 60 + 46) * 1000, pendingPlan: null, onboarded: false, ver: 'v2', pv2Sel: 'pro', swipeSeen: false, hv2Look: 'd' });
 let S;
 try { S = Object.assign(DEFAULT(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = DEFAULT(); }
 if (!S.listened) S.listened = {};
@@ -420,12 +420,13 @@ const HV2_GENRES = [
 /* Rendus photo à comparer (switch « Photos » en bas à gauche) */
 const HV2_IMG = ['hv2_circle', '50% 50%'];
 const HV2_LOOKS = {
-  a: { label: 'Duotone', shots: [HV2_IMG, HV2_IMG, HV2_IMG, HV2_IMG] },
   b: { label: 'Naturel', shots: [HV2_IMG, HV2_IMG, HV2_IMG, HV2_IMG] },
-  c: { label: 'Teinte', shots: [HV2_IMG, HV2_IMG, HV2_IMG, HV2_IMG] }
+  d: { label: 'Nuit', shots: [HV2_IMG, HV2_IMG, HV2_IMG, HV2_IMG] },
+  e: { label: 'Braise', shots: [HV2_IMG, HV2_IMG, HV2_IMG, HV2_IMG] },
+  f: { label: 'Néon', shots: [HV2_IMG, HV2_IMG, HV2_IMG, HV2_IMG] }
 };
 function heroV2() {
-  const G = HV2_GENRES, look = HV2_LOOKS[S.hv2Look] ? S.hv2Look : 'a', L = HV2_LOOKS[look];
+  const G = HV2_GENRES, look = HV2_LOOKS[S.hv2Look] ? S.hv2Look : 'd', L = HV2_LOOKS[look];
   return `<section class="hero hv2 pre" id="hero" data-look="${look}" style="--g:${G[0].c}">
     <div class="hv2-media">${(new Set(L.shots.map(x => x[0])).size === 1 ? [L.shots[0]] : L.shots).map((sh, i) => `<div class="hv2-shot ${i === 0 ? 'on' : ''}" style="background-image:url(assets/${sh[0]}.webp);background-position:${sh[1]}"></div>`).join('')}</div>
     <div class="hv2-tint"></div><div class="hv2-shade"></div><div class="hv2-flash"></div>
@@ -560,7 +561,7 @@ function pricingV2(billing = 'monthly') {
 function mountVerSwitch(page) {
   let w = $('#ver-switch'); if (w) w.remove();
   w = document.createElement('div'); w.id = 'ver-switch'; w.className = 'ver-switch';
-  const lk = HV2_LOOKS[S.hv2Look] ? S.hv2Look : 'a';
+  const lk = HV2_LOOKS[S.hv2Look] ? S.hv2Look : 'd';
   w.innerHTML = `<span>Version</span><button data-ver="v1" class="${S.ver === 'v1' ? 'on' : ''}">V1</button><button data-ver="v2" class="${S.ver === 'v2' ? 'on' : ''}">V2</button><button data-ver="v3" class="${S.ver === 'v3' ? 'on' : ''}">V3</button>${S.ver !== 'v1' && page !== 'pricing' ? `<i class="vs-sep"></i><span>Photos</span>${Object.entries(HV2_LOOKS).map(([k, v]) => `<button data-look="${k}" class="${lk === k ? 'on' : ''}">${v.label}</button>`).join('')}` : ''}`;
   document.body.appendChild(w);
 }
