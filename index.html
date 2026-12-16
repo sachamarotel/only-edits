@@ -1710,11 +1710,18 @@ svg{display:block}
 .hv2-content .hv2-small{margin-top:-10px!important}
 @media (max-width:760px){.hv2-btns{gap:12px}.hv2-content .hv2-small{margin-top:-6px!important}}
 
-/* Échec de paiement (carte de test 4000 0000 0000 0002) */
-.pay-fail .glass-card.fail{text-align:center}
-.pay-fail .fail-ic{width:56px;height:56px;border-radius:50%;background:var(--brand);display:grid;place-items:center;margin:0 auto 6px;box-shadow:0 10px 24px rgba(235,47,18,.35)}
-.pay-fail .fail-ic svg{width:26px;height:26px}
-.co3-failpp{display:block;margin-top:12px;font-size:14px;color:#151515;text-decoration:underline;text-underline-offset:3px}
+/* Échec de paiement — maquette Figma « Fail » (462:39650) */
+.pay-fail{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(90deg,#4a0608 0%,#2a0204 38%,#0d0101 68%,#050000 100%);animation:fade .5s}
+.pay-fail::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 171px,rgba(0,0,0,.22) 171px 342px);mask:linear-gradient(90deg,#000 10%,transparent 70%);-webkit-mask:linear-gradient(90deg,#000 10%,transparent 70%);pointer-events:none}
+.pf-card{position:relative;width:561px;max-width:100%;background:#fff;border-radius:27px;box-shadow:0 8px 19px rgba(0,0,0,.1);padding:61px 40px 56px;text-align:center;animation:modalIn .7s var(--spring)}
+.pf-ic{display:block;width:42px;height:42px;margin:0 auto 24px;display:grid;place-items:center}
+.pf-card h2{max-width:390px;margin:0 auto;font-size:24px;font-weight:500;line-height:1.25;letter-spacing:-.03em;font-stretch:105%;font-style:oblique 2deg;background:linear-gradient(160deg,#000 30%,#653620 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pf-card .pf-g{color:inherit;display:block}
+.pf-p{margin:16px 0 24px;font-size:16px;color:#5d2b2b}
+.pf-btn{background:rgba(0,0,0,.9);color:#fff;border-radius:50px;padding:12px 24px;font-size:16px;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.pf-btn:hover{background:#000}
+.pf-link{display:block;margin-top:12px;font-size:14px;color:#636363;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.pf-card{padding:44px 24px 40px;border-radius:22px}.pf-card h2{font-size:21px}}
 </style>
 </head>
 <body>

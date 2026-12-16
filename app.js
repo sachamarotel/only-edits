@@ -846,14 +846,16 @@ function showSuccess() {
   $('#startbtn', el).addEventListener('click', () => go(S.onboarded ? 'app' : 'onboarding'));
 }
 function showPayFail() {
-  const el = document.createElement('div'); el.className = 'full-bg pay-fail';
-  el.innerHTML = `<div class="glass-card ok fail"><span class="fail-ic"><svg viewBox="0 0 28 28"><path d="M9 9l10 10M19 9L9 19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
-    <h2>${T('co3_fail_t1')} <span class="brown">${T('co3_fail_t2')}</span></h2>
-    <p>${T('co3_fail_p')}</p><button class="btn btn-dark" id="retrybtn">${T('co3_retry')}</button><a class="co3-failpp" href="#checkout" id="ppbtn">${T('co3_failpp')}</a></div>`;
+  const el = document.createElement('div'); el.className = 'pay-fail';
+  el.innerHTML = `<div class="pf-card" role="alertdialog" aria-labelledby="pf-t">
+    <span class="pf-ic"><svg viewBox="6.3 6.3 29.4 29.4" width="30" height="30"><path fill="#EB2F12" d="M21 6.3A14.7 14.7 0 1 0 35.7 21 14.7 14.7 0 0 0 21 6.3Zm-6.74 7.56a1.23 1.23 0 0 1 2.45 0v1.53c0 .17.14.31.31.31h1.53a1.23 1.23 0 0 1 0 2.45h-1.53a.31.31 0 0 0-.31.31v1.53a1.23 1.23 0 0 1-2.45 0v-1.53a.31.31 0 0 0-.31-.31h-1.53a1.23 1.23 0 0 1 0-2.45h1.53c.17 0 .31-.14.31-.31Zm-.39 12.15c2.8-4.01 5.79-2.17 7.77-.94 2.23 1.36 3.07 1.74 4.48-.28a1.23 1.23 0 0 1 2.01 1.41 4.75 4.75 0 0 1-3.87 2.45 8.22 8.22 0 0 1-3.9-1.52c-2.23-1.35-3.04-1.72-4.48.29a1.23 1.23 0 0 1-2.01-1.41Zm14.17-7.86a.31.31 0 0 0-.31.31v1.53a1.23 1.23 0 0 1-2.45 0v-1.53a.31.31 0 0 0-.31-.31h-1.53a1.23 1.23 0 0 1 0-2.45h1.53c.17 0 .31-.14.31-.31v-1.53a1.23 1.23 0 0 1 2.45 0v1.53c0 .17.14.31.31.31h1.53a1.23 1.23 0 0 1 0 2.45Z"/></svg></span>
+    <h2 id="pf-t">${T('co3_fail_t1')} <span class="pf-g">${T('co3_fail_t2')}</span></h2>
+    <p class="pf-p">${T('co3_fail_p')}</p>
+    <button class="btn pf-btn" id="retrybtn">${T('co3_retry')}</button>
+    <a class="pf-link" href="#" id="supbtn">${T('co3_support')}</a></div>`;
   document.body.appendChild(el); el._close = () => el.remove();
-  const back = pm => { el.remove(); const o = $(`#co3-pm .opt[data-pm="${pm}"]`); if (o) o.click(); if (pm === 'card') { const i = $('#co3-cn'); if (i) { i.value = ''; i.focus(); } } };
-  $('#retrybtn', el).addEventListener('click', () => back('card'));
-  $('#ppbtn', el).addEventListener('click', e => { e.preventDefault(); back('paypal'); });
+  $('#retrybtn', el).addEventListener('click', () => { el.remove(); const o = $('#co3-pm .opt[data-pm="card"]'); if (o) o.click(); const i = $('#co3-cn'); if (i) { i.value = ''; i.focus(); } });
+  $('#supbtn', el).addEventListener('click', e => { e.preventDefault(); toast(T('co3_support_t')); });
 }
 function showOnboarding() {
   const el = document.createElement('div'); el.className = 'full-bg';
