@@ -212,3 +212,40 @@ Object.assign(window.I18N.es, { pv9_month: '/ mes' });
 Object.assign(window.I18N.de, { pv9_month: '/ Monat' });
 Object.assign(window.I18N.pt, { pv9_month: '/ mês' });
 Object.assign(window.I18N.en, { pv9_tax: 'Prices include taxes.' });
+
+/* Échec de paiement + 6 avis distincts (16/12) */
+Object.assign(window.I18N.en, { co3_fail_t1: 'Payment', co3_fail_t2: 'declined', co3_fail_p: 'Your bank declined this card. No money was taken. Try another card or pay with PayPal.', co3_retry: 'Try another card', co3_failpp: 'Pay with PayPal instead',
+  reviews2: [['Pro paid for itself in two gigs', 5, '“Two gigs in, the subscription was already covered. I\'d have paid that in one night of digging elsewhere.”', 'Tibo · Club opener · Paris', '5 days ago'],
+    ['Simple and effective', 4, '“Used to overcomplicate every mix before going out. Now I drop two edits and the floor stays locked.”', 'Lola D. · Bar DJ · Marseille', '22/09/2026'],
+    ['Crate ready for friday', 4, '“Thursday night I fill my crate, Friday I\'m ready. That\'s the whole routine now.”', 'Nadia R. · Resident DJ · Lyon', '14/10/2026'],
+    ['Edits that actually fit my sets', 5, '“No more half-finished bootlegs. Every edit I grab is mixed properly and starts clean on the grid.”', 'Karim B. · Mobile DJ · Brussels', '3 days ago'],
+    ['Key and BPM save my prep', 5, '“Filtering by key and BPM cut my prep time in half. I build a warm-up in twenty minutes now.”', 'Inès M. · Events DJ · Bordeaux', '02/11/2026'],
+    ['Early access is worth it', 4, '“On Ultra I play the new edits a week before anyone else. The crowd always asks what the track is.”', 'Maxime T. · Club DJ · Lille', '1 week ago']] });
+Object.assign(window.I18N.fr, { co3_fail_t1: 'Paiement', co3_fail_t2: 'refusé', co3_fail_p: "Ta banque a refusé cette carte. Aucun montant n'a été débité. Essaie une autre carte ou paie avec PayPal.", co3_retry: 'Essayer une autre carte', co3_failpp: 'Payer avec PayPal',
+  reviews2: [['Le Pro remboursé en deux soirées', 5, "« Deux soirées et l'abonnement était déjà rentabilisé. J'aurais payé autant en une nuit à chercher ailleurs. »", 'Tibo · Warm-up club · Paris', 'il y a 5 jours'],
+    ['Simple et efficace', 4, '« Avant je compliquais chaque mix avant de sortir. Maintenant je lance deux edits et la piste reste accrochée. »', 'Lola D. · DJ de bar · Marseille', '22/09/2026'],
+    ['Crate prête pour vendredi', 4, "« Le jeudi soir je remplis ma crate, le vendredi je suis prête. C'est toute ma routine maintenant. »", 'Nadia R. · DJ résidente · Lyon', '14/10/2026'],
+    ['Des edits qui collent à mes sets', 5, '« Fini les bootlegs à moitié finis. Chaque edit est bien mixé et démarre propre sur la grille. »', 'Karim B. · DJ mobile · Bruxelles', 'il y a 3 jours'],
+    ['Tonalité et BPM, gain de temps', 5, "« Filtrer par tonalité et BPM a divisé mon temps de prépa par deux. Je monte un warm-up en vingt minutes. »", 'Inès M. · DJ événementiel · Bordeaux', '02/11/2026'],
+    ["L'accès anticipé vaut le coup", 4, "« Avec Ultra je joue les nouveaux edits une semaine avant tout le monde. Le public me demande toujours c'est quoi ce son. »", 'Maxime T. · DJ club · Lille', 'il y a 1 semaine']] });
+Object.assign(window.I18N.es, { co3_fail_t1: 'Pago', co3_fail_t2: 'rechazado', co3_fail_p: 'Tu banco ha rechazado esta tarjeta. No se ha cobrado nada. Prueba otra tarjeta o paga con PayPal.', co3_retry: 'Probar otra tarjeta', co3_failpp: 'Pagar con PayPal',
+  reviews2: [['El Pro se pagó en dos bolos', 5, '«Dos bolos y la suscripción ya estaba cubierta. Habría pagado eso en una noche buscando en otro sitio.»', 'Tibo · Warm-up de club · París', 'hace 5 días'],
+    ['Simple y eficaz', 4, '«Antes complicaba cada mezcla antes de salir. Ahora lanzo dos edits y la pista no se mueve.»', 'Lola D. · DJ de bar · Marsella', '22/09/2026'],
+    ['Crate lista para el viernes', 4, '«El jueves por la noche lleno mi crate y el viernes estoy lista. Esa es toda mi rutina ahora.»', 'Nadia R. · DJ residente · Lyon', '14/10/2026'],
+    ['Edits que encajan en mis sets', 5, '«Se acabaron los bootlegs a medias. Cada edit está bien mezclado y arranca limpio en la rejilla.»', 'Karim B. · DJ móvil · Bruselas', 'hace 3 días'],
+    ['Tono y BPM me ahorran tiempo', 5, '«Filtrar por tono y BPM redujo a la mitad mi preparación. Monto un warm-up en veinte minutos.»', 'Inès M. · DJ de eventos · Burdeos', '02/11/2026'],
+    ['El acceso anticipado merece la pena', 4, '«Con Ultra pincho los nuevos edits una semana antes que nadie. El público siempre pregunta qué tema es.»', 'Maxime T. · DJ de club · Lille', 'hace 1 semana']] });
+Object.assign(window.I18N.de, { co3_fail_t1: 'Zahlung', co3_fail_t2: 'abgelehnt', co3_fail_p: 'Deine Bank hat diese Karte abgelehnt. Es wurde nichts abgebucht. Versuche eine andere Karte oder zahle mit PayPal.', co3_retry: 'Andere Karte versuchen', co3_failpp: 'Mit PayPal zahlen',
+  reviews2: [['Pro hat sich nach zwei Gigs bezahlt gemacht', 5, '„Nach zwei Gigs war das Abo schon drin. So viel hätte ich woanders in einer Nacht Suchen ausgegeben.“', 'Tibo · Club-Opener · Paris', 'vor 5 Tagen'],
+    ['Einfach und effektiv', 4, '„Früher habe ich jeden Mix verkompliziert. Jetzt spiele ich zwei Edits und der Floor bleibt voll.“', 'Lola D. · Bar-DJ · Marseille', '22/09/2026'],
+    ['Crate bereit für Freitag', 4, '„Donnerstagabend fülle ich meine Crate, Freitag bin ich bereit. Das ist jetzt meine ganze Routine.“', 'Nadia R. · Resident-DJ · Lyon', '14/10/2026'],
+    ['Edits, die in meine Sets passen', 5, '„Keine halbfertigen Bootlegs mehr. Jeder Edit ist sauber gemischt und startet sauber im Grid.“', 'Karim B. · Mobiler DJ · Brüssel', 'vor 3 Tagen'],
+    ['Tonart und BPM sparen Zeit', 5, '„Filtern nach Tonart und BPM hat meine Vorbereitung halbiert. Ein Warm-up steht in zwanzig Minuten.“', 'Inès M. · Event-DJ · Bordeaux', '02/11/2026'],
+    ['Early Access lohnt sich', 4, '„Mit Ultra spiele ich neue Edits eine Woche vor allen anderen. Das Publikum fragt immer, was das ist.“', 'Maxime T. · Club-DJ · Lille', 'vor 1 Woche']] });
+Object.assign(window.I18N.pt, { co3_fail_t1: 'Pagamento', co3_fail_t2: 'recusado', co3_fail_p: 'O teu banco recusou este cartão. Nada foi cobrado. Tenta outro cartão ou paga com PayPal.', co3_retry: 'Tentar outro cartão', co3_failpp: 'Pagar com PayPal',
+  reviews2: [['O Pro pagou-se em duas atuações', 5, '«Duas atuações e a subscrição já estava paga. Teria gasto isso numa noite a procurar noutro lado.»', 'Tibo · Warm-up de clube · Paris', 'há 5 dias'],
+    ['Simples e eficaz', 4, '«Antes complicava cada mix antes de sair. Agora lanço dois edits e a pista fica presa.»', 'Lola D. · DJ de bar · Marselha', '22/09/2026'],
+    ['Crate pronta para sexta', 4, '«Na quinta à noite encho a minha crate, na sexta estou pronta. Agora é essa a minha rotina.»', 'Nadia R. · DJ residente · Lyon', '14/10/2026'],
+    ['Edits que encaixam nos meus sets', 5, '«Acabaram-se os bootlegs a meio. Cada edit está bem misturado e começa limpo na grelha.»', 'Karim B. · DJ móvel · Bruxelas', 'há 3 dias'],
+    ['Tom e BPM poupam tempo', 5, '«Filtrar por tom e BPM cortou a minha preparação a metade. Monto um warm-up em vinte minutos.»', 'Inès M. · DJ de eventos · Bordéus', '02/11/2026'],
+    ['O acesso antecipado vale a pena', 4, '«Com o Ultra toco os novos edits uma semana antes de todos. O público pergunta sempre que som é aquele.»', 'Maxime T. · DJ de clube · Lille', 'há 1 semana']] });

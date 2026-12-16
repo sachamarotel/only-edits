@@ -312,7 +312,7 @@ function seg(id, a, b, val, extra = '') {
 }
 function placeSegThumbs(root = document) { $$('.seg', root).forEach(s => { const on = $('button.on', s), th = $('.thumb', s); if (on && th) { th.style.left = on.offsetLeft + 'px'; th.style.width = on.offsetWidth + 'px'; } }); }
 function reviewCards(list) {
-  list = T('reviews2'); return list.map((r, i) => `<div class="rcard p${Math.min(i, 2)}" data-i="${i}"><h4>${esc(r[0])}</h4><div class="stars">${[0, 1, 2, 3, 4].map(k => ic('star', k < r[1] ? '' : 'off')).join('')}<span style="margin-left:8px">${r[1]}/5</span></div><q>${esc(r[2])}</q><div class="who">${esc(r[3])}</div><div class="dt">${r[4]}</div></div>`).join(''); }
+  list = T('reviews2'); return list.map((r, i) => `<div class="rcard p${Math.min(i, 3)}" data-i="${i}"><h4>${esc(r[0])}</h4><div class="stars">${[0, 1, 2, 3, 4].map(k => ic('star', k < r[1] ? '' : 'off')).join('')}<span style="margin-left:8px">${r[1]}/5</span></div><q>${esc(r[2])}</q><div class="who">${esc(r[3])}</div><div class="dt">${r[4]}</div></div>`).join(''); }
 
 function heroStage() {
   const scene = cls => `<div class="ha-scene ${cls}"><div class="ha-dark"></div><div class="ha-ring r0"></div><div class="ha-ring r1"></div><div class="ha-ring r2"></div><div class="ha-ring r3"></div><div class="ha-ring r4"></div></div>`;
@@ -660,7 +660,7 @@ function rotateReviews(d) {
   const top = cards.find(c => c.classList.contains('p0'));
   revIdx = (revIdx + d + n) % n;
   if (top) { top.classList.add('out'); }
-  setTimeout(() => cards.forEach((c, i) => { const k = (i - revIdx + n) % n; c.classList.remove('p0', 'p1', 'p2', 'out'); c.classList.add('p' + Math.min(k, 2)); }), 260);
+  setTimeout(() => cards.forEach((c, i) => { const k = (i - revIdx + n) % n; c.classList.remove('p0', 'p1', 'p2', 'p3', 'out'); c.classList.add('p' + Math.min(k, 3)); }), 260);
 }
 
 /* ---------------- Pricing page ---------------- */
@@ -719,7 +719,7 @@ function openAuth(kind) {
   const done = async btn => {
     btn.innerHTML = '<span class="spin"></span>'; await sleep(650);
     // Inscription : pas de vérification d'email → page de paiement si une offre a été choisie, sinon page pricing
-    if (su) { S.logged = true; S.onboarded = true; save(); go(S.pendingPlan ? 'checkout' : 'pricing'); }
+    if (su) { S.logged = true; S.onboarded = false; save(); go(S.pendingPlan ? 'checkout' : 'pricing'); }
     // Connexion d'un compte existant : vérification de l'email (lien magique)
     else go('verify');
   };
@@ -829,7 +829,9 @@ function renderCheckoutV3(plan) {
   const cn = $('#co3-cn', root); cn.addEventListener('input', () => { cn.value = cn.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 '); });
   const ex = $('#co3-ex', root); ex.addEventListener('input', () => { const d = ex.value.replace(/\D/g, '').slice(0, 4); ex.value = d.length > 2 ? d.slice(0, 2) + ' / ' + d.slice(2) : d; });
   $$('[data-pay]', root).forEach(btn => btn.addEventListener('click', async () => {
-    const main = $('.co3-pay', root); main.disabled = true; main.innerHTML = `<span class="spin"></span>${T('paying')}`;
+    const main = $('.co3-pay', root), lbl = main.innerHTML; main.disabled = true; main.innerHTML = `<span class="spin"></span>${T('paying')}`;
+    const cardOn = $('#co3-pm .opt.on', root).dataset.pm === 'card';
+    if (btn.classList.contains('co3-pay') && cardOn && cn.value.replace(/\D/g, '') === '4000000000000002') { await sleep(1400); main.disabled = false; main.innerHTML = lbl; showPayFail(); return; }
     await sleep(1600); S.plan = plan; S.used = 97; S.cancelled = false; S.pendingPlan = null; save(); go('success');
   }));
   mountVerSwitch('checkout');
@@ -842,6 +844,16 @@ function showSuccess() {
   document.body.appendChild(el); el._close = () => el.remove();
   confetti($('canvas', el));
   $('#startbtn', el).addEventListener('click', () => go(S.onboarded ? 'app' : 'onboarding'));
+}
+function showPayFail() {
+  const el = document.createElement('div'); el.className = 'full-bg pay-fail';
+  el.innerHTML = `<div class="glass-card ok fail"><span class="fail-ic"><svg viewBox="0 0 28 28"><path d="M9 9l10 10M19 9L9 19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+    <h2>${T('co3_fail_t1')} <span class="brown">${T('co3_fail_t2')}</span></h2>
+    <p>${T('co3_fail_p')}</p><button class="btn btn-dark" id="retrybtn">${T('co3_retry')}</button><a class="co3-failpp" href="#checkout" id="ppbtn">${T('co3_failpp')}</a></div>`;
+  document.body.appendChild(el); el._close = () => el.remove();
+  const back = pm => { el.remove(); const o = $(`#co3-pm .opt[data-pm="${pm}"]`); if (o) o.click(); if (pm === 'card') { const i = $('#co3-cn'); if (i) { i.value = ''; i.focus(); } } };
+  $('#retrybtn', el).addEventListener('click', () => back('card'));
+  $('#ppbtn', el).addEventListener('click', e => { e.preventDefault(); back('paypal'); });
 }
 function showOnboarding() {
   const el = document.createElement('div'); el.className = 'full-bg';

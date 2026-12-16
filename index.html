@@ -313,6 +313,7 @@ svg{display:block}
 .rcard.p1{transform:translateX(-14px) scale(.97);opacity:.55;z-index:1}
 .rcard.p2{transform:translateX(-28px) scale(.94);opacity:.3;z-index:0}
 .rcard.p0{z-index:2}
+.rcard.p3{transform:translateX(-28px) scale(.94);opacity:0;z-index:0;pointer-events:none}
 .rcard.out{transform:translateX(60px) rotate(6deg);opacity:0;z-index:3}
 
 .cta{position:relative;width:min(1546px,100%);margin:60px auto 0;height:493px;border-radius:60px 60px 0 0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;text-align:center;background:#200400}
@@ -1708,6 +1709,12 @@ svg{display:block}
 .hv2-btns{gap:16px}
 .hv2-content .hv2-small{margin-top:-10px!important}
 @media (max-width:760px){.hv2-btns{gap:12px}.hv2-content .hv2-small{margin-top:-6px!important}}
+
+/* Échec de paiement (carte de test 4000 0000 0000 0002) */
+.pay-fail .glass-card.fail{text-align:center}
+.pay-fail .fail-ic{width:56px;height:56px;border-radius:50%;background:var(--brand);display:grid;place-items:center;margin:0 auto 6px;box-shadow:0 10px 24px rgba(235,47,18,.35)}
+.pay-fail .fail-ic svg{width:26px;height:26px}
+.co3-failpp{display:block;margin-top:12px;font-size:14px;color:#151515;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
