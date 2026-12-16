@@ -1679,6 +1679,30 @@ svg{display:block}
   .co3-plan,.co3-plan.light,.co3-plan.ultra,.co3-plan.pro{box-shadow:0 0 40px rgba(17,17,17,.15),0 14px 36px rgba(17,17,17,.07)}
   .co3-pm .brands{gap:4px}.co3-pm .brands img{height:17px}
 }
+
+/* Page pricing V3 : tout le bloc (cartes + mention) visible sans scroll sur un écran de portable */
+@media (min-width:761px){
+  .v3p .pricing{padding-top:clamp(4px,2vh,40px)!important}
+  .v3p .pricing h2{font-size:clamp(34px,5.6vh,56px)}
+  .v3p .pricing .desc{font-size:clamp(15px,2vh,19px);margin-top:clamp(4px,1vh,14px)}
+  .v3p .pricing .pr-in{gap:clamp(16px,3vh,48px)}
+  .v3p .pricing .seg{margin-top:0}
+  .v3p .pricing .pv3{margin-top:0}
+  .v3p .pv3{gap:clamp(28px,5vh,64px)}
+  .v3p .pv3,.v3p .plans-wrap{margin-top:clamp(18px,3.6vh,56px)}
+  .v3p .pv9-grid{grid-template-columns:repeat(3,clamp(280px,40vh,346px));gap:clamp(16px,2.4vh,24px);padding-top:14px}
+  .v3p .pv9-card{padding:clamp(20px,3.4vh,36px) clamp(18px,2.4vh,24px)}
+  .v3p .pv9-card.pro{padding-top:clamp(28px,4.6vh,48px)}
+  .v3p .pv9-card h3{font-size:clamp(24px,3.4vh,32px);line-height:1.2}
+  .v3p .pv9-price{margin-top:clamp(6px,1.6vh,18px)}
+  .v3p .pv9-price .n{font-size:clamp(42px,6vh,58px);line-height:1.2}
+  .v3p .pv9-price .n small{font-size:clamp(22px,3vh,30px)}
+  .v3p .pv9-hr{margin:clamp(10px,1.6vh,16px) 0}
+  .v3p .pv9-dl b{font-size:clamp(28px,3.8vh,36px);line-height:1.2}
+  .v3p .pv9-acc{margin-top:clamp(8px,1.6vh,16px)}
+  .v3p .pv9-cta{height:clamp(46px,6vh,57px);margin-top:clamp(18px,3.2vh,32px)}
+  .v3p .pv9-tax{margin-top:calc(-1 * clamp(14px,3.4vh,40px))}
+}
 </style>
 </head>
 <body>

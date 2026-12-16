@@ -27,7 +27,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.assig
 const LIMITS = { light: 100, pro: 250, ultra: 700 };
 const PRICES = {
   monthly: { light: { now: 14.99, then: null, per: .15 }, pro: { now: 9.99, then: 19.99, per: .08 }, ultra: { now: 19.99, then: 29.99, per: .04 } },
-  yearly: { light: { now: 12.59, year: 151.10, per: .13 }, pro: { now: 16.79, year: 201.50, per: .07 }, ultra: { now: 25.19, year: 302.30, per: .04 } }
+  yearly: { light: { now: 11.99, year: 143.90, per: .12 }, pro: { now: 15.99, year: 191.90, per: .06 }, ultra: { now: 24.99, year: 299.90, per: .04 } }
 };
 const limit = () => LIMITS[S.plan || 'light'];
 const T = k => (window.I18N[S.lang] && window.I18N[S.lang][k] != null ? window.I18N[S.lang][k] : window.I18N.en[k] != null ? window.I18N.en[k] : k);
@@ -527,7 +527,7 @@ function pricingV3(billing = 'monthly') {
   };
   const big = v => { const s = money(v), i = s.lastIndexOf('.'); return `<span class="n">${s.slice(0, i)}<small>${s.slice(i)}</small></span>`; };
   const info = p => { const pr = PRICES[billing][p];
-    return { pr, unit: m && pr.then ? T('pv3_today') : T('pv9_mo'),
+    return { pr, unit: m ? (pr.then ? T('pv3_today') : T('pv9_mo')) : T('pv9_month'),
       then: m ? (pr.then ? `${T('then')} ${money(pr.then)} ${T('pv9_e28')}` : T('billed28')) : `${T('billed_year')} ${money(pr.year)}`,
       wk: Math.floor(LIMITS[p] / 4) }; };
   const cta = p => p === 'light' ? T('pv9_getL') : p === 'pro' ? `${T('pv9_getP')} ${money(PRICES[billing].pro.now)}` : T('pv9_getU');
@@ -666,7 +666,7 @@ function rotateReviews(d) {
 /* ---------------- Pricing page ---------------- */
 function renderPricingPage() {
   $('#root').innerHTML = `<div class="pp-page ${S.ver === 'v3' ? 'v3p' : ''}"><div class="pp-top"><div class="bg"></div>
-    <div class="pp-bar"><a class="brand" href="#home">${ic('logoHero')}ONLY EDITS</a>${S.logged ? `<a class="btn btn-glass" href="#app">${T('back')}</a>` : ''}</div>
+    <div class="pp-bar"><a class="brand" href="#home">${ic('logoHero')}ONLY EDITS</a>${S.logged ? `<a class="btn btn-glass" href="${S.plan ? '#app' : '#home'}">${T('back')}</a>` : ''}</div>
     <div class="pricing" style="background:transparent;margin:0;padding:50px 0 0"><div class="pr-in">
       <div class="reveal in"><h2><span class="grad-copper">${T('price_t1')} ${T('price_t2')}</span></h2><p class="desc">${S.ver === 'v3' ? T('pv9_sub') : T('price_p')}</p></div>
       ${seg('bill', S.ver === 'v3' ? T('pv9_28') : T('monthly'), `${T('yearly')}<span class="off">-16%</span>`, S.billing === 'yearly' ? 'b' : 'a')}
@@ -718,8 +718,10 @@ function openAuth(kind) {
   </div>`, { closeHash: 'home' });
   const done = async btn => {
     btn.innerHTML = '<span class="spin"></span>'; await sleep(650);
-    if (su) { go('verify'); }
-    else { S.logged = true; S.onboarded = true; save(); if (S.plan) { go('app'); setTimeout(() => toast(T('welcome_back'), 'congrats'), 500); } else go('pricing'); }
+    // Inscription : pas de vérification d'email → page de paiement si une offre a été choisie, sinon page pricing
+    if (su) { S.logged = true; S.onboarded = true; save(); go(S.pendingPlan ? 'checkout' : 'pricing'); }
+    // Connexion d'un compte existant : vérification de l'email (lien magique)
+    else go('verify');
   };
   $('#authf', ov).addEventListener('submit', e => { e.preventDefault(); done($('#authf .btn-primary', ov)); });
   $('[data-go=google]', ov).addEventListener('click', e => done(e.currentTarget));
@@ -734,7 +736,7 @@ function openVerify() {
   $('#gm', ov).addEventListener('click', async () => {
     const pl = $('.progress-line', ov); pl.hidden = false; $('#gm', ov).innerHTML = T('ve_sim');
     requestAnimationFrame(() => $('i', pl).style.width = '100%');
-    await sleep(1500); S.logged = true; save(); go('pricing');
+    await sleep(1500); S.logged = true; S.onboarded = true; save(); if (S.plan) { go('app'); setTimeout(() => toast(T('welcome_back'), 'congrats'), 500); } else go(S.pendingPlan ? 'checkout' : 'pricing');
   });
 }
 function openCheckout(plan) {
@@ -1212,6 +1214,7 @@ document.addEventListener('click', e => {
   const pv = el.closest('[data-pv2]'); if (pv && !el.closest('[data-plan]')) { S.pv2Sel = pv.dataset.pv2; save(); const pls = $('#plans'); if (pls) pls.innerHTML = plansHTML(S.billing); return; }
   const lkb = el.closest('#ver-switch [data-look]'); if (lkb) { S.hv2Look = lkb.dataset.look; save(); current = null; route(); return; }
   const vs = el.closest('[data-ver]'); if (vs) { if (S.ver !== vs.dataset.ver) { S.ver = vs.dataset.ver; save(); current = null; route(); scrollTo(0, 0); } return; }
+  const gen = el.closest('a[href="#signup"],a[href="#login"]'); if (gen && !el.closest('[data-plan]')) { S.pendingPlan = null; save(); }
   const pl = el.closest('[data-plan]'); if (pl) { S.pendingPlan = pl.dataset.plan; save(); const onPricing = current === 'pricing' || current === 'checkout-v3'; if (S.logged && (onPricing || S.plan)) go('checkout'); else go('signup'); return; }
   const sg = el.closest('.seg button'); if (sg) {
     const s = sg.closest('.seg'); if (s.dataset.seg === 'cbill') return;
