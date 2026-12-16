@@ -677,7 +677,7 @@ function renderPricingPage() {
   </div>${footer()}</div>`;
   placeSegThumbs();
   mountVerSwitch('pricing');
-  const pk = S.pendingPlan; if (pk) { const b = $(`[data-plan="${pk}"]`); b && b.closest('.plan').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 700, delay: 400 }); }
+  const pk = S.pendingPlan; if (pk) { const b = $(`[data-plan="${pk}"]`); const c = b && b.closest('.plan,.pv9-card,.pv2-row,.pv3-card'); c && c.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 700, delay: 400 }); }
   scrollTo(0, 0);
 }
 
@@ -774,9 +774,11 @@ function renderCheckoutV3(plan) {
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
     ok: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1F9D55"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
-  const feats = [[IC.dl, `${LIMITS[plan]} ${T('pv9_dlm')}`, `≈ ${Math.floor(LIMITS[plan] / 4)} ${T('pv9_pw')} · ${money(pr.per)} ${T('pv2_pt')}`, `${LIMITS[plan]} dl / 28 d`],
-    [IC.crate, T('co3_f2'), T('co3_f2s'), 'Top 200'],
-    plan === 'ultra' ? [IC.bolt, T('pv9_ea'), T('co3_eas'), T('pv9_eam')] : [IC.file, T('co3_f3'), 'MP3 320 & WAV', 'MP3 & WAV']];
+  const spec = [[T('co3_sdl'), `<b>${LIMITS[plan]}</b> / 28 ${T('co3_days')}`],
+    [T('co3_spt'), `${money(pr.per)} · ≈ ${Math.floor(LIMITS[plan] / 4)} ${T('pv9_pw')}`, 'd'],
+    [T('co3_f2'), T('co3_incl'), 'd'],
+    [T('co3_sfmt'), 'MP3 320 & WAV'],
+    plan === 'ultra' ? [T('co3_sea'), `<span class="ea">${IC.bolt}${T('co3_7d')}</span>`] : [T('co3_skeep'), T('co3_forever')]];
   const badge = plan === 'pro' ? `<span class="co3-badge">${T('pv9_rec')}</span>` : plan === 'ultra' ? `<span class="co3-badge alt">${T('pv3_value')}</span>` : '';
   const payLbl = `${T('co3_pay')} ${money(due)} ${T('co3_andsub')}`;
   $('#root').innerHTML = `<div class="co3">
@@ -786,11 +788,10 @@ function renderCheckoutV3(plan) {
       <div class="co3-eb">${T('co3_your')}</div>
       <div class="co3-plan ${plan}">
         <div class="r1"><b>${planName(plan)}</b>${badge}<a href="#pricing" class="chg">${T('co3_change')}</a></div>
-        <div class="pz"><span class="n">${big(due)}</span><span class="u">${unit}</span><span class="tx m">${T('co3_taxm')}</span></div>
-        <div class="th">${then} · ${T('cancel_any')}</div>
+        <div class="pz"><span class="n">${big(due)}</span><span class="u">${unit}</span></div>
+        <div class="th">${then} · ${T('co3_tax')}</div>
         <i class="hr"></i>
-        <ul class="fs">${feats.map(f => `<li><span class="ib">${f[0]}</span><span><b>${f[1]}</b><small>${f[2]}</small></span></li>`).join('')}</ul>
-        <div class="chips">${feats.map(f => `<span>${f[0]}${f[3]}</span>`).join('')}</div>
+        <dl class="co3-spec">${spec.map(r => `<div class="${r[2] || ''}"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>
       </div>
       <div class="co3-eb d">${T('co3_how')}</div>
       <ol class="co3-tl">
