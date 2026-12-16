@@ -26,8 +26,8 @@ if (!S.listened) S.listened = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S, { photo: null }))); } catch (e) {} };
 const LIMITS = { light: 100, pro: 250, ultra: 700 };
 const PRICES = {
-  monthly: { light: { now: 14.99, then: null, per: .15 }, pro: { now: 9.99, then: 19.99, per: .08 }, ultra: { now: 19.99, then: 34.99, per: .05 } },
-  yearly: { light: { now: 11.99, year: 143.90, per: .12 }, pro: { now: 15.99, year: 191.90, per: .06 }, ultra: { now: 24.99, year: 299.90, per: .04 } }
+  monthly: { light: { now: 14.99, then: null, per: .15 }, pro: { now: 9.99, then: 19.99, per: .08 }, ultra: { now: 19.99, then: 29.99, per: .04 } },
+  yearly: { light: { now: 12.59, year: 151.10, per: .13 }, pro: { now: 16.79, year: 201.50, per: .07 }, ultra: { now: 25.19, year: 302.30, per: .04 } }
 };
 const limit = () => LIMITS[S.plan || 'light'];
 const T = k => (window.I18N[S.lang] && window.I18N[S.lang][k] != null ? window.I18N[S.lang][k] : window.I18N.en[k] != null ? window.I18N.en[k] : k);
@@ -295,7 +295,7 @@ function planCards(billing = 'monthly') {
     const btnTxt = p === 'light' ? T('get_light') : p === 'pro' ? (m ? T('get_pro') + ' ' + money(pr.now) : T('get_pro') + ' ' + money(pr.now)) : T('get_ultra');
     return `<div class="plan ${hl ? 'hl' : ''}">
       <div class="pcard ${p}">
-        <div class="tags">${p === 'pro' ? `<span class="tag-red">${T('recommended')}</span><span class="tag-white">${T('ea_badge')}</span>` : p === 'ultra' ? `<span class="tag-white brown">${T('ea_badge')}</span>` : ''}</div>
+        <div class="tags">${p === 'pro' ? `<span class="tag-red">${T('recommended')}</span>` : p === 'ultra' ? `<span class="tag-white brown">${T('ea_badge')}</span>` : ''}</div>
         <div class="nm">${planName(p)}</div><div>${priceLine}</div>
         <div><div class="big">${LIMITS[p]} <small>${T('downloads_mo')}</small></div><span class="eq">${T('dl_eq')} ${money(pr.per)}</span></div>
       </div>
@@ -362,7 +362,7 @@ function renderLanding() {
     <section class="pricing" id="s-plans"><div class="pricing-bg"></div>
       <div class="pr-in">
         <div class="reveal"><h2><span class="grad-copper">${T('price_t1')} ${T('price_t2')}</span></h2><p class="desc">${S.ver === 'v3' ? T('pv9_sub') : T('price_p')}</p></div>
-        <div class="reveal d1">${seg('bill', S.ver === 'v3' ? T('pv9_28') : T('monthly'), `${T('yearly')}<span class="off">-20%</span>`, S.billing === 'yearly' ? 'b' : 'a')}</div>
+        <div class="reveal d1">${seg('bill', S.ver === 'v3' ? T('pv9_28') : T('monthly'), `${T('yearly')}<span class="off">-16%</span>`, S.billing === 'yearly' ? 'b' : 'a')}</div>
         <div class="${S.ver === 'v3' ? 'pv3' : S.ver === 'v2' ? 'pv2' : 'plans'} reveal d2" id="plans">${plansHTML(S.billing)}</div>
       </div>
     </section>
@@ -529,7 +529,7 @@ function pricingV3(billing = 'monthly') {
       then: m ? (pr.then ? `${T('then')} ${money(pr.then)} ${T('pv9_e28')}` : T('billed28')) : `${T('billed_year')} ${money(pr.year)}`,
       wk: Math.floor(LIMITS[p] / 4) }; };
   const cta = p => p === 'light' ? T('pv9_getL') : p === 'pro' ? `${T('pv9_getP')} ${money(PRICES[billing].pro.now)}` : T('pv9_getU');
-  const card = p => { const x = info(p), on = sel === p, ea = p !== 'light';
+  const card = p => { const x = info(p), on = sel === p, ea = p === 'ultra';
     return `<div class="pv9-card ${p} ${on ? 'on' : ''}" data-pv2="${p}" role="radio" aria-checked="${on}">
       ${p === 'pro' ? `<span class="pv9-badge">${T('pv9_rec')}</span>` : p === 'ultra' ? `<span class="pv9-badge alt">${T('pv3_value')}</span>` : ''}
       <span class="pv9-rd"></span>
@@ -544,6 +544,7 @@ function pricingV3(billing = 'monthly') {
     </div>`; };
   const x = info(sel), inc = T('pv9_incl');
   return `<div class="pv9-grid">${['light', 'pro', 'ultra'].map(card).join('')}</div>
+    <p class="pv9-tax">${T('pv9_tax')}</p>
     <div class="pv9-inc"><div class="t"><h4>${T('pv9_inc')}</h4></div>
       <div class="l">${[['crate', inc[0]], ['sliders', inc[1]], ['wav', inc[2], 'mo'], ['dl', inc[3]]].map(([k, t, c]) => `<span class="${c || ''}">${IC[k]}${t}</span>`).join('')}</div></div>
     <div class="pv9-bar">
@@ -557,16 +558,16 @@ function pricingV2(billing = 'monthly') {
   const info = p => { const pr = PRICES[billing][p];
     return { pr, price: money(pr.now), suf: m && pr.then ? '/' + T('pv2_1st') : '/mo', then: m ? (pr.then ? `${T('then')} ${money(pr.then)}/mo` : T('billed28')) : `${T('billed_year')} ${money(pr.year)}` }; };
   const row = p => { const x = info(p);
-    return `<div class="pv2-ring ${p} ${sel === p ? 'on' : ''}"><button class="plan-opt pv2-row ${p} ${sel === p ? 'on' : ''}" data-pv2="${p}"><span class="rd"></span><div class="tx"><b>${p === 'light' ? 'Light' : p.toUpperCase()}${p !== 'light' ? `<span class="tag-white">${T('ea_badge')}</span>` : ''}</b><div class="ln">${LIMITS[p]} ${T('pv2_dl')}<span class="sep"> · </span><br class="mbr">${money(x.pr.per)} ${T('pv2_pt')}${p !== 'light' || !m ? ` · ${x.then.charAt(0).toLowerCase() + x.then.slice(1)}` : ''}</div></div><span class="pz">${x.price}<small>${x.suf}</small></span></button></div>`; };
+    return `<div class="pv2-ring ${p} ${sel === p ? 'on' : ''}"><button class="plan-opt pv2-row ${p} ${sel === p ? 'on' : ''}" data-pv2="${p}"><span class="rd"></span><div class="tx"><b>${p === 'light' ? 'Light' : p.toUpperCase()}${p === 'ultra' ? `<span class="tag-white">${T('ea_badge')}</span>` : ''}</b><div class="ln">${LIMITS[p]} ${T('pv2_dl')}<span class="sep"> · </span><br class="mbr">${money(x.pr.per)} ${T('pv2_pt')}${p !== 'light' || !m ? ` · ${x.then.charAt(0).toLowerCase() + x.then.slice(1)}` : ''}</div></div><span class="pz">${x.price}<small>${x.suf}</small></span></button></div>`; };
   const x = info(sel);
   const feats = T('pv2_feats');
   const btn = sel === 'light' ? T('get_light') : sel === 'pro' ? T('get_pro') + ' ' + x.price : T('get_ultra');
   return `<div class="pv2-list">${['light', 'pro', 'ultra'].map(row).join('')}</div>
     <div class="pv2-recap ${sel}">
-      <div class="rc-head"><span class="rc-pill">${planName(sel)}</span>${sel !== 'light' ? `<span>${T('ea_badge')}</span>` : ''}</div>
+      <div class="rc-head"><span class="rc-pill">${planName(sel)}</span>${sel === 'ultra' ? `<span>${T('ea_badge')}</span>` : ''}</div>
       <div class="rc-price"><b>${x.price}</b><span>${m && x.pr.then ? T('pv2_first') : T('per_month')}</span></div>
       <div class="rc-sub">${x.then} · ${LIMITS[sel]} ${T('pv2_dl')} · ${money(x.pr.per)} ${T('pv2_pt')}</div>
-      <ul class="rc-list">${feats.map((f, i) => `<li class="${sel === 'light' && i === 0 ? 'off' : ''}">${f}</li>`).join('')}</ul>
+      <ul class="rc-list">${feats.map((f, i) => `<li class="${sel !== 'ultra' && i === 0 ? 'off' : ''}">${f}</li>`).join('')}</ul>
       <button class="btn btn-lg rc-cta" data-plan="${sel}"><span class="shine"></span>${btn}</button>
       <div class="rc-cancel">${T('pv2_cancel')}</div>
     </div>`;
@@ -666,7 +667,7 @@ function renderPricingPage() {
     <div class="pp-bar"><a class="brand" href="#home">${ic('logoHero')}ONLY EDITS</a>${S.logged ? `<a class="btn btn-glass" href="#app">${T('back')}</a>` : ''}</div>
     <div class="pricing" style="background:transparent;margin:0;padding:50px 0 0"><div class="pr-in">
       <div class="reveal in"><h2><span class="grad-copper">${T('price_t1')} ${T('price_t2')}</span></h2><p class="desc">${S.ver === 'v3' ? T('pv9_sub') : T('price_p')}</p></div>
-      ${seg('bill', S.ver === 'v3' ? T('pv9_28') : T('monthly'), `${T('yearly')}<span class="off">-20%</span>`, S.billing === 'yearly' ? 'b' : 'a')}
+      ${seg('bill', S.ver === 'v3' ? T('pv9_28') : T('monthly'), `${T('yearly')}<span class="off">-16%</span>`, S.billing === 'yearly' ? 'b' : 'a')}
       <div class="${S.ver === 'v3' ? 'pv3' : S.ver === 'v2' ? 'pv2' : 'plans'}" id="plans">${plansHTML(S.billing)}</div>
     </div></div>
     <div style="text-align:center;margin-top:70px;position:relative"><div class="eyebrow" style="justify-content:center">${T('rev_eb')}</div><h2 style="font-size:32px;font-weight:400;letter-spacing:-.03em"><span class="grad-copper">${T('rev2_t1')} ${T('rev2_t2')}</span></h2><p style="font-size:14px;margin-top:20px">${T('rev2_p')}</p>
@@ -740,7 +741,7 @@ function openCheckout(plan) {
   const ov = overlay(`<div class="checkout"><button class="icon-btn m-close" data-close>${icClose}</button>
     <h2>${ic('padlock', '', 'width:20px;height:20px')}${T('checkout')}</h2><div class="stripe">${T('checkout_sub')}</div>
     <div class="co-row" style="margin-top:14px"><span>${T('plan')}</span><b>${planName(plan)} · ${b === 'yearly' ? T('yearly') : T('monthly')}</b></div>
-    <div class="co-row"><span>${LIMITS[plan]} ${T('downloads_mo')}</span><span>${plan !== 'light' ? T('ea_badge') : ''}</span></div>
+    <div class="co-row"><span>${LIMITS[plan]} ${T('downloads_mo')}</span><span>${plan === 'ultra' ? T('ea_badge') : ''}</span></div>
     <div class="co-card"><div class="mc"></div><div><b style="font-weight:500">Mastercard •••• 4417</b><small>${T('card_exp')}</small></div></div>
     <div class="co-row" style="border:0"><span>${T('today')}</span><b style="font-size:20px">${money(due)}</b></div>
     <button class="btn btn-primary btn-block btn-lg" id="paybtn" style="margin-top:8px"><span class="shine"></span>${T('pay')} ${money(due)}</button></div>`, { light: true, closeHash: 'pricing' });
@@ -1073,13 +1074,13 @@ function openLang() {
 function rerenderAll() { const h = location.hash.slice(1) || 'home'; current = null; route(); }
 function planOpt(p, billing, sel, cur) {
   const pr = PRICES[billing][p]; const price = billing === 'monthly' ? (pr.then || pr.now) : pr.now;
-  return `<button class="plan-opt ${p} ${sel === p ? 'on' : ''}" data-pick="${p}"><span class="rd"></span><div><b>${p === 'light' ? 'Light' : p.toUpperCase()} ${cur === p ? `<small>• ${T('current')}</small>` : ''}${p !== 'light' ? `<span class="tag-white" style="font-size:13px;height:22px;${p === 'ultra' ? 'color:#8c6b5d' : ''}">${T('ea_badge')}</span>` : ''}</b><div class="ln">${LIMITS[p]} ${T('dl_month')} ${money(pr.per)} ${T('per1')}</div></div><span class="pz">${money(price)}<small>/mo</small></span></button>`;
+  return `<button class="plan-opt ${p} ${sel === p ? 'on' : ''}" data-pick="${p}"><span class="rd"></span><div><b>${p === 'light' ? 'Light' : p.toUpperCase()} ${cur === p ? `<small>• ${T('current')}</small>` : ''}${p === 'ultra' ? `<span class="tag-white" style="font-size:13px;height:22px;${p === 'ultra' ? 'color:#8c6b5d' : ''}">${T('ea_badge')}</span>` : ''}</b><div class="ln">${LIMITS[p]} ${T('dl_month')} ${money(pr.per)} ${T('per1')}</div></div><span class="pz">${money(price)}<small>/mo</small></span></button>`;
 }
 function openChangePlan(pre) {
   let billing = S.billing, sel = pre && pre !== '1' ? pre : (S.plan === 'light' ? 'pro' : S.plan === 'pro' ? 'ultra' : 'ultra');
   const ov = overlay(`<div class="cp"><button class="icon-btn m-close" data-close>${icClose}</button><h2>${T('change_plan')}</h2><div id="cpb"></div></div>`, { light: true });
   const draw = () => {
-    $('#cpb', ov).innerHTML = `${seg('cbill', T('monthly'), `${T('yearly')}<span class="off">-20%</span>`, billing === 'yearly' ? 'b' : 'a')}${['light', 'pro', 'ultra'].map(p => planOpt(p, billing, sel, S.plan)).join('')}<p class="note">${T('takes_effect')}</p>${sel === S.plan ? `<button class="btn btn-light btn-block" id="cpgo" style="color:var(--brand)">${T('end_plan')}</button>` : `<button class="btn btn-primary btn-block" id="cpgo"><span class="shine"></span>${T('switch_to')} ${sel === 'light' ? 'Light' : sel.toUpperCase()}</button>`}`;
+    $('#cpb', ov).innerHTML = `${seg('cbill', T('monthly'), `${T('yearly')}<span class="off">-16%</span>`, billing === 'yearly' ? 'b' : 'a')}${['light', 'pro', 'ultra'].map(p => planOpt(p, billing, sel, S.plan)).join('')}<p class="note">${T('takes_effect')}</p>${sel === S.plan ? `<button class="btn btn-light btn-block" id="cpgo" style="color:var(--brand)">${T('end_plan')}</button>` : `<button class="btn btn-primary btn-block" id="cpgo"><span class="shine"></span>${T('switch_to')} ${sel === 'light' ? 'Light' : sel.toUpperCase()}</button>`}`;
     placeSegThumbs(ov);
     $$('[data-pick]', ov).forEach(b => b.addEventListener('click', () => { sel = b.dataset.pick; draw(); }));
     $$('[data-seg=cbill] button', ov).forEach(b => b.addEventListener('click', () => { billing = b.dataset.v === 'b' ? 'yearly' : 'monthly'; draw(); }));
