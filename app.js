@@ -283,7 +283,7 @@ document.addEventListener('click', e => { if (openDD && !e.target.closest('.dd, 
 function lpHeader() {
   return `<header class="lp-header" id="lph">
     <a class="brand" href="#home">${ic('logo')}ONLY EDITS</a>
-    <nav class="lp-nav"><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? (S.plan ? '#weekly' : '#pricing') : '#signup'}">${T('nav_week')}</a></nav>
+    <nav class="lp-nav"><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a></nav>
     <div class="lp-actions">${S.logged && S.plan ? `<a class="btn btn-primary" href="#app">${T('home')} →</a>` : `<a class="btn btn-glass" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup"><span class="shine"></span>${T('signup')}</a>`}</div>
     <button class="burger" id="burger" aria-label="menu"><i></i></button>
   </header>`;
@@ -377,8 +377,8 @@ function renderLanding() {
       <div class="eyebrow reveal" style="width:100%">${T('ea_eb')}<span class="chip-dark">${T('ea_badge')}</span></div>
       <h2 class="sec-title reveal d1" style="width:100%;max-width:none"><span class="grad-dark">${T('ea_t1')}</span> <span style="color:#965635">${T('ea_t2')}</span></h2>
       <p class="sec-desc reveal d2" style="max-width:none;width:100%">${T('ea_p')}</p>
-      <div class="ea-box reveal d3"><div class="lbl">${T('ea_opens')}</div>${countdownHTML()}${eaCount()}
-        <div style="display:flex;justify-content:center;margin-top:12px"><a class="btn btn-primary btn-lock" href="${S.logged ? (S.plan ? '#early-access' : '#pricing') : '#signup'}">${ic('padlockOpen')}${T('ea_unlock')}</a></div></div>
+      <div class="ea-box reveal d3">
+        <div style="display:flex;justify-content:center"><a class="btn btn-primary btn-lock" href="${S.logged ? (S.plan ? '#early-access' : '#pricing') : '#signup'}">${ic('padlockOpen')}${T('ea_unlock')}</a></div></div>
       <div class="ea-blur tl">${DB.early.slice(0, 5).map(t => trackRow(t)).join('')}</div>
     </section>
     <section class="sec container" id="s-how">
@@ -649,7 +649,7 @@ function bindLanding() {
 function toggleMobileMenu() {
   const ex = $('.m-menu'); if (ex) { ex.remove(); return; }
   const m = document.createElement('div'); m.className = 'm-menu';
-  m.innerHTML = `<a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? (S.plan ? '#weekly' : '#pricing') : '#signup'}">${T('nav_week')}</a><div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><a class="btn btn-dark" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup">${T('signup')}</a></div>`;
+  m.innerHTML = `<a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><a class="btn btn-dark" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup">${T('signup')}</a></div>`;
   m.addEventListener('click', e => { if (e.target.closest('a')) m.remove(); });
   $('.lp').appendChild(m);
 }
@@ -701,6 +701,7 @@ function openAuth(kind) {
   const ov = overlay(`<div class="auth" style="${su ? '' : 'width:354px'}">
     <div class="auth-l" style="${su ? '' : 'flex:1'}">
       <button class="icon-btn m-back" data-close style="left:16px;top:16px">${ic('chev')}</button>
+      <button class="m-x" data-close aria-label="Close">${icClose}</button>
       <span class="ico logo-red">${ICONS.logo}</span>
       <h2>${su ? `${T('su_title1')} <span class="grad-dark" style="background:linear-gradient(90deg,#3c1f12,#7a4a30);-webkit-background-clip:text;background-clip:text;color:transparent">${T('su_title2')}</span>` : `${T('li_title1')} <span style="color:#5d3524">${T('li_title2')}</span>`}</h2>
       <p class="sub">${su ? T('su_sub') : T('li_sub')}</p>
@@ -715,7 +716,7 @@ function openAuth(kind) {
       <p class="terms" style="margin-top:${su ? 'auto' : '40px'}">${T('terms')}</p>
     </div>
     ${su ? `<div class="auth-r"><h3>${T('best1')} <em>${T('best2')}</em><br>${T('best3')}</h3></div>` : ''}
-  </div>`, { closeHash: 'home' });
+  </div>`, { closeHash: 'home', cls: 'm-auth' });
   const done = async btn => {
     btn.innerHTML = '<span class="spin"></span>'; await sleep(650);
     // Inscription : pas de vérification d'email → page de paiement si une offre a été choisie, sinon page pricing
@@ -732,7 +733,7 @@ function openVerify() {
     <p>${T('ve_p1')}<br><b>${esc(S.email)}</b> ${T('ve_p2')}</p>
     <button class="btn" id="gm">${ic('gmail')}${T('open_gmail')}</button>
     <div class="progress-line" hidden><i></i></div>
-    <p class="help">${T('need_help')} <a class="link" href="#verify" data-toast="support@onlyedits.com">${T('contact')}</a></p></div>`, { closeHash: 'home' });
+    <p class="help">${T('need_help')} <a class="link" href="#verify" data-toast="support@onlyedits.com">${T('contact')}</a></p></div>`, { closeHash: 'home', cls: 'm-verify' });
   $('#gm', ov).addEventListener('click', async () => {
     const pl = $('.progress-line', ov); pl.hidden = false; $('#gm', ov).innerHTML = T('ve_sim');
     requestAnimationFrame(() => $('i', pl).style.width = '100%');

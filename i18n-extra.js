@@ -256,3 +256,10 @@ Object.assign(window.I18N.fr, { co3_fail_t1: "Malheureusement, nous n'avons pas 
 Object.assign(window.I18N.es, { co3_fail_t1: 'Lamentablemente, no hemos podido', co3_fail_t2: 'procesar tu pago.', co3_fail_p: 'Tu acceso está en pausa.', co3_retry: 'Actualizar mi método de pago', co3_support: 'Contactar con soporte', co3_support_t: 'Soporte te responderá en breve.' });
 Object.assign(window.I18N.de, { co3_fail_t1: 'Leider konnten wir deine Zahlung', co3_fail_t2: 'nicht verarbeiten.', co3_fail_p: 'Dein Zugang ist derzeit pausiert.', co3_retry: 'Zahlungsmethode aktualisieren', co3_support: 'Support kontaktieren', co3_support_t: 'Der Support meldet sich in Kürze.' });
 Object.assign(window.I18N.pt, { co3_fail_t1: 'Infelizmente, não conseguimos', co3_fail_t2: 'processar o teu pagamento.', co3_fail_p: 'O teu acesso está suspenso.', co3_retry: 'Atualizar o meu método de pagamento', co3_support: 'Contactar o suporte', co3_support_t: 'O suporte responde-te em breve.' });
+
+/* 16/12 — Header : « The vault » devient « How we select », « This week » retiré */
+Object.assign(window.I18N.en, { nav_vault: 'How we select', vault_eb: 'How we select' });
+Object.assign(window.I18N.fr, { nav_vault: 'Notre sélection', vault_eb: 'Notre sélection' });
+Object.assign(window.I18N.es, { nav_vault: 'Cómo seleccionamos', vault_eb: 'Cómo seleccionamos' });
+Object.assign(window.I18N.de, { nav_vault: 'Unsere Auswahl', vault_eb: 'Unsere Auswahl' });
+Object.assign(window.I18N.pt, { nav_vault: 'Como selecionamos', vault_eb: 'Como selecionamos' });

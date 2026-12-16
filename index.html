@@ -1722,6 +1722,39 @@ svg{display:block}
 .pf-btn:hover{background:#000}
 .pf-link{display:block;margin-top:12px;font-size:14px;color:#636363;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.pf-card{padding:44px 24px 40px;border-radius:22px}.pf-card h2{font-size:21px}}
+
+/* 16/12 — Early access sans chrono + pop-ups mobiles alignées sur Figma (M-02 à M-04) */
+.ea-box{margin-top:22px}
+.ea-blur{margin-top:-40px}
+.m-x{display:none}
+@media (max-width:760px){
+  .ea-box{margin-top:16px}
+  .ov:has(.m-auth){background:rgba(0,0,0,.6)}
+  .modal.m-auth{height:min(623px,calc(100% - 56px));max-height:none;border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:auto}
+  .modal.m-auth .m-sheet-handle,.m-auth .m-back,.m-auth .hint{display:none}
+  .m-auth .auth{flex:1;padding:0;display:flex}
+  .m-auth .auth-l{flex:1;width:100%;padding:74px 32px 24px}
+  .m-auth .m-x{display:flex;align-items:center;justify-content:center;position:absolute;right:15px;top:23px;width:32px;height:32px;border-radius:50%;background:rgba(244,244,244,.9);color:#151515;z-index:3}
+  .m-auth .auth-l .logo-red{width:34px;height:20px;margin:6px 0 10px}
+  .m-auth h2{font-size:32px;letter-spacing:-.03em}
+  .m-auth .sub{font-size:15px;margin-top:16px}
+  .m-auth form{margin-top:32px;gap:10px}
+  .m-auth .btn-google{height:42px;font-size:16px;border-radius:50px;background:#f4f4f4;box-shadow:none}
+  .m-auth .or{font-size:15px}
+  .m-auth .input{height:44px;font-size:16px;border-radius:10px}
+  .m-auth .btn-primary{height:44px;font-size:16px}
+  .m-auth .alt{font-size:15px;margin-top:32px}
+  .m-auth .terms{font-size:13px;margin-top:auto!important;padding:24px 0 0;line-height:1.4}
+  .ov:has(.m-verify){top:57px;background:#fff;align-items:center;animation:none}
+  .modal.m-verify{border-radius:0;box-shadow:none;max-height:none;background:transparent;animation:fade .3s var(--ease)}
+  .modal.m-verify .m-sheet-handle,.m-verify .m-close{display:none}
+  .m-verify .verify{width:100%;padding:24px 48px}
+  .m-verify .verify .at{width:50px;height:50px}
+  .m-verify .verify h2{font-size:24px;margin-top:24px}
+  .m-verify .verify p{font-size:14px;line-height:1.35}
+  .m-verify .verify .btn{height:42px;font-size:16px;border-radius:50px;margin-top:24px}
+  .m-verify .verify .help{font-size:14px;margin-top:50px}
+}
 </style>
 </head>
 <body>
