@@ -1500,6 +1500,15 @@ svg{display:block}
   .pv9-bar .c{text-align:center;font-size:12px;color:#6e6e6e}
   .v3 .pricing{padding-bottom:0}
 }
+
+/* Hero mobile : la vidéo reste naturelle et bien visible (les rendus Nuit/Braise/Néon ne s'appliquent qu'aux photos desktop) */
+@media (max-width:760px){
+  .hv2.has-vid .hv2-vid{filter:none!important}
+  .hv2.has-vid .hv2-disc{display:none}
+  .hv2.has-vid .hv2-tint{opacity:0!important}
+  .hv2.has-vid .hv2-media::after{display:none!important}
+  .hv2.has-vid .hv2-shade{background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.85) 100%)!important}
+}
 </style>
 </head>
 <body>

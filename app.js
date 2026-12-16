@@ -449,20 +449,25 @@ function heroV2() {
 let hv2Timer = null;
 function bindHeroV2() {
   const hero = $('#hero'); if (!hero || !hero.classList.contains('hv2')) return;
-  if (!isMobile() && !$('.hv2-disc', hero)) {
+  if (!$('.hv2-disc', hero)) {
     const d = document.createElement('img'); d.className = 'hv2-disc'; d.alt = ''; d.src = 'assets/hv2_disc.webp';
     $('.hv2-media', hero).appendChild(d);
-    const place = () => { const m = $('.hv2-media', hero); if (!m) return; const W = m.clientWidth, H = m.clientHeight, s = Math.max(W / 2576, H / 1449);
+    const place = () => { const m = $('.hv2-media', hero); if (!m || !m.clientWidth) return; const W = m.clientWidth, H = m.clientHeight, s = Math.max(W / 2576, H / 1449);
       const size = 1800 * s; d.style.width = d.style.height = size + 'px'; d.style.left = ((W - 2576 * s) / 2 + 1287 * s - size / 2) + 'px'; d.style.top = ((H - 1449 * s) / 2 + 724 * s - size / 2) + 'px'; };
     place(); addEventListener('resize', place);
   }
-  if (isMobile() && !$('.hv2-vid', hero)) {
+  if (!$('.hv2-vid', hero)) {
+    // vidéo mobile toujours présente : affichée/jouée dès que l'écran passe en format mobile (CSS ≤760px), même après un redimensionnement
     const v = document.createElement('video'); v.className = 'hv2-vid';
-    v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', 'auto');
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', isMobile() ? 'auto' : 'none');
     v.poster = 'assets/hv2_dj_m_poster.webp'; v.src = 'assets/hv2_dj_m.mp4';
     $('.hv2-media', hero).appendChild(v); hero.classList.add('has-vid');
-    const go = () => v.play().catch(() => {}); go(); document.addEventListener('touchstart', go, { once: true, passive: true });
+    const mq = matchMedia('(max-width:760px)');
+    const go = () => { if (mq.matches) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); };
+    go(); mq.addEventListener ? mq.addEventListener('change', go) : mq.addListener(go);
+    document.addEventListener('touchstart', go, { once: true, passive: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
   }
   const lph = $('#lph'); lph && lph.classList.toggle('on-hero', scrollY < hero.offsetHeight - 90);
   const G = HV2_GENRES, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
