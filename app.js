@@ -166,6 +166,8 @@ function route() {
     if (current !== 'app-shell') { renderAppShell(); current = 'app-shell'; }
     view.sel.clear(); view.page = 1;
     renderAppView(r);
+  } else if (r === 'checkout' && S.ver === 'v3') {
+    renderCheckoutV3(S.pendingPlan || S.pv2Sel || 'pro'); current = 'checkout-v3';
   } else if (r === 'pricing' || r === 'checkout') {
     if (current !== 'pricing') { renderPricingPage(); current = 'pricing'; }
     if (r === 'checkout') openCheckout(S.pendingPlan || 'pro');
@@ -749,6 +751,85 @@ function openCheckout(plan) {
     const btn = e.currentTarget; btn.disabled = true; btn.innerHTML = `<span class="spin"></span>${T('paying')}`;
     await sleep(1600); S.plan = plan; S.used = 97; S.cancelled = false; S.pendingPlan = null; save(); go('success');
   });
+}
+/* ---------------- Checkout V3 (Figma « Checkout desktop/mobile 16/12 ») ---------------- */
+function renderCheckoutV3(plan) {
+  if (!PRICES.monthly[plan]) plan = 'pro';
+  const b = S.billing, m = b === 'monthly', pr = PRICES[b][plan];
+  const due = m ? pr.now : pr.year, next = m ? (pr.then || pr.now) : pr.year;
+  const big = v => { const s = money(v), i = s.lastIndexOf('.'); return `${s.slice(0, i)}<small>${s.slice(i)}</small>`; };
+  const nd = new Date(Date.now() + (m ? 28 : 364) * 864e5);
+  const date = nd.toLocaleDateString(S.lang === 'en' ? 'en-US' : S.lang, { month: 'short', day: 'numeric', year: 'numeric' });
+  const unit = m ? (pr.then ? T('co3_first') : T('pv9_mo')) : T('co3_year');
+  const then = m ? (pr.then ? `${T('then')} ${money(pr.then)} ${T('pv9_e28')}` : T('billed28')) : `${T('co3_renewy')}`;
+  const IC = {
+    dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.2-4.2M12 15l4.2-4.2M4.5 15.5v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>',
+    crate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3.5 10h17v9.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V10z"/><path d="M6.5 10V5.5h11V10M9 7.5h6M10 14.5h4"/></svg>',
+    file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 14l2 2 4-4"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13.2 3L5.5 13.4h6l-.9 7.6 7.9-10.6h-6.1L13.2 3z"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
+    card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="9" r="3.6"/><path d="M5 19.5c1.3-3.2 4-4.6 7-4.6s5.7 1.4 7 4.6"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    ok: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1F9D55"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  const feats = [[IC.dl, `${LIMITS[plan]} ${T('pv9_dlm')}`, `≈ ${Math.floor(LIMITS[plan] / 4)} ${T('pv9_pw')} · ${money(pr.per)} ${T('pv2_pt')}`, `${LIMITS[plan]} dl / 28 d`],
+    [IC.crate, T('co3_f2'), T('co3_f2s'), 'Top 200'],
+    plan === 'ultra' ? [IC.bolt, T('pv9_ea'), T('co3_eas'), T('pv9_eam')] : [IC.file, T('co3_f3'), 'MP3 320 & WAV', 'MP3 & WAV']];
+  const badge = plan === 'pro' ? `<span class="co3-badge">${T('pv9_rec')}</span>` : plan === 'ultra' ? `<span class="co3-badge alt">${T('pv3_value')}</span>` : '';
+  const payLbl = `${T('co3_pay')} ${money(due)} ${T('co3_andsub')}`;
+  $('#root').innerHTML = `<div class="co3">
+    <aside class="co3-l"><div class="co3-in">
+      <div class="co3-top"><a class="co3-back" href="#pricing" aria-label="${T('back')}">${IC.back}</a><a class="brand" href="#home">${ic('logoHero')}ONLY EDITS</a>
+        <span class="co3-sec m">${IC.lock}${T('co3_secm')}</span><button class="co3-acc m" aria-label="Account">${IC.user}</button></div>
+      <div class="co3-eb">${T('co3_your')}</div>
+      <div class="co3-plan ${plan}">
+        <div class="r1"><b>${planName(plan)}</b>${badge}<a href="#pricing" class="chg">${T('co3_change')}</a></div>
+        <div class="pz"><span class="n">${big(due)}</span><span class="u">${unit}</span><span class="tx m">${T('co3_taxm')}</span></div>
+        <div class="th">${then} · ${T('cancel_any')}</div>
+        <i class="hr"></i>
+        <ul class="fs">${feats.map(f => `<li><span class="ib">${f[0]}</span><span><b>${f[1]}</b><small>${f[2]}</small></span></li>`).join('')}</ul>
+        <div class="chips">${feats.map(f => `<span>${f[0]}${f[3]}</span>`).join('')}</div>
+      </div>
+      <div class="co3-eb d">${T('co3_how')}</div>
+      <ol class="co3-tl">
+        <li class="on"><i></i><span><b>${T('co3_today')}</b><small>${T('co3_t1')} ${planName(plan)} · ${LIMITS[plan]} ${T('co3_t1b')}</small></span><em>${money(due)}</em></li>
+        <li><i></i><span><b>${date}</b><small>${m ? T('co3_t2') : T('co3_t2y')}</small></span><em>${money(next)}</em></li>
+        <li><i></i><span><b>${T('co3_any')}</b><small>${T('co3_t3')}</small></span><em>${money(0)}</em></li>
+      </ol>
+      <div class="co3-tot"><span><b>${T('co3_due')}</b><small>${T('co3_tax')}</small></span><strong>${money(due)}</strong></div>
+    </div></aside>
+    <main class="co3-r"><div class="co3-in">
+      <div class="co3-rt"><span class="co3-sec">${IC.lock}${T('co3_sec')}</span><button class="co3-acc" aria-label="Account">${IC.user}</button></div>
+      <h1>${T('co3_t')}</h1><p class="co3-sub">${T('co3_s')}</p>
+      <button class="co3-apple" data-pay>Apple Pay</button>
+      <div class="co3-or"><span>${T('co3_or')}</span></div>
+      <div class="co3-mail"><span class="l">Email</span><span class="v">${esc(S.email)}</span>${IC.ok}</div>
+      <div class="co3-lbl">${T('co3_pm')}</div>
+      <div class="co3-pm" id="co3-pm">
+        <div class="opt on" data-pm="card"><div class="h"><span class="rd"></span>${IC.card}<b>${T('co3_card')}</b><span class="brands"><i>VISA</i><i>MC</i><i>AMEX</i><i>JCB</i></span></div>
+          <div class="co3-cf"><input inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" id="co3-cn"><div class="r"><input placeholder="MM / YY" autocomplete="cc-exp" id="co3-ex"><input placeholder="CVC" inputmode="numeric" autocomplete="cc-csc" maxlength="4"></div></div>
+          <div class="co3-cr"><input placeholder="${T('co3_name')}" autocomplete="cc-name"><select>${['France', 'Belgique', 'Suisse', 'Canada', 'United Kingdom', 'United States', 'España', 'Deutschland', 'Portugal'].map(c => `<option>${c}</option>`).join('')}</select></div></div>
+        <div class="opt" data-pm="paypal"><div class="h"><span class="rd"></span><span class="pp">P</span><b>PayPal</b></div></div>
+      </div>
+      <div class="co3-terms">${IC.shield}<span>${T('co3_terms1')} <a href="#terms" data-toast="${T('co3_tos')}">${T('co3_tos')}</a> ${T('co3_terms2')}</span></div>
+      <div class="co3-bar">
+        <button class="co3-pay" data-pay>${IC.lock}<span>${payLbl}</span></button>
+        <p class="co3-auth">${T('co3_auth')}</p>
+        <div class="co3-ft">${IC.shield}<span>Powered by Stripe</span><i></i><a href="#terms" data-toast="Terms">${T('co3_tm')}</a><a href="#privacy" data-toast="Privacy">${T('co3_pv')}</a></div>
+      </div>
+    </div></main></div>`;
+  scrollTo(0, 0);
+  const root = $('.co3');
+  $$('#co3-pm .opt', root).forEach(o => o.addEventListener('click', () => { $$('#co3-pm .opt', root).forEach(x => x.classList.toggle('on', x === o)); }));
+  const cn = $('#co3-cn', root); cn.addEventListener('input', () => { cn.value = cn.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 '); });
+  const ex = $('#co3-ex', root); ex.addEventListener('input', () => { const d = ex.value.replace(/\D/g, '').slice(0, 4); ex.value = d.length > 2 ? d.slice(0, 2) + ' / ' + d.slice(2) : d; });
+  $$('[data-pay]', root).forEach(btn => btn.addEventListener('click', async () => {
+    const main = $('.co3-pay', root); main.disabled = true; main.innerHTML = `<span class="spin"></span>${T('paying')}`;
+    await sleep(1600); S.plan = plan; S.used = 97; S.cancelled = false; S.pendingPlan = null; save(); go('success');
+  }));
+  mountVerSwitch('checkout');
 }
 function showSuccess() {
   const el = document.createElement('div'); el.className = 'full-bg';
