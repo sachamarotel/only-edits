@@ -804,12 +804,12 @@ function renderCheckoutV3(plan) {
     <main class="co3-r"><div class="co3-in">
       <div class="co3-rt"><span class="co3-sec">${IC.lock}${T('co3_sec')}</span><button class="co3-acc" aria-label="Account">${IC.user}</button></div>
       <h1>${T('co3_t')}</h1><p class="co3-sub">${T('co3_s')}</p>
-      <button class="co3-apple" data-pay>Apple Pay</button>
+      <button class="co3-apple" data-pay><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.7 11.3c0-1.6.7-2.8 2.2-3.7-.8-1.2-2.1-1.8-3.7-1.9-1.5-.1-3.2.9-3.9.9-.7 0-2.1-.9-3.3-.9C6.6 5.8 4 7.7 4 11.5c0 1.1.2 2.3.6 3.5.6 1.6 2.6 5.5 4.7 5.5 1.1 0 1.9-.8 3.3-.8 1.4 0 2.1.8 3.3.8 2.1 0 3.9-3.6 4.5-5.2-2.8-1.3-2.7-3.9-2.7-4ZM15.2 4.2c1.2-1.4 1.1-2.7 1.1-3.2-1.1.1-2.3.7-3 1.5-.8.9-1.2 1.9-1.1 3.1 1.1.1 2.2-.5 3-1.4Z"/></svg>Apple Pay</button>
       <div class="co3-or"><span>${T('co3_or')}</span></div>
-      <div class="co3-mail"><span class="l">Email</span><span class="v">${esc(S.email)}</span>${IC.ok}</div>
+      <div class="co3-lbl co3-mlbl">Email</div><div class="co3-mail"><span class="v">${esc(S.email)}</span>${IC.ok}</div>
       <div class="co3-lbl">${T('co3_pm')}</div>
       <div class="co3-pm" id="co3-pm">
-        <div class="opt on" data-pm="card"><div class="h"><span class="rd"></span>${IC.card}<b>${T('co3_card')}</b><span class="brands"><i>VISA</i><i>MC</i><i>AMEX</i><i>JCB</i></span></div>
+        <div class="opt on" data-pm="card"><div class="h"><span class="rd"></span>${IC.card}<b>${T('co3_card')}</b><span class="brands">${[['visa', 'Visa'], ['mastercard', 'Mastercard'], ['amex', 'American Express'], ['jcb', 'JCB']].map(([f, n]) => `<img src="assets/cards/${f}.svg" alt="${n}" width="30" height="19">`).join('')}</span></div>
           <div class="co3-cf"><input inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" id="co3-cn"><div class="r"><input placeholder="MM / YY" autocomplete="cc-exp" id="co3-ex"><input placeholder="CVC" inputmode="numeric" autocomplete="cc-csc" maxlength="4"></div></div>
           <div class="co3-cr"><input placeholder="${T('co3_name')}" autocomplete="cc-name"><select>${['France', 'Belgique', 'Suisse', 'Canada', 'United Kingdom', 'United States', 'España', 'Deutschland', 'Portugal'].map(c => `<option>${c}</option>`).join('')}</select></div></div>
         <div class="opt" data-pm="paypal"><div class="h"><span class="rd"></span><span class="pp">P</span><b>PayPal</b></div></div>
