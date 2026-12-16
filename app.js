@@ -283,8 +283,8 @@ document.addEventListener('click', e => { if (openDD && !e.target.closest('.dd, 
 function lpHeader() {
   return `<header class="lp-header" id="lph">
     <a class="brand" href="#home">${ic('logo')}ONLY EDITS</a>
-    <nav class="lp-nav"><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? '#weekly' : '#signup'}">${T('nav_week')}</a></nav>
-    <div class="lp-actions">${S.logged ? `<a class="btn btn-primary" href="#app">${T('home')} →</a>` : `<a class="btn btn-glass" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup"><span class="shine"></span>${T('signup')}</a>`}</div>
+    <nav class="lp-nav"><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? (S.plan ? '#weekly' : '#pricing') : '#signup'}">${T('nav_week')}</a></nav>
+    <div class="lp-actions">${S.logged && S.plan ? `<a class="btn btn-primary" href="#app">${T('home')} →</a>` : `<a class="btn btn-glass" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup"><span class="shine"></span>${T('signup')}</a>`}</div>
     <button class="burger" id="burger" aria-label="menu"><i></i></button>
   </header>`;
 }
@@ -329,7 +329,7 @@ function bindHeroToggle() {
   b.classList.toggle('on', !!S.heroAnim); $('#hero').classList.toggle('anim-on', !!S.heroAnim);
 }
 function renderLanding() {
-  const genres = DB.GENRES.map(g => `<a class="gcard gtext reveal" href="${S.logged ? '#styles' : '#signup'}" style="--tint:${g.tint}"><img src="assets/${g.img}.webp" alt="" loading="lazy" style="height:${g.h}px"><span class="g-ov"></span><span class="g-name">${esc(g.name)}</span></a>`).join('');
+  const genres = DB.GENRES.map(g => `<a class="gcard gtext reveal" href="${S.logged ? (S.plan ? '#styles' : '#pricing') : '#signup'}" style="--tint:${g.tint}"><img src="assets/${g.img}.webp" alt="" loading="lazy" style="height:${g.h}px"><span class="g-ov"></span><span class="g-name">${esc(g.name)}</span></a>`).join('');
   $('#root').innerHTML = `<div class="lp ${S.ver !== 'v1' ? 'v2' : ''} ${S.ver === 'v3' ? 'v3' : ''}">
   ${lpHeader()}
   ${S.ver !== 'v1' ? heroV2() : `  <section class="hero" id="hero">
@@ -339,7 +339,7 @@ function renderLanding() {
       <div class="hero-brand reveal">${ic('logoHero')}<span class="grad-light wide">ONLY EDITS</span></div>
       <h1 class="grad-light reveal d1">${T('hero_t1')}<br>${T('hero_t2')}</h1>
       <p class="reveal d2">${T('hero_p')}</p>
-      <div class="hero-btns reveal d3"><a class="btn btn-white btn-lg btn-glow" href="${S.logged ? '#app' : '#signup'}">${T('hero_cta1')}</a><button class="btn btn-glass btn-lg" data-scroll="s-plans">${T('hero_cta2')}</button></div>
+      <div class="hero-btns reveal d3"><a class="btn btn-white btn-lg btn-glow" href="${S.logged ? (S.plan ? '#app' : '#pricing') : '#signup'}">${T('hero_cta1')}</a><button class="btn btn-glass btn-lg" data-scroll="s-plans">${T('hero_cta2')}</button></div>
       <small class="reveal d4">${T('hero_small')}</small>
     </div>
     <div class="scroll-hint" data-scroll="s-vault">${T('scroll')}</div>
@@ -354,10 +354,10 @@ function renderLanding() {
       <div class="vault reveal d3">
         <div class="vcard v-main"><div style="max-width:220px"><div class="count"><span data-count="15400">0</span>+</div><p style="margin-top:10px">${T('vault_count')}</p></div>
           <div class="stack">${[0, 1, 2, 3, 4].map(i => `<div class="art a${i}"><span class="oe-mark">${ICONS.logo}</span></div>`).join('')}</div>
-          <a class="btn" href="${S.logged ? '#app' : '#signup'}">${ic('arrow')}${T('discover').toUpperCase()}</a></div>
+          <a class="btn" href="${S.logged ? (S.plan ? '#app' : '#pricing') : '#signup'}">${ic('arrow')}${T('discover').toUpperCase()}</a></div>
         <div class="v-col">
-          <div class="vcard v-fresh"><div class="vimg"></div><div><h3>${T('fresh')}</h3><p style="margin-top:10px">${T('fresh_p')}</p></div><a class="btn" href="${S.logged ? '#weekly' : '#signup'}">${ic('arrow')}${T('discover').toUpperCase()}</a></div>
-          <div class="vcard v-cur"><div class="vimg2"></div><div><h3>${T('curated')}</h3><p style="margin-top:10px">${T('curated_p')}</p></div><a class="btn" href="${S.logged ? '#top-200' : '#signup'}">${ic('arrow')}${T('discover').toUpperCase()}</a></div>
+          <div class="vcard v-fresh"><div class="vimg"></div><div><h3>${T('fresh')}</h3><p style="margin-top:10px">${T('fresh_p')}</p></div><a class="btn" href="${S.logged ? (S.plan ? '#weekly' : '#pricing') : '#signup'}">${ic('arrow')}${T('discover').toUpperCase()}</a></div>
+          <div class="vcard v-cur"><div class="vimg2"></div><div><h3>${T('curated')}</h3><p style="margin-top:10px">${T('curated_p')}</p></div><a class="btn" href="${S.logged ? (S.plan ? '#top-200' : '#pricing') : '#signup'}">${ic('arrow')}${T('discover').toUpperCase()}</a></div>
         </div>
       </div>
     </section>
@@ -378,7 +378,7 @@ function renderLanding() {
       <h2 class="sec-title reveal d1" style="width:100%;max-width:none"><span class="grad-dark">${T('ea_t1')}</span> <span style="color:#965635">${T('ea_t2')}</span></h2>
       <p class="sec-desc reveal d2" style="max-width:none;width:100%">${T('ea_p')}</p>
       <div class="ea-box reveal d3"><div class="lbl">${T('ea_opens')}</div>${countdownHTML()}${eaCount()}
-        <div style="display:flex;justify-content:center;margin-top:12px"><a class="btn btn-primary btn-lock" href="${S.logged ? '#early-access' : '#signup'}">${ic('padlockOpen')}${T('ea_unlock')}</a></div></div>
+        <div style="display:flex;justify-content:center;margin-top:12px"><a class="btn btn-primary btn-lock" href="${S.logged ? (S.plan ? '#early-access' : '#pricing') : '#signup'}">${ic('padlockOpen')}${T('ea_unlock')}</a></div></div>
       <div class="ea-blur tl">${DB.early.slice(0, 5).map(t => trackRow(t)).join('')}</div>
     </section>
     <section class="sec container" id="s-how">
@@ -400,7 +400,7 @@ function renderLanding() {
     </section>
     <section class="cta" id="cta"><div class="img" id="cta-img"></div><div class="shade"></div>
       <h2 class="reveal"><span class="grad-copper">${T('cta_t1')}<br>${T('cta_t2')}</span></h2>
-      <a class="btn btn-primary btn-glow reveal d1" href="${S.logged ? '#app' : '#signup'}"><span class="shine"></span>${T('cta_btn')}</a>
+      <a class="btn btn-primary btn-glow reveal d1" href="${S.logged ? (S.plan ? '#app' : '#pricing') : '#signup'}"><span class="shine"></span>${T('cta_btn')}</a>
     </section>
     ${footer()}
   </main>
@@ -437,7 +437,7 @@ function heroV2() {
       <div class="hv2-eb">${T('hv2_eb')}</div>
       <h1 class="hv2-h1"><span class="hv2-g" id="hv2-g"><span class="w" style="--c:${G[0].c}">${G[0].name}</span></span><span>${T('hv2_l1')}</span><span>${T('hv2_l2')}</span></h1>
       <p class="hv2-p">${T('hv2_p')}</p>
-      <div class="hv2-btns"><a class="btn btn-primary btn-lg" href="${S.logged ? '#app' : '#signup'}"><span class="shine"></span>${T('hv2_cta1')} ${money(PRICES.monthly.pro.now)}</a><a class="btn btn-glass btn-lg" href="${S.logged ? '#weekly' : '#signup'}">${T('hv2_cta2')}</a></div>
+      <div class="hv2-btns"><a class="btn btn-primary btn-lg" href="${S.logged ? (S.plan ? '#app' : '#pricing') : '#signup'}"><span class="shine"></span>${T('hv2_cta1')} ${money(PRICES.monthly.pro.now)}</a><a class="btn btn-glass btn-lg" href="${S.logged ? (S.plan ? '#weekly' : '#pricing') : '#signup'}">${T('hv2_cta2')}</a></div>
       <small class="hv2-small">${T('hv2_small')}</small>
     </div>
     <div class="hv2-ctrl">
@@ -613,7 +613,7 @@ function renderWaitlist(done) {
 function footer() {
   return `<footer class="footer"><div class="container">
     <div class="f-top"><div class="f-brand"><a class="brand" href="#home">${ic('logoHero')}<span class="grad-light wide">ONLY EDITS</span></a><p>${T('f_desc')}</p></div>
-      <div class="f-col"><h5>${T('f_platform')}</h5><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? '#weekly' : '#signup'}">${T('f_crate')}</a></div>
+      <div class="f-col"><h5>${T('f_platform')}</h5><a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? (S.plan ? '#weekly' : '#pricing') : '#signup'}">${T('f_crate')}</a></div>
       <div class="f-col"><h5>${T('f_resources')}</h5><a href="#vault">${T('f_how')}</a><a href="#plans">${T('f_formats')}</a><a href="#home" data-toast="support@onlyedits.com">${T('f_help')}</a></div>
       <div class="f-col"><h5>${T('f_company')}</h5><a href="#home">${T('f_about')}</a><a href="#home" data-toast="support@onlyedits.com">${T('f_support')}</a><a href="#home">${T('f_terms')}</a></div></div>
     <div class="f-bot"><span>© 2026 Only Edits</span><span>${T('f_made')}</span></div></div></footer>`;
@@ -649,7 +649,7 @@ function bindLanding() {
 function toggleMobileMenu() {
   const ex = $('.m-menu'); if (ex) { ex.remove(); return; }
   const m = document.createElement('div'); m.className = 'm-menu';
-  m.innerHTML = `<a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? '#weekly' : '#signup'}">${T('nav_week')}</a><div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><a class="btn btn-dark" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup">${T('signup')}</a></div>`;
+  m.innerHTML = `<a href="#vault">${T('nav_vault')}</a><a href="#plans">${T('nav_pricing')}</a><a href="#genres">${T('nav_genres')}</a><a href="${S.logged ? (S.plan ? '#weekly' : '#pricing') : '#signup'}">${T('nav_week')}</a><div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><a class="btn btn-dark" href="#login">${T('login')}</a><a class="btn btn-primary" href="#signup">${T('signup')}</a></div>`;
   m.addEventListener('click', e => { if (e.target.closest('a')) m.remove(); });
   $('.lp').appendChild(m);
 }
@@ -719,7 +719,7 @@ function openAuth(kind) {
   const done = async btn => {
     btn.innerHTML = '<span class="spin"></span>'; await sleep(650);
     if (su) { go('verify'); }
-    else { S.logged = true; if (!S.plan) S.plan = 'light'; S.onboarded = true; save(); go('app'); setTimeout(() => toast(T('welcome_back'), 'congrats'), 500); }
+    else { S.logged = true; S.onboarded = true; save(); if (S.plan) { go('app'); setTimeout(() => toast(T('welcome_back'), 'congrats'), 500); } else go('pricing'); }
   };
   $('#authf', ov).addEventListener('submit', e => { e.preventDefault(); done($('#authf .btn-primary', ov)); });
   $('[data-go=google]', ov).addEventListener('click', e => done(e.currentTarget));
@@ -1212,7 +1212,7 @@ document.addEventListener('click', e => {
   const pv = el.closest('[data-pv2]'); if (pv && !el.closest('[data-plan]')) { S.pv2Sel = pv.dataset.pv2; save(); const pls = $('#plans'); if (pls) pls.innerHTML = plansHTML(S.billing); return; }
   const lkb = el.closest('#ver-switch [data-look]'); if (lkb) { S.hv2Look = lkb.dataset.look; save(); current = null; route(); return; }
   const vs = el.closest('[data-ver]'); if (vs) { if (S.ver !== vs.dataset.ver) { S.ver = vs.dataset.ver; save(); current = null; route(); scrollTo(0, 0); } return; }
-  const pl = el.closest('[data-plan]'); if (pl) { S.pendingPlan = pl.dataset.plan; save(); if (S.logged) go('checkout'); else go('signup'); return; }
+  const pl = el.closest('[data-plan]'); if (pl) { S.pendingPlan = pl.dataset.plan; save(); const onPricing = current === 'pricing' || current === 'checkout-v3'; if (S.logged && (onPricing || S.plan)) go('checkout'); else go('signup'); return; }
   const sg = el.closest('.seg button'); if (sg) {
     const s = sg.closest('.seg'); if (s.dataset.seg === 'cbill') return;
     $$('button', s).forEach(b => b.classList.toggle('on', b === sg)); placeSegThumbs(s.parentElement);
