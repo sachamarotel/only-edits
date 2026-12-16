@@ -1755,6 +1755,18 @@ svg{display:block}
   .m-verify .verify .btn{height:42px;font-size:16px;border-radius:50px;margin-top:24px}
   .m-verify .verify .help{font-size:14px;margin-top:50px}
 }
+
+/* 16/12 — Mobile : genres en défilement horizontal 2 × 5 et titres de section comme Figma M-01 */
+@media (max-width:760px){
+  #s-genres .genres{grid-template-columns:repeat(5,225px);grid-template-rows:143px 143px;grid-auto-flow:row;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:30px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+  #s-genres .genres::-webkit-scrollbar{display:none}
+  #s-genres .gcard{width:225px;height:143px;aspect-ratio:auto;border-radius:17px;scroll-snap-align:start}
+  #s-genres .gcard.gtext img{width:268px;left:-21px}
+  #s-genres .g-name{font-size:23px;left:12px;bottom:12px}
+  .lp.v3 .sec-title{font-size:46px;line-height:1.08}
+  .lp.v3 .sec .eyebrow{font-size:16px;margin-bottom:19px}
+  .lp.v3 .sec-desc{font-size:16px;line-height:1.35}
+}
 </style>
 </head>
 <body>
