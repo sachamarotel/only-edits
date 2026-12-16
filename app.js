@@ -778,7 +778,7 @@ function renderCheckoutV3(plan) {
     [T('co3_spt'), `${money(pr.per)} · ≈ ${Math.floor(LIMITS[plan] / 4)} ${T('pv9_pw')}`, 'd'],
     [T('co3_f2'), T('co3_incl'), 'd'],
     [T('co3_sfmt'), 'MP3 320 & WAV'],
-    plan === 'ultra' ? [T('co3_sea'), `<span class="ea">${IC.bolt}${T('co3_7d')}</span>`] : [T('co3_skeep'), T('co3_forever')]];
+    plan === 'ultra' ? [T('co3_sea'), `<span class="co3-ea">${IC.bolt}${T('co3_7d')}</span>`] : [T('co3_skeep'), T('co3_forever')]];
   const badge = plan === 'pro' ? `<span class="co3-badge">${T('pv9_rec')}</span>` : plan === 'ultra' ? `<span class="co3-badge alt">${T('pv3_value')}</span>` : '';
   const payLbl = `${T('co3_pay')} ${money(due)} ${T('co3_andsub')}`;
   $('#root').innerHTML = `<div class="co3">
